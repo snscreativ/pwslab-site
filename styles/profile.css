@@ -1,0 +1,90 @@
+/* 共通プロフィール｜知見・お知らせ・固定ページで使用 */
+
+.c-profile {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: 1.75rem;
+  align-items: center;
+  padding: 2rem;
+  margin: 3rem 0;
+  border: 1px solid var(--color-gray-line);
+  background: var(--color-white);
+}
+
+.c-profile__image {
+  overflow: hidden;
+  border-radius: 50%;
+  aspect-ratio: 1;
+}
+
+.c-profile__image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.c-profile p.c-profile__label {
+  margin-bottom: 0.5rem;
+  color: var(--color-orange);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0.16em;
+}
+
+.c-profile h2.c-profile__name {
+  margin: 0 0 0.25rem;
+  padding: 0;
+  font-family: var(--font-serif);
+  font-size: 1.375rem;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0.04em;
+}
+
+.c-profile__name::before,
+.c-profile__name::after {
+  display: none;
+}
+
+.c-profile p.c-profile__role {
+  margin-bottom: 1rem;
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+  line-height: 1.6;
+  letter-spacing: 0.03em;
+}
+
+.c-profile p.c-profile__text {
+  margin-bottom: 0;
+  font-size: 0.9375rem;
+  line-height: 1.9;
+  letter-spacing: 0.03em;
+}
+
+/* 枠のある領域に組み込む場合は、部品側で枠・背景・余白を外す */
+.c-profile.c-profile--embedded {
+  background: unset;
+  border: none;
+  padding: 0;
+  margin: 0;
+}
+
+/* レスポンシブ｜既存の実効値を維持（名前22px・本文15px） */
+@media (max-width: 600px) {
+  .c-profile {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    padding: 1rem;
+  }
+
+  .c-profile__image {
+    width: 120px;
+    margin: auto;
+  }
+
+  .c-profile__text {
+    grid-column: 1 / -1;
+  }
+}

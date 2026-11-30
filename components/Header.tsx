@@ -50,7 +50,8 @@ export default function Header() {
         if (value) body.style.setProperty(name, value, priority);
         else body.style.removeProperty(name);
       });
-      if (rootOverflow) root.style.setProperty("overflow", rootOverflow, rootOverflowPriority);
+      if (rootOverflow)
+        root.style.setProperty("overflow", rootOverflow, rootOverflowPriority);
       else root.style.removeProperty("overflow");
       if (header) {
         if (headerTransform) header.style.transform = headerTransform;
@@ -62,17 +63,18 @@ export default function Header() {
     unlockScroll.current = restore;
 
     // PC幅へ切り替えた場合も、非表示のメニューがスクロールを止めないようにする。
-    const desktop = window.matchMedia("(min-width: 901px)");
+    // styles/layout.cssのハンバーガーメニュー表示条件と揃える。
+    const mobile = window.matchMedia("(max-width: 1024px)");
     const onResize = () => {
-      if (desktop.matches) {
+      if (!mobile.matches) {
         restore();
         setIsOpen(false);
       }
     };
-    desktop.addEventListener("change", onResize);
+    mobile.addEventListener("change", onResize);
     onResize();
     return () => {
-      desktop.removeEventListener("change", onResize);
+      mobile.removeEventListener("change", onResize);
       restore();
     };
   }, [isOpen]);
@@ -142,6 +144,7 @@ export default function Header() {
         <Link href="/#diagnosis">AI診断</Link>
         <Link href="/#company">企業情報</Link>
         <Link href="/knowledge">知見</Link>
+        <Link href="/research/ai-collaboration-2026">調査レポート</Link>
         <Link href="/news">お知らせ</Link>
       </nav>
 
@@ -196,6 +199,7 @@ export default function Header() {
           >
             マーケティング部 Silicon Worker チーム
           </a>
+
           <p className="l-header__sp-ttl">コンテンツ</p>
           <Link href="/#services" onClick={closeMenu}>
             サービスについて
@@ -211,6 +215,9 @@ export default function Header() {
           </Link>
           <Link href="/knowledge" onClick={closeMenu}>
             知見
+          </Link>
+          <Link href="/research/ai-collaboration-2026" onClick={closeMenu}>
+            調査レポート
           </Link>
           <Link href="/news" onClick={closeMenu}>
             お知らせ

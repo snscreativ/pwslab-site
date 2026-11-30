@@ -127,7 +127,7 @@ export default async function Page({ params }: Props) {
                   この記事を書いた方
                 </p>
 
-                <ProfileMatsui />
+                <ProfileMatsui embedded />
               </div>
             </aside>
           )}

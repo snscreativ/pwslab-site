@@ -50,14 +50,20 @@
   border-top: 1px solid var(--color-gray-line);
 }
 
+.p-top-news~.p-top-news {
+  border-top: none;
+}
+
 .p-top-news__label {
-  padding-right: 1.25rem;
   border-right: 1px solid var(--color-gray-line);
+  padding-right: 1.25rem;
   font-size: 0.625rem;
   line-height: 1.2;
   letter-spacing: 0.18em;
   font-weight: 500;
   white-space: nowrap;
+  width: 6rem;
+  color: var(--color-orange);
 }
 
 .p-top-news__date {
@@ -200,6 +206,8 @@ p.p-top-philosophy__highlight {
 }
 
 .p-top-services__links {
+  /* 固定ヘッダーの下にOUR SERVICEの見出しが見える位置へ移動 */
+  scroll-margin-top: 6rem;
   position: relative;
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -645,7 +653,7 @@ p.p-top-philosophy__highlight {
     transform: unset;
   }
 
-  .c-section-heading__lead {
+  :where(.p-top) .c-section-heading__lead {
     white-space: pre-line;
   }
 
@@ -824,7 +832,7 @@ p.p-top-philosophy__highlight {
 }
 
 @media (max-width: 400px) {
-  .c-section-heading__lead {
+  :where(.p-top) .c-section-heading__lead {
     white-space: unset;
   }
 

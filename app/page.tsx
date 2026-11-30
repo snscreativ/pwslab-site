@@ -50,6 +50,17 @@ export default async function HomePage() {
             </a>
           </div>
         )}
+        <div className="p-top-news">
+          <span className="p-top-news__label">RESEARCH</span>
+
+          <a
+            href="/research/ai-collaboration-2026"
+            className="p-top-news__link"
+          >
+            AIを同僚に迎えた人に見られた、3つの変化
+            <span className="p-top-news__arrow">›</span>
+          </a>
+        </div>
       </section>
 
       <section className="p-top-problem l-section" id="problem">
@@ -186,7 +197,7 @@ export default async function HomePage() {
           </div>
 
           {/* サービスを追加する際は、このグリッド内に項目を追加します。 */}
-          <div className="p-top-services__links">
+          <div id="our-service" className="p-top-services__links">
             <h3 className="p-top-services__pickup">OUR SERVICE</h3>
             <a className="p-top-services__link" href="/service/rtr">
               <h4 className="p-top-services__name">

@@ -33,10 +33,27 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.7,
     },
     {
+    url: `${baseUrl}/research/ai-collaboration-2026`,
+    lastModified: new Date(),
+    changeFrequency: "yearly",
+    priority: 0.6,
+    },
+    {
       url: `${baseUrl}/contact`,
       lastModified: new Date(),
       changeFrequency: "yearly",
       priority: 0.5,
+    },
+        {
+      url: `${baseUrl}/service/rtr`,
+      lastModified: new Date(),
+      changeFrequency: "monthly",
+      priority: 0.7,
+    },    {
+      url: `${baseUrl}/service/finance`,
+      lastModified: new Date(),
+      changeFrequency: "monthly",
+      priority: 0.7,
     },
     {
       url: `${baseUrl}/service/marketing`,

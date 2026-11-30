@@ -193,68 +193,6 @@ h2.p-article__comment-title {
   padding-top: 3rem;
 }
 
-/*============= profile ==============*/
-
-.p-article__profile {
-  display: grid;
-  grid-template-columns: 120px 1fr;
-  gap: 1.75rem;
-  align-items: center;
-  padding: 2rem;
-  margin: 3rem 0;
-  border: 1px solid var(--color-gray-line);
-  background: var(--color-white);
-}
-
-.p-article__profile-image {
-  overflow: hidden;
-  border-radius: 50%;
-  aspect-ratio: 1;
-}
-
-.p-article__profile-image img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-p.p-article__profile-label {
-  margin-bottom: 0.5rem;
-  color: var(--color-orange);
-  font-size: 0.75rem;
-  font-weight: 500;
-  line-height: 1.2;
-  letter-spacing: 0.16em;
-}
-
-h2.p-article__profile-name {
-  margin: 0 0 0.25rem;
-  padding: 0;
-  font-family: var(--font-serif);
-  font-size: 1.375rem;
-  font-weight: 500;
-  line-height: 1.5;
-}
-
-.p-article__profile-name::before,
-.p-article__profile-name::after {
-  display: none;
-}
-
-p.p-article__profile-role {
-  margin-bottom: 1rem;
-  color: var(--color-text-muted);
-  font-size: 0.875rem;
-  line-height: 1.6;
-}
-
-p.p-article__profile-text {
-  margin-bottom: 0;
-  font-size: 0.9375rem;
-  line-height: 1.9;
-}
-
 /* 参考記事 */
 
 .p-article__reference {
@@ -301,13 +239,6 @@ p.p-article__profile-text {
   border-top: 1px solid var(--color-gray-line);
 }
 
-.p-article__reference-author .p-article__profile {
-  background: unset;
-  border: none;
-  padding: 0;
-  margin: 0;
-}
-
 .p-article__reference-author-label {
   margin-bottom: 1rem;
   font-size: 0.8125rem;
@@ -320,13 +251,6 @@ p.p-article__profile-text {
   margin-top: 2rem;
   padding-top: 2rem;
   border-top: 1px solid var(--color-gray-line);
-}
-
-.p-article__comment-profile .p-article__profile {
-  margin: 0;
-  padding: 0;
-  background: unset;
-  border: none;
 }
 
 /*============= レスポンシブ ==============*/
@@ -360,28 +284,8 @@ p.p-article__profile-text {
 }
 
 @media (max-width: 600px) {
-  .p-article__profile {
-    grid-template-columns: 1fr;
-    gap: 1rem;
-    padding: 1rem;
-  }
-
   .p-article__reference-author-label {
     text-align: center;
-  }
-
-  .p-article__profile-image {
-    width: 120px;
-    margin: auto;
-  }
-
-  .p-article__profile-name {
-    font-size: 1.125rem;
-  }
-
-  .p-article__profile-text {
-    grid-column: 1 / -1;
-    font-size: 0.875rem;
   }
 }
 
