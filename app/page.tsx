@@ -37,7 +37,7 @@ export default async function HomePage() {
           </div>
         </div>
         {latestNews && (
-          <div className="p-top-news">
+          <div className="p-top-news p-top-news__top">
             <span className="p-top-news__label">NEWS</span>
 
             <span className="p-top-news__date">

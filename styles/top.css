@@ -47,11 +47,11 @@
   align-items: center;
   gap: 1.25rem;
   padding: 1.125rem 1rem 1.125rem 0;
-  border-top: 1px solid var(--color-gray-line);
 }
 
-.p-top-news~.p-top-news {
-  border-top: none;
+.p-top-news__top {
+  border-top: 1px solid var(--color-gray-line);
+  padding-bottom: 0;
 }
 
 .p-top-news__label {
@@ -624,6 +624,11 @@ p.p-top-philosophy__highlight {
     flex-wrap: wrap;
     row-gap: 0;
     padding-left: 1.5rem;
+  }
+
+  .p-top-news__top .p-top-news__link {
+    border-bottom: 1px solid var(--color-gray-line);
+    padding-bottom: 1.125rem;
   }
 
   .p-top-problem__body {
