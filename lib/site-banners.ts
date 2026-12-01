@@ -23,3 +23,14 @@ export function isBannerActive(banner: SiteBanner, now: number) {
     (banner.endsAt === null || now < banner.endsAt);
 }
 
+
+// 相対パスとPwSサイトのURLは同じタブ、それ以外のWebサイトは別タブで開く。
+export function isExternalBannerLink(value: string): boolean {
+  try {
+    const url = new URL(value, "https://www.pwslab.jp");
+    return (url.protocol === "https:" || url.protocol === "http:") &&
+      url.hostname !== "www.pwslab.jp" && url.hostname !== "pwslab.jp";
+  } catch {
+    return false;
+  }
+}
