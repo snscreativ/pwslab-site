@@ -104,7 +104,13 @@ const analysisMessages = [
   },
 ];
 
-function Portrait({ person }: { person: (typeof participants)[number] }) {
+export const liveChatParticipants = {
+  pw: participants[0],
+  takahashi: participants[1],
+  sato: analysisParticipants[1],
+};
+
+export function Portrait({ person }: { person: (typeof participants)[number] }) {
   return (
     <div
       className={`p-fin-chat-window__portrait p-fin-chat-window__portrait--${person.kind}`}
