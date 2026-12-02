@@ -106,6 +106,8 @@ const analysisMessages = [
 
 export const liveChatParticipants = {
   pw: participants[0],
+  accountingLead: analysisParticipants[2],
+  financeDirector: analysisParticipants[4],
   takahashi: participants[1],
   sato: analysisParticipants[1],
 };
