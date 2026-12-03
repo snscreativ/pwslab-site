@@ -1182,10 +1182,6 @@ h3.p-fin-border__heading {
   line-height: 1.7;
 }
 
-.p-fin-chat-window__text:has(+ .p-fin-chat-window__attachment) {
-  margin-bottom: 1.25rem;
-}
-
 .p-fin-chat-window__message--silicon {
   background: color-mix(in srgb, var(--color-sw-bg) 35%, white);
 }
@@ -1267,8 +1263,7 @@ h3.p-fin-border__heading {
   color: var(--color-text-muted);
 }
 
-.p-fin-live-chat .p-fin-chat-window__bar button,
-.p-fin-scene-tabs button {
+.p-fin-live-chat .p-fin-chat-window__bar button {
   flex-shrink: 0;
   min-height: 44px;
   padding: 0.375rem 0.875rem;
@@ -1282,22 +1277,6 @@ h3.p-fin-border__heading {
   cursor: pointer;
 }
 
-.p-fin-scene-tabs {
-  display: flex;
-  gap: 0.5rem;
-  margin-top: 3rem;
-}
-
-.p-fin-scene-tabs button {
-  background: transparent;
-  color: var(--color-white);
-}
-
-.p-fin-scene-tabs button[aria-selected="true"] {
-  background: var(--color-white);
-  color: var(--color-navy);
-}
-
 @media (max-width: 700px) {
   .p-fin-live-chat {
     height: clamp(21rem, 70svh, 34rem);
@@ -1308,67 +1287,12 @@ h3.p-fin-border__heading {
   }
 }
 
-.p-fin-chat-window__attachment {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  margin: 0;
-  padding: 1.25rem;
-  border-radius: 10px;
-  background: var(--color-white);
-  box-shadow: 0 3px 12px #1a274410;
-  width: fit-content;
-  max-width: 100%;
-}
-
-.p-fin-chat-window__attachment>span:first-child {
-  font-size: 2rem;
-  color: #139f84;
-}
-
-.p-fin-chat-window__attachment>span:last-child {
-  margin-left: auto;
-}
-
-.p-fin-chat-window__attachment b {
-  font-size: 0.9375rem;
-}
-
-.p-fin-chat-window__attachment p {
-  margin: 0;
-  color: var(--color-text-muted);
-  font-size: 0.75rem;
-  line-height: 1.6;
-}
-
-.p-fin-chat-window__composer {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  margin: 0 1rem 0.875rem;
-  padding: 0.625rem 0.875rem;
-  border: 1px solid var(--color-gray-line);
-  border-radius: 10px;
-  background: var(--color-white);
-}
-
-.p-fin-chat-window__composer span:nth-child(2) {
-  flex: 1;
-  color: var(--color-text-muted);
-  font-size: 0.875rem;
-}
-
-.p-fin-chat-window__composer span:last-child {
-  white-space: nowrap;
-}
-
 #working.p-fin-section {
   color: var(--color-white);
   background: #1B2945;
 }
 
-#working h2,
-#working .p-fin-scene h3 {
+#working h2 {
   color: var(--color-white);
 }
 
@@ -1398,36 +1322,6 @@ h3.p-fin-border__heading {
   padding-top: 1em;
   color: var(--color-text-muted);
   font-size: 0.75rem;
-}
-
-.p-fin-scene {
-  margin-top: 3rem;
-}
-
-.p-fin-scene h3 {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 14px;
-  margin-bottom: 1.5625rem;
-  padding-bottom: 1.0625rem;
-  border-bottom: 1px solid #65728b;
-  font-size: clamp(1.125rem, 2.3vw, 1.5625rem);
-  font-weight: 500;
-  line-height: 1.7;
-}
-
-.p-fin-scene h3 span:not(.p-fin-meta) {
-  color: var(--color-gold);
-  font-family: inherit;
-  font-size: 0.8rem;
-  letter-spacing: .1em;
-}
-
-#working .p-fin-scene h3 {
-  margin: 0 0 0.75rem;
-  padding-bottom: 0.625rem;
-  line-height: 1.5;
 }
 
 /* ==================== セクション5｜成長｜GROWTH ==================== */
@@ -2305,11 +2199,6 @@ p.p-fin-contact__eyecatch {
     font-size: 0.875rem;
   }
 
-  .p-fin-chat-window__attachment {
-    gap: 8px;
-    padding: 0.625rem;
-  }
-
   .p-fin-hero--remote .p-fin-hero__copy .p-fin-hero__lead {
     font-size: clamp(.88rem, 2.8vw, 1rem);
   }
@@ -2550,24 +2439,6 @@ p.p-fin-contact__eyecatch {
 
   #working .p-fin-working__inner {
     width: calc(100% - 28px);
-  }
-}
-
-@keyframes p-fin-chat-fade-in {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .p-fin-chat-window__message.is-visible {
-    animation: p-fin-chat-fade-in 0.6s ease-out both;
   }
 }
 

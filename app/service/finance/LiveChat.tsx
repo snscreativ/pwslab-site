@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { liveChatParticipants, Portrait } from "./MonthlyChat";
+import { liveChatParticipants, Portrait } from "./ChatParticipants";
 
 type Conversation = {
   title: string;
