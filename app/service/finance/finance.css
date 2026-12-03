@@ -1237,6 +1237,31 @@ h3.p-fin-border__heading {
   padding-top: 0.55em;
 }
 
+.p-fin-live-chat__address {
+  margin-bottom: 0.55rem;
+  font-size: 0.875rem;
+}
+
+.p-fin-live-chat__mention-line {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.2rem 0.35rem;
+}
+
+.p-fin-live-chat__mention-line + .p-fin-live-chat__mention-line {
+  margin-top: 0.2rem;
+}
+
+.p-fin-live-chat__mention {
+  padding: 0.05em 0.25em;
+  border-radius: 0.2em;
+  background: #e8e2fa;
+  color: #423076;
+  box-decoration-break: clone;
+  overflow-wrap: anywhere;
+}
+
 .p-fin-live-chat__note {
   padding: 0.875rem 1rem;
   color: var(--color-text-muted);

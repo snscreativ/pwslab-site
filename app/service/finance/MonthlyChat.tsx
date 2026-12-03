@@ -105,11 +105,13 @@ const analysisMessages = [
 ];
 
 export const liveChatParticipants = {
-  pw: participants[0],
-  accountingLead: analysisParticipants[2],
-  financeDirector: analysisParticipants[4],
-  takahashi: participants[1],
-  sato: analysisParticipants[1],
+  pw: { ...participants[0], name: "田村美咲｜経理担当" },
+  accountingLead: { ...analysisParticipants[2], name: "山本由紀｜経理リーダー" },
+  financeDirector: { ...analysisParticipants[4], name: "伊藤健一｜財務責任者" },
+  takahashi: { ...participants[1], name: "高橋美穂｜経理アシスタント" },
+  sato: { ...analysisParticipants[1], name: "佐藤拓也｜経理・分析担当" },
+  suzuki: { ...analysisParticipants[3], name: "鈴木彩香｜財務・予測担当" },
+  watanabe: { ...analysisParticipants[5], name: "渡部恵子｜経理部長補佐" },
 };
 
 export function Portrait({ person }: { person: (typeof participants)[number] }) {

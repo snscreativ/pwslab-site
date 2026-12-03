@@ -5,13 +5,52 @@ import { liveChatParticipants, Portrait } from "./MonthlyChat";
 
 type Conversation = {
   title: string;
-  messages: { speaker: string | null; text: string }[];
+  messages: { speaker: string; to: string[]; cc?: string[]; text: string }[];
 };
 
 const characterDelay = 38;
 const messageDelay = 1200;
 const conversationDelay = 3600;
 const segmenter = new Intl.Segmenter("ja", { granularity: "grapheme" });
+const mentionClass = "p-fin-live-chat__mention";
+const mentionLabels = new Set(Object.values(liveChatParticipants).map(({ name }) => `@${name}`));
+const mentionPattern = new RegExp(`(${Array.from(mentionLabels).join("|")})`, "g");
+
+function getParticipant(id: string) {
+  return Object.hasOwn(liveChatParticipants, id)
+    ? liveChatParticipants[id as keyof typeof liveChatParticipants]
+    : undefined;
+}
+
+function expandMentions(text: string) {
+  return text.replace(/@\{(\w+)\}/g, (token, id: string) => {
+    const person = getParticipant(id);
+    return person ? `@${person.name}` : token;
+  });
+}
+
+function MentionLine({ ids, cc = false }: { ids: string[]; cc?: boolean }) {
+  return (
+    <div className="p-fin-live-chat__mention-line">
+      {cc && "CC："}
+      {ids.map((id) => {
+        const person = getParticipant(id);
+        return person && <span className={mentionClass} key={id}>@{person.name}</span>;
+      })}
+    </div>
+  );
+}
+
+function renderParagraph(paragraph: string, visibleLength: number) {
+  let remaining = visibleLength;
+  return paragraph.split(mentionPattern).map((part, index) => {
+    const visible = part.slice(0, remaining);
+    remaining -= visible.length;
+    return visible && mentionLabels.has(part)
+      ? <span className={mentionClass} key={index}>{visible}</span>
+      : visible;
+  });
+}
 
 export default function LiveChat({ conversations }: { conversations: Conversation[] }) {
   const [cursor, setCursor] = useState({ conversation: 0, message: 0, character: 0 });
@@ -21,7 +60,7 @@ export default function LiveChat({ conversations }: { conversations: Conversatio
   const messagesRef = useRef<HTMLOListElement>(null);
   const conversation = conversations[cursor.conversation];
   const message = conversation?.messages[cursor.message];
-  const messageText = message?.text ?? "";
+  const messageText = expandMentions(message?.text ?? "");
   const characters = useMemo(
     () => Array.from(segmenter.segment(messageText), ({ segment }) => segment),
     [messageText],
@@ -97,13 +136,13 @@ export default function LiveChat({ conversations }: { conversations: Conversatio
           </button>
         </div>
         <ol ref={messagesRef} className="p-fin-chat-window__messages" tabIndex={0} aria-label="発言履歴">
-          {conversation.messages.slice(0, cursor.message + 1).map(({ speaker, text }, index) => {
-            const person = speaker && Object.hasOwn(liveChatParticipants, speaker)
-              ? liveChatParticipants[speaker as keyof typeof liveChatParticipants]
-              : null;
+          {conversation.messages.slice(0, cursor.message + 1).map(({ speaker, to, cc, text }, index) => {
+            const person = getParticipant(speaker);
+            const fullText = expandMentions(text);
             const visibleText = index === cursor.message
               ? characters.slice(0, cursor.character).join("")
-              : text;
+              : fullText;
+            const paragraphs = fullText.split("\n\n");
             return (
               <li
                 className={person
@@ -118,9 +157,13 @@ export default function LiveChat({ conversations }: { conversations: Conversatio
                       {person.name}（{person.badge.toUpperCase()}）
                     </div>
                   )}
+                  <div className="p-fin-live-chat__address">
+                    <MentionLine ids={to} />
+                    {!!cc?.length && <MentionLine ids={cc} cc />}
+                  </div>
                   {visibleText.split("\n\n").map((paragraph, paragraphIndex) => (
                     <p className="p-fin-chat-window__text" key={paragraphIndex}>
-                      {paragraph}
+                      {renderParagraph(paragraphs[paragraphIndex], paragraph.length)}
                     </p>
                   ))}
                 </div>

@@ -596,7 +596,7 @@ export default function FinancePage() {
           </p>
           <FinanceWorking />
           <p className="p-fin-example-note">
-            ※上記の会話・数値は構想例であり、導入実績や成果を示すものではありません。
+            ※ライブチャットは実際の会話をもとに再構成した表示例です。上記の会話・数値は構想例であり、導入実績や成果を示すものではありません。
           </p>
         </div>
       </section>
