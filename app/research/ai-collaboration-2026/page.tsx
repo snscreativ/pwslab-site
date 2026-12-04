@@ -82,7 +82,7 @@ export default function ResearchPage() {
         <div className="l-inner l-inner--narrow">
           <p className="c-label">RESEARCH / AI協働組織調査2026</p>
           <h1 className="c-heading-primary p-research__title">
-            外部の研究機関が
+            iU組織研究機構が
             <br className="u-xs" />
             AI協働を調査。
             <br />
@@ -96,7 +96,7 @@ export default function ResearchPage() {
             </p>
             <p>この2つの働き方には、どのような違いがあるのでしょうか。</p>
             <p>
-              iU組織研究機構による調査から、AIとの関わり方によって、仕事の進め方ややりがいに異なる特徴が見られました。
+              <a href="https://i-usoshiki.jpnx.org/" target="_blank" rel="noopener" className="p-research__text-link">一般社団法人情報経営イノベーション組織研究機構</a>（以下、iU組織研究機構）による調査から、AIとの関わり方によって、仕事の進め方ややりがいに異なる特徴が見られました。
             </p>
           </div>
         </div>
@@ -130,7 +130,7 @@ export default function ResearchPage() {
               <div className="c-card__border">
                 <p className="c-label">CHANGE 01</p>
                 <h3 className="p-research__change-title">
-                  短い時間でも、案件を任される
+                  稼働時間が短くても、案件を任される
                 </h3>
                 <div className="p-research__comparison">
                   <div className="c-text p-research__prose">
@@ -250,7 +250,7 @@ export default function ResearchPage() {
               <div className="c-card__border">
                 <p className="c-label">CHANGE 03</p>
                 <h3 className="p-research__change-title">
-                  やりがいが、相手に喜ばれることへ
+                  やりがいが「相手に喜ばれること」へ
                 </h3>
                 <div className="p-research__comparison">
                   <div className="c-text p-research__prose">
@@ -332,6 +332,15 @@ export default function ResearchPage() {
                 →
               </span>
             </Link>
+            <Link
+              href="/contact"
+              className="c-button c-button--text p-research__service-link"
+            >
+              お問い合わせはこちら
+              <span className="c-icon-arrow" aria-hidden="true">
+                →
+              </span>
+            </Link>
           </div>
         </div>
       </section>
@@ -344,7 +353,7 @@ export default function ResearchPage() {
           </h2>
           <div className="c-text p-research__prose">
             <p>
-              今回の調査は、一般社団法人iU組織研究機構が、Mamasan&amp;Company株式会社で働くワーカーを対象に実施したものです。
+              今回の調査は、<a href="https://i-usoshiki.jpnx.org/" target="_blank" rel="noopener" className="p-research__text-link">iU組織研究機構</a>が、<a href="https://mama-sun.com/jp/" target="_blank" rel="noopener" className="p-research__text-link">Mamasan&amp;Company株式会社</a>で働くワーカーを対象に実施したものです。
             </p>
             <p>
               回答者をAIとの関わり方によって3つのグループに分け、働き方や仕事のやりがいなどを比較しました。
@@ -361,7 +370,7 @@ export default function ResearchPage() {
             </div>
             <div>
               <dt>実施・分析</dt>
-              <dd>一般社団法人iU組織研究機構</dd>
+              <dd>iU組織研究機構</dd>
             </div>
             <div>
               <dt>調査方法</dt>
@@ -420,21 +429,32 @@ export default function ResearchPage() {
             <h3 className="p-research__institute-title">
               iU組織研究機構について
             </h3>
-            <div className="c-text p-research__prose">
-              <p>
-                <a
-                  href="https://i-usoshiki.jpnx.org/"
-                  target="_blank"
-                  rel="noopener"
-                  className="p-research__text-link"
-                >
-                  一般社団法人iU組織研究機構
-                </a>
-                は、働き方や雇用に関する研究を行う産学連携のシンクタンクです。
+            <div className="p-research__institute-intro">
+              <a
+                href="https://i-usoshiki.jpnx.org/"
+                target="_blank"
+                rel="noopener"
+                className="p-research__institute-logo"
+              >
+                <img
+                  src="/images/research/iu-logo.webp"
+                  alt="iU組織研究機構 公式サイト"
+                  width={800}
+                  height={168}
+                  loading="lazy"
+                />
+                <span className="p-research__sr-only">
+                  （新しいタブで開きます）
+                </span>
+              </a>
+              <p className="c-text">
+                働き方や雇用に関する研究を行う産学連携のシンクタンクです。
               </p>
+            </div>
+            <div className="c-text p-research__prose">
               <ProfileMatsui />
               <p>
-                代表理事の松井勇策氏は、社会保険労務士としても活動し、Mamasan&amp;Company株式会社および株式会社PwSの顧問として、働き方・雇用関連の支援を行っています。
+                代表理事の松井勇策氏は、社会保険労務士としても活動し、<a href="https://mama-sun.com/jp/" target="_blank" rel="noopener" className="p-research__text-link">Mamasan&amp;Company株式会社</a>および株式会社PwSの顧問として、働き方・雇用関連の支援を行っています。
               </p>
             </div>
           </div>

@@ -223,11 +223,16 @@
   z-index: -1;
 }
 
+/* 関連リンクは横並びにし、狭い画面では自然に折り返す */
 .p-research__links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2rem 3rem;
   margin-top: 2rem;
 }
 
-/* ネイビー背景上のサービス一覧リンク */
+/* ネイビー背景上のサービス一覧・お問い合わせリンク */
 .p-research__service-link {
   color: var(--color-white);
 }
@@ -261,8 +266,50 @@
 .p-research__institute-title {
   margin-bottom: 1.25rem;
   font-family: var(--font-serif);
-  font-size: 1.25rem;
+  font-size: 1.375rem;
   font-weight: 500;
+}
+
+/* 研究機関の紹介｜PCはロゴと説明文を上下中央の横並びにする */
+.p-research__institute-intro {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  align-items: center;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+/* 研究機関のロゴ｜画像の比率を保ち、スマートフォンでは本文幅に収める */
+.p-research__institute-logo {
+  display: block;
+  width: 100%;
+  max-width: 200px;
+  transition: opacity .2s;
+}
+
+.p-research__institute-logo:hover,
+.p-research__institute-logo:focus-visible {
+  opacity: 0.8;
+}
+
+/* 本文中の組織名リンク｜通常はネイビー、ホバー時はオレンジ */
+.p-research__text-link {
+  color: var(--color-navy);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+  text-decoration-thickness: 1px;
+  transition: color 0.25s ease, text-underline-offset 0.25s ease;
+}
+
+.p-research__text-link:hover {
+  color: var(--color-orange);
+  text-underline-offset: 0.45em;
+}
+
+.p-research__institute-logo img {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
 .p-research__sr-only {
@@ -279,19 +326,6 @@
   margin: 1rem 0;
 }
 
-.p-research__text-link {
-  color: var(--color-orange);
-  text-underline-offset: .25em;
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  transition: color .25s, text-underline-offset .25s;
-}
-
-.p-research__text-link:hover {
-  color: var(--color-navy);
-  text-underline-offset: .45em;
-}
-
 /* ========================================
    レスポンシブ
 ======================================== */
@@ -305,6 +339,12 @@
 }
 
 @media (max-width: 768px) {
+
+  /*----- 研究機関のロゴと説明文は縦並び -----*/
+  .p-research__institute-intro {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
 
   /*----- 役割分類は最大幅400pxの縦並びで中央配置 -----*/
   .p-research__roles {
