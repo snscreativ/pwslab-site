@@ -10,27 +10,3 @@ export const liveChatParticipants = {
   suzuki: { ...silicon, name: "鈴木彩香｜財務・予測担当", image: "財務予測担当" },
   watanabe: { ...silicon, name: "渡部恵子｜経理部長補佐", image: "経理部長補佐" },
 };
-
-export function Portrait({ person }: { person: (typeof liveChatParticipants)[keyof typeof liveChatParticipants] }) {
-  return (
-    <div
-      className={`p-fin-chat-window__portrait p-fin-chat-window__portrait--${person.kind}`}
-    >
-      <img
-        src={`/images/finance/${person.image}.webp`}
-        alt=""
-        width="64"
-        height="64"
-        loading="lazy"
-      />
-      <img
-        className="p-fin-chat-window__badge"
-        src={`/images/finance/${person.badge}-icon.webp`}
-        alt={person.type}
-        width="24"
-        height="24"
-        loading="lazy"
-      />
-    </div>
-  );
-}
