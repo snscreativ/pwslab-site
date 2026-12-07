@@ -1,3 +1,6 @@
+import LiveChat, { type Conversation } from "@/components/LiveChat";
+import { marketingChatParticipants } from "./chat-participants";
+import samples from "./live-chat-samples.json";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -19,6 +22,8 @@ export const metadata: Metadata = {
     url: "https://www.pwslab.jp/service/marketing",
   },
 };
+
+const marketingConversations: Conversation[] = samples;
 
 // STEP 3のチャット編集場所：title＝場面名、person＝名前、role＝肩書き、text＝発言、image＝顔写真。
 // kindは人ならprotein、Silicon Workerならsilicon（バッジと配色に使用）。
@@ -941,50 +946,64 @@ export default function MarketingPage() {
                 </div>
               </div>
               {/* チャットの文章は、このファイル上部の scenes で編集します。 */}
-              <div className="p-marketing-scenes">
-                {scenes.map((scene) => (
-                  <article className="p-marketing-scene" key={scene.title}>
-                    <h4 className="p-marketing-scene__title">{scene.title}</h4>
-                    <ol className="p-marketing-chat">
-                      {scene.messages.map((message, messageIndex) => (
-                        <li
-                          className={`p-marketing-chat__message p-marketing-chat__message--${message.kind}`}
-                          key={`${message.person}-${messageIndex}`}
-                        >
-                          <span className="p-marketing-chat__avatar">
-                            <Image
-                              src={message.image}
-                              alt=""
-                              width={48}
-                              height={48}
-                              className="p-marketing-chat__portrait"
-                              unoptimized
-                            />
-                            <Image
-                              src={`/images/marketing/${message.kind === "protein" ? "pw" : "sw"}-icon.webp`}
-                              alt=""
-                              width={22}
-                              height={22}
-                              className="p-marketing-chat__badge"
-                            />
-                          </span>
-                          <div className="p-marketing-chat__content">
-                            <p className="p-marketing-chat__byline">
-                              <span className="p-marketing-chat__name">
-                                {message.person}
-                              </span>
-                              {message.role && <span>{message.role}</span>}
-                            </p>
-                            <p className="p-marketing-chat__text">
-                              {message.text}
-                            </p>
-                          </div>
-                        </li>
-                      ))}
-                    </ol>
-                  </article>
-                ))}
-              </div>
+              {marketingConversations.length > 0 ? (
+                <div className="p-marketing-live-chat">
+                  <LiveChat
+                    conversations={marketingConversations}
+                    participants={marketingChatParticipants}
+                    teamName="マーケティングチーム"
+                    directory="/images/marketing"
+                  />
+                  <p className="p-marketing-live-chat__note">
+                    ※ライブチャットは実際の会話をもとに再構成した表示例です。上記の会話・数値は構想例であり、導入実績や成果を示すものではありません。
+                  </p>
+                </div>
+              ) : (
+                <div className="p-marketing-scenes">
+                  {scenes.map((scene) => (
+                    <article className="p-marketing-scene" key={scene.title}>
+                      <h4 className="p-marketing-scene__title">{scene.title}</h4>
+                      <ol className="p-marketing-chat">
+                        {scene.messages.map((message, messageIndex) => (
+                          <li
+                            className={`p-marketing-chat__message p-marketing-chat__message--${message.kind}`}
+                            key={`${message.person}-${messageIndex}`}
+                          >
+                            <span className="p-marketing-chat__avatar">
+                              <Image
+                                src={message.image}
+                                alt=""
+                                width={48}
+                                height={48}
+                                className="p-marketing-chat__portrait"
+                                unoptimized
+                              />
+                              <Image
+                                src={`/images/marketing/${message.kind === "protein" ? "pw" : "sw"}-icon.webp`}
+                                alt=""
+                                width={22}
+                                height={22}
+                                className="p-marketing-chat__badge"
+                              />
+                            </span>
+                            <div className="p-marketing-chat__content">
+                              <p className="p-marketing-chat__byline">
+                                <span className="p-marketing-chat__name">
+                                  {message.person}
+                                </span>
+                                {message.role && <span>{message.role}</span>}
+                              </p>
+                              <p className="p-marketing-chat__text">
+                                {message.text}
+                              </p>
+                            </div>
+                          </li>
+                        ))}
+                      </ol>
+                    </article>
+                  ))}
+                </div>
+              )}
             </ScrollReveal>
           </div>
 
