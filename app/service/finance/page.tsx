@@ -5,6 +5,9 @@ import "@/styles/service-common.css";
 import "./finance.css";
 import SupportSteps from "./SupportSteps";
 import FinanceWorking from "./FinanceWorking";
+import FinanceComparison from "./FinanceComparison";
+import FinanceUseCases from "./FinanceUseCases";
+import FinanceWorkflowAnimation from "./FinanceWorkflowAnimation";
 import ServiceLabel from "@/components/ServiceLabel";
 
 export const metadata: Metadata = {
@@ -353,6 +356,8 @@ export default function FinancePage() {
         </div>
       </section>
 
+      <FinanceComparison />
+
       {/* セクション3｜解決策・メンバー紹介｜SOLUTION */}
       <section className="p-fin-section p-fin-solution" id="solution">
         <div className="p-fin-inner">
@@ -366,7 +371,7 @@ export default function FinancePage() {
             <br className="u-xs" />
             という
             <br />
-            新しいメンバーを。
+            新しい<wbr /><span className="p-fin-solution__heading-end">メンバーを。</span>
           </h2>
           <p className="p-fin-lead">
             貴社の財務経理部に、Silicon Workerが配属されます。
@@ -491,93 +496,16 @@ export default function FinancePage() {
                   Workerが役割を分担しながら、一緒に進めます。
                 </p>
               </div>
-              <ol className="p-fin-timeline__track">
-                {[
-                  {
-                    phase: "01",
-                    time: "月初",
-                    title: "データ取込",
-                    people: ["protein"],
-                    detail: "月次のスタート",
-                  },
-                  {
-                    phase: "02",
-                    time: "収集・整理",
-                    title: "証憑の回収・整理",
-                    people: ["protein", "silicon"],
-                    detail: "未回収を確認",
-                  },
-                  {
-                    phase: "03",
-                    time: "月次締め",
-                    title: "数字を確定",
-                    people: ["protein", "silicon"],
-                    detail: "締めへの影響を共有",
-                  },
-                  {
-                    phase: "04",
-                    time: "読み解く",
-                    title: "差異分析・「なぜ？」の追及",
-                    people: ["silicon"],
-                    detail: "変化の背景を探る",
-                  },
-                  {
-                    phase: "05",
-                    time: "見通す",
-                    title: "予測の更新",
-                    people: ["silicon"],
-                    detail: "先行きへの影響を整理",
-                  },
-                  {
-                    phase: "06",
-                    time: "次の判断へ",
-                    title: "経営会議・論点の整理",
-                    people: ["protein", "silicon"],
-                    detail: "判断材料につなげる",
-                  },
-                ].map((step) => (
-                  <li className="p-fin-timeline__step" key={step.phase}>
-                    <span className="p-fin-timeline__phase">
-                      <span className="p-fin-timeline__number">
-                        {step.phase}
-                      </span>
-                      <span>{step.time}</span>
-                    </span>
-                    <span className="p-fin-timeline__title">{step.title}</span>
-                    <div
-                      className="p-fin-timeline__markers"
-                      aria-label={step.people
-                        .map((person) =>
-                          person === "protein" ? "Protein" : "Silicon Worker",
-                        )
-                        .join("・")}
-                    >
-                      {step.people.map((person) => (
-                        <img
-                          key={person}
-                          className="p-fin-timeline__icon"
-                          src={`/images/finance/${person === "protein" ? "pw" : "sw"}-icon.webp`}
-                          alt={
-                            person === "protein"
-                              ? "Protein Worker"
-                              : "Silicon Worker"
-                          }
-                          width="32"
-                          height="32"
-                        />
-                      ))}
-                    </div>
-                    <span className="p-fin-meta">{step.detail}</span>
-                  </li>
-                ))}
-              </ol>
+              <FinanceWorkflowAnimation />
             </div>
           </div>
           <p className="p-fin-solution__footnote">
-            ※L1〜L5は財務経理の仕事の5段階です。下の6工程はチームの月次ワークフローと役割分担のイメージで、実際の担当範囲は個別に設計します。
+            ※L1〜L5は財務経理の仕事の5段階です。上の6工程はチームの月次ワークフローと役割分担のイメージで、実際の担当範囲は個別に設計します。
           </p>
         </div>
       </section>
+
+      <FinanceUseCases />
 
       {/* セクション4｜業務の進め方｜WORKING */}
       <section className="p-fin-section" id="working">

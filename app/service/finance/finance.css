@@ -42,10 +42,14 @@
   line-height: 1.5;
 }
 
-.p-fin-section h2 span:not(.p-fin-meta) {
+.p-fin-section h2 span:not(.p-fin-meta, .p-fin-solution__heading-end) {
   background-color: var(--color-navy);
   color: var(--color-white);
   padding: 0.1em 0.3em;
+}
+
+.p-fin-solution__heading-end {
+  white-space: nowrap;
 }
 
 .p-fin-section {
