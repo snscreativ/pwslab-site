@@ -4,7 +4,7 @@ import Link from "next/link";
 import "@/styles/service-common.css";
 import "./finance.css";
 import SupportSteps from "./SupportSteps";
-import MonthlyChat from "./MonthlyChat";
+import FinanceWorking from "./FinanceWorking";
 import ServiceLabel from "@/components/ServiceLabel";
 
 export const metadata: Metadata = {
@@ -594,20 +594,9 @@ export default function FinancePage() {
             ProteinとSilicon
             Workerが役割を分担し、数字を次の判断へつなげる働き方のイメージです。
           </p>
-          <div className="p-fin-scene">
-            <h3>
-              <span>SCENE 01</span>月次締め ― 証憑を集め、数字を確定する
-            </h3>
-            <MonthlyChat />
-          </div>
-          <div className="p-fin-scene">
-            <h3>
-              <span>SCENE 02</span>数字を読み解き、次の打ち手を考える
-            </h3>
-            <MonthlyChat channel="予実分析" />
-          </div>
+          <FinanceWorking />
           <p className="p-fin-example-note">
-            ※上記の会話・数値は構想例であり、導入実績や成果を示すものではありません。
+            ※ライブチャットは実際の会話をもとに再構成した表示例です。上記の会話・数値は構想例であり、導入実績や成果を示すものではありません。
           </p>
         </div>
       </section>
