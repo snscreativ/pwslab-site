@@ -5,6 +5,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import ScrollReveal from "@/components/ScrollReveal";
+import ServiceSupport from "@/components/ServiceSupport/ServiceSupport";
 import ServiceLabel from "@/components/ServiceLabel";
 import WorkerIntroduction from "@/components/WorkerIntroduction";
 import "@/styles/service-common.css";
@@ -1113,6 +1114,11 @@ export default function MarketingPage() {
           </div>
         </ScrollReveal>
       </section>
+
+      <ServiceSupport
+        teamStructure="マーケティング体制"
+        departmentName="マーケティング部門"
+      />
 
       <section className="p-marketing-contact" id="contact">
         <div className="p-marketing-contact__shape p-marketing-contact__shape--one" />

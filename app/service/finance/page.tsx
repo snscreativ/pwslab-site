@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import "@/styles/service-common.css";
 import "./finance.css";
-import SupportSteps from "./SupportSteps";
+import ServiceSupport from "@/components/ServiceSupport/ServiceSupport";
 import FinanceWorking from "./FinanceWorking";
 import FinanceComparison from "./FinanceComparison";
 import FinanceUseCases from "./FinanceUseCases";
@@ -720,21 +720,7 @@ export default function FinancePage() {
       </section>
 
       {/* セクション7｜導入支援｜SUPPORT */}
-      <section className="p-fin-section" id="support">
-        <div className="p-fin-inner">
-          <p className="p-fin-label">SUPPORT</p>
-          <h2>
-            PwSが、配属から
-            <br />
-            定着まで伴走します。
-          </h2>
-          <p className="p-fin-lead">
-            PwS共通の4段階フロー。Silicon
-            WorkerだけでなくProtein側も、新しい同僚と働くための準備を整えます。
-          </p>
-          <SupportSteps />
-        </div>
-      </section>
+      <ServiceSupport />
 
       {/* セクション8｜よくある質問｜FAQ */}
       <section className="p-fin-section p-fin-section--soft" id="faq">

@@ -1358,213 +1358,6 @@ article.p-fin-growth-pair__pro {
   line-height: 1.85;
 }
 
-/* ==================== セクション7｜導入支援｜SUPPORT ==================== */
-#support .p-fin-lead {
-  margin-bottom: 3rem;
-}
-
-.p-fin-support-flow {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  margin-bottom: 1.75rem;
-  border-bottom: 1px solid var(--finance-line);
-}
-
-.p-fin-support-flow__step {
-  position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: auto auto;
-  align-content: center;
-  gap: .25rem 1rem;
-  min-width: 0;
-  padding: 1.25rem 1rem 1.25rem 0;
-  border: 0;
-  border-bottom: 2px solid transparent;
-  background: transparent;
-  color: var(--color-text-muted);
-  font: inherit;
-  text-align: center;
-  cursor: pointer;
-  transition: color .2s ease, border-color .2s ease;
-}
-
-.p-fin-support-flow__step:hover,
-.p-fin-support-flow__step.is-active {
-  color: var(--color-navy);
-  border-bottom-color: var(--finance-warm);
-}
-
-.p-fin-support-flow__step:hover {
-  border-bottom-color: var(--color-gold);
-}
-
-.p-fin-support-flow__step:focus-visible {
-  outline: 2px solid var(--finance-warm);
-  outline-offset: 3px;
-}
-
-.p-fin-support-flow__number {
-  align-self: end;
-  font-size: .6875rem;
-  letter-spacing: .1em;
-}
-
-.p-fin-support-flow__step.is-active .p-fin-support-flow__number {
-  color: var(--finance-warm);
-}
-
-.p-fin-support-flow__title {
-  font-size: clamp(16px, 18/1100*100vw, 18px);
-  font-weight: 700;
-  line-height: 1.5;
-}
-
-.p-fin-support-list {
-  display: grid;
-  grid-template-columns: 27% minmax(0, 1fr);
-  overflow: hidden;
-  border: 1px solid var(--color-white);
-  border-radius: 1.25rem;
-  background: rgb(255 255 255 / 92%);
-}
-
-.p-fin-support-list__heading {
-  padding: 2.5rem 2rem;
-  background: linear-gradient(145deg, #fff7f1b3, #fff0e580);
-}
-
-.p-fin-support-list__identity {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 1rem;
-  margin-bottom: 1.5rem;
-}
-
-.p-fin-support-list__identity::after {
-  content: "";
-  flex-basis: 100%;
-  height: 1px;
-  background: linear-gradient(to right, var(--color-pw-bg) 3.5rem, transparent 3.5rem);
-}
-
-.p-fin-support-list__number {
-  color: var(--finance-warm);
-  font-family: var(--font-serif);
-  font-size: 3rem;
-  line-height: 1;
-}
-
-.p-fin-support-list__icon {
-  display: grid;
-  flex: 0 0 5rem;
-  place-items: center;
-  width: 5rem;
-  height: 5rem;
-  color: #ffae0b34;
-}
-
-.p-fin-support-list__icon svg {
-  width: 5rem;
-  height: 5rem;
-  stroke: currentColor;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-width: 1.6;
-}
-
-.p-fin-support-list__heading h3 {
-  margin: 0 0 1rem;
-  color: var(--color-navy);
-  font-size: clamp(1.25rem, 2vw, 1.75rem);
-  font-weight: 600;
-  line-height: 1.6;
-}
-
-.p-fin-support-list__heading p,
-.p-fin-support-list__body>p {
-  margin: 0;
-  color: var(--color-text-muted);
-  font-size: .9375rem;
-  line-height: 1.9;
-}
-
-.p-fin-support-list__body {
-  min-width: 0;
-  padding: 2.5rem;
-}
-
-.p-fin-support-list__body>p {
-  margin-bottom: 1.5rem;
-}
-
-.p-fin-support-step-flow {
-  display: flex;
-  align-items: stretch;
-  gap: 2.75rem;
-  margin: 0 0 1.5rem;
-  padding: 0;
-  list-style: none;
-}
-
-.p-fin-support-step-flow li {
-  position: relative;
-  display: grid;
-  place-items: center;
-  flex: 1;
-  padding: .875rem 1rem;
-  border-radius: .75rem;
-  background: #fff3ed;
-  color: var(--color-navy);
-  font-size: .8125rem;
-  font-weight: 600;
-  line-height: 1.6;
-}
-
-.p-fin-support-step-flow li+li::before {
-  content: "→";
-  position: absolute;
-  left: -2rem;
-  color: var(--finance-warm);
-  font-size: 1.25rem;
-}
-
-.p-fin-support-list__items {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0 2.5rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.p-fin-support-list__items li {
-  display: flex;
-  align-items: baseline;
-  gap: .75rem;
-  padding: .875rem 0;
-  border-bottom: 1px solid var(--finance-line);
-  color: var(--color-navy);
-  font-size: .875rem;
-  line-height: 1.65;
-}
-
-.p-fin-support-list__items li::before {
-  content: "";
-  flex: 0 0 .3125rem;
-  width: .3125rem;
-  height: .3125rem;
-  border-radius: 50%;
-  background: var(--finance-warm);
-}
-
-.p-fin-support-list__body>.p-fin-support-list__message {
-  margin: 0;
-  padding-top: 1.25rem;
-  color: var(--color-navy);
-}
-
 /* ==================== セクション8｜よくある質問｜FAQ ==================== */
 
 .p-fin-inner--narrow {
@@ -1714,19 +1507,6 @@ p.p-fin-contact__eyecatch {
 }
 
 @media (max-width: 900px) {
-  .p-fin-support-flow {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .p-fin-support-list {
-    grid-template-columns: 1fr;
-  }
-
-  .p-fin-support-list__heading,
-  .p-fin-support-list__body {
-    padding: 1.75rem;
-  }
-
   .p-fin-timeline__track {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
@@ -1901,10 +1681,6 @@ p.p-fin-contact__eyecatch {
     left: 17%;
   }
 
-  .p-fin-support-list__body {
-    padding: 1.75rem 0.5rem;
-  }
-
   .p-fin-faq-item summary {
     padding: 1.625rem 0.5rem;
   }
@@ -1960,33 +1736,9 @@ p.p-fin-contact__eyecatch {
     grid-row: auto;
     grid-column: auto;
   }
-
-  .p-fin-support-step-flow {
-    flex-direction: column;
-    gap: 1.75rem;
-  }
-
-  .p-fin-support-step-flow li+li::before {
-    left: 50%;
-    top: -1.75rem;
-    transform: translateX(-50%) rotate(90deg);
-  }
-
-  .p-fin-support-list__items {
-    grid-template-columns: 1fr;
-  }
-
 }
 
 @media (max-width: 600px) {
-  .p-fin-support-flow__title {
-    padding-right: 0;
-  }
-
-  .p-fin-support-flow__step::after {
-    display: none;
-  }
-
   .p-fin-growth-closing {
     margin-top: 2.625rem;
   }
@@ -2112,10 +1864,6 @@ p.p-fin-contact__eyecatch {
 
   .p-fin-growth-closing {
     line-height: 1.4;
-  }
-
-  .p-fin-support-flow__title>span {
-    display: block;
   }
 }
 
