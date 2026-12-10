@@ -57,7 +57,7 @@ export default async function HomePage() {
             href="/research/ai-collaboration-2026"
             className="p-top-news__link"
           >
-            AIを同僚に迎えた人に見られた、3つの変化
+            iU組織研究機構による「AI協働組織調査2026」の結果をご紹介
             <span className="p-top-news__arrow">›</span>
           </a>
         </div>

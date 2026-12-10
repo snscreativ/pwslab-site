@@ -59,6 +59,22 @@
 }
 
 
+/* 調査レポート｜メニュー幅を変えずに注目ラベルを表示 */
+.l-header__attention {
+  color: var(--color-orange);
+  font-family: var(--font-sans);
+  font-size: .6875rem;
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.l-header__nav .l-header__attention {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + -4px);
+}
+
 /*----------- サービス サブメニュー ------------*/
 .l-header__nav-item {
   display: flex;
@@ -297,6 +313,12 @@
     letter-spacing: 0.04em;
     color: var(--color-navy);
     padding-left: 1.5rem;
+  }
+
+  .l-header__sp-nav .l-header__attention {
+    display: inline-block;
+    margin-left: .75rem;
+    vertical-align: middle;
   }
 
   .l-header__sp-ttl {

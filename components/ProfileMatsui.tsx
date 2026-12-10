@@ -1,6 +1,10 @@
+import type { ReactNode } from "react";
 import "@/styles/profile.css";
 
-export default function ProfileMatsui({ embedded = false }: { embedded?: boolean }) {
+export default function ProfileMatsui({ embedded = false, descriptionSuffix }: {
+  embedded?: boolean;
+  descriptionSuffix?: ReactNode;
+}) {
   return (
     <aside
       className={`c-profile${embedded ? " c-profile--embedded" : ""}`}
@@ -23,6 +27,7 @@ export default function ProfileMatsui({ embedded = false }: { embedded?: boolean
 
         <p className="c-profile__text">
           雇用関係の政策や法令を、企業の人材戦略と融合して推進する領域の専門家。AI関連の支援にも注力。ほか、社労士の価値の向上に繋がる新しい業務モデルや知見の発信も多く手掛けている。
+          {descriptionSuffix}
         </p>
       </div>
     </aside>

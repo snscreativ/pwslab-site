@@ -82,22 +82,115 @@ export default function ResearchPage() {
         <div className="l-inner l-inner--narrow">
           <p className="c-label">RESEARCH / AI協働組織調査2026</p>
           <h1 className="c-heading-primary p-research__title">
-            iU組織研究機構が
-            <br className="u-xs" />
-            AI協働を調査。
+            <span>比較調査で見えた、</span>
             <br />
-            働き方とやりがいに
-            <br className="u-xs" />
-            見られた変化
+            <span>AIを同僚に迎える</span>
+            <span>働き方の特徴</span>
           </h1>
-          <div className="c-text p-research__prose">
-            <p>
-              AIを便利な道具として使うことと、一緒に働く「同僚」として迎えること。
-            </p>
-            <p>この2つの働き方には、どのような違いがあるのでしょうか。</p>
-            <p>
-              <a href="https://i-usoshiki.jpnx.org/" target="_blank" rel="noopener" className="p-research__text-link">一般社団法人情報経営イノベーション組織研究機構</a>（以下、iU組織研究機構）による調査から、AIとの関わり方によって、仕事の進め方ややりがいに異なる特徴が見られました。
-            </p>
+          <div className="p-research__hero-info">
+            <dl className="p-research__hero-facts">
+              <div className="p-research__hero-info-row">
+                <dt>調査機関</dt>
+                <dd>
+                  <a
+                    className="p-research__hero-logo"
+                    href="https://i-usoshiki.jpnx.org/"
+                    target="_blank"
+                    rel="noopener"
+                  >
+                    <img
+                      src="/images/research/iu-logo.webp"
+                      alt="iU組織研究機構 公式サイト"
+                      width={800}
+                      height={168}
+                    />
+                    <span className="p-research__sr-only">
+                      （新しいタブで開きます）
+                    </span>
+                  </a>
+                </dd>
+              </div>
+              <div className="p-research__hero-info-row">
+                <dt>調査対象</dt>
+                <dd>
+                  <span className="p-research__info-phrase">
+                    Mamasan&amp;Company
+                  </span>
+                  <span className="p-research__info-phrase">株式会社</span>
+                </dd>
+              </div>
+            </dl>
+            <div className="p-research__researcher">
+              <img
+                className="p-research__researcher-photo"
+                src="/images/profile/matsui.png"
+                alt="松井勇策氏"
+                width={70}
+                height={70}
+              />
+              <div>
+                <p className="p-research__researcher-label">調査・分析</p>
+                <p className="p-research__researcher-name">松井 勇策</p>
+                <p className="p-research__researcher-role">
+                  <span className="p-research__info-phrase">
+                    iU組織研究機構代表理事・
+                  </span>
+                  <span className="p-research__info-phrase">
+                    社会保険労務士
+                  </span>
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 調査資料 */}
+      <section className="l-section p-research__section p-research__section--color">
+        <div className="l-inner l-inner--narrow">
+          <h2 className="c-heading-secondary p-research__heading">
+            <span className="p-research__heading-phrase">調査報告書・</span>
+            <span className="p-research__heading-phrase">ホワイトペーパー</span>
+          </h2>
+          <div className="p-research__report">
+            <a
+              className="p-research__report-cover"
+              href="https://i-usoshiki.jpnx.org/archives/3963"
+              target="_blank"
+              rel="noopener"
+            >
+              <img
+                src="/images/research/ai-collaboration-2026-whitepaper-static.png"
+                alt="AI協働組織調査2026 ホワイトペーパーの表紙"
+                width={1152}
+                height={648}
+                loading="lazy"
+              />
+              <span className="p-research__sr-only">
+                資料の掲載ページを見る（新しいタブで開きます）
+              </span>
+            </a>
+            <div>
+              <p className="c-text">
+                調査の詳細な結果や回答者の声は、iU組織研究機構の掲載ページからご覧いただけます。
+              </p>
+              <div className="p-research__links">
+                <a
+                  href="https://i-usoshiki.jpnx.org/archives/3963"
+                  target="_blank"
+                  rel="noopener"
+                  className="c-button c-button--text"
+                >
+                  調査報告書・ホワイトペーパーの詳細を見る
+                  <span className="c-icon-arrow" aria-hidden="true">
+                    ↗
+                  </span>
+                  <span className="p-research__sr-only">
+                    （新しいタブで開きます）
+                  </span>
+                </a>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -353,7 +446,25 @@ export default function ResearchPage() {
           </h2>
           <div className="c-text p-research__prose">
             <p>
-              今回の調査は、<a href="https://i-usoshiki.jpnx.org/" target="_blank" rel="noopener" className="p-research__text-link">iU組織研究機構</a>が、<a href="https://mama-sun.com/jp/" target="_blank" rel="noopener" className="p-research__text-link">Mamasan&amp;Company株式会社</a>で働くワーカーを対象に実施したものです。
+              今回の調査は、
+              <a
+                href="https://i-usoshiki.jpnx.org/"
+                target="_blank"
+                rel="noopener"
+                className="p-research__text-link"
+              >
+                iU組織研究機構
+              </a>
+              が、
+              <a
+                href="https://mama-sun.com/jp/"
+                target="_blank"
+                rel="noopener"
+                className="p-research__text-link"
+              >
+                Mamasan&amp;Company株式会社
+              </a>
+              で働くワーカーを対象に実施したものです。
             </p>
             <p>
               回答者をAIとの関わり方によって3つのグループに分け、働き方や仕事のやりがいなどを比較しました。
@@ -398,37 +509,13 @@ export default function ResearchPage() {
           </p>
         </div>
       </section>
-
-      {/* 調査資料・研究機関 */}
+      {/* 研究機関・プロフィール */}
       <section className="l-section p-research__section p-research__section--color">
         <div className="l-inner l-inner--narrow">
-          <h2 className="c-heading-secondary p-research__heading">
-            <span className="p-research__heading-phrase">調査報告書・</span>
-            <span className="p-research__heading-phrase">ホワイトペーパー</span>
-          </h2>
-          <p className="c-text">
-            今回紹介した調査の詳細な結果や回答者の声は、iU組織研究機構の掲載ページからご覧いただけます。
-          </p>
-          <div className="p-research__links">
-            <a
-              href="https://i-usoshiki.jpnx.org/archives/3963"
-              target="_blank"
-              rel="noopener"
-              className="c-button c-button--text"
-            >
-              調査報告書・ホワイトペーパーの詳細を見る
-              <span className="c-icon-arrow" aria-hidden="true">
-                ↗
-              </span>
-              <span className="p-research__sr-only">
-                （新しいタブで開きます）
-              </span>
-            </a>
-          </div>
           <div className="p-research__institute">
-            <h3 className="p-research__institute-title">
+            <h2 className="c-heading-secondary p-research__heading">
               iU組織研究機構について
-            </h3>
+            </h2>
             <div className="p-research__institute-intro">
               <a
                 href="https://i-usoshiki.jpnx.org/"
@@ -454,7 +541,16 @@ export default function ResearchPage() {
             <div className="c-text p-research__prose">
               <ProfileMatsui />
               <p>
-                代表理事の松井勇策氏は、社会保険労務士としても活動し、<a href="https://mama-sun.com/jp/" target="_blank" rel="noopener" className="p-research__text-link">Mamasan&amp;Company株式会社</a>および株式会社PwSの顧問として、働き方・雇用関連の支援を行っています。
+                代表理事の松井勇策氏は、社会保険労務士としても活動し、
+                <a
+                  href="https://mama-sun.com/jp/"
+                  target="_blank"
+                  rel="noopener"
+                  className="p-research__text-link"
+                >
+                  Mamasan&amp;Company株式会社
+                </a>
+                および株式会社PwSの顧問として、働き方・雇用関連の支援を行っています。
               </p>
             </div>
           </div>

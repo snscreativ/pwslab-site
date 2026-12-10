@@ -144,7 +144,7 @@ export default function Header() {
         <Link href="/#diagnosis">AI診断</Link>
         <Link href="/#company">企業情報</Link>
         <Link href="/knowledge">知見</Link>
-        <Link href="/research/ai-collaboration-2026">調査レポート</Link>
+        <Link href="/research/ai-collaboration-2026" className="l-header__research-link">調査レポート<span className="l-header__attention">注目</span></Link>
         <Link href="/news">お知らせ</Link>
       </nav>
 
@@ -216,8 +216,8 @@ export default function Header() {
           <Link href="/knowledge" onClick={closeMenu}>
             知見
           </Link>
-          <Link href="/research/ai-collaboration-2026" onClick={closeMenu}>
-            調査レポート
+          <Link href="/research/ai-collaboration-2026" onClick={closeMenu} className="l-header__research-link">
+            調査レポート<span className="l-header__attention">注目</span>
           </Link>
           <Link href="/news" onClick={closeMenu}>
             お知らせ
