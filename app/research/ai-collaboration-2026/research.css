@@ -115,7 +115,7 @@
   max-width: 100%;
 }
 
-/* 資料案内｜表紙と説明 */
+/* 資料案内｜表紙・PDFリンク・掲載ページの案内 */
 .p-research__report {
   display: grid;
   grid-template-columns: 300px minmax(0, 1fr);
@@ -125,20 +125,28 @@
 }
 
 .p-research__report-cover {
-  display: block;
   max-width: 100%;
-  transition: opacity .2s;
-}
-
-.p-research__report-cover:hover,
-.p-research__report-cover:focus-visible {
-  opacity: .8;
 }
 
 .p-research__report-cover img {
   display: block;
   width: 100%;
   height: auto;
+}
+
+.p-research__pdf-links {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+}
+
+.p-research__pdf-links .c-button {
+  justify-self: start;
+  max-width: 100%;
+}
+
+.p-research__report-details {
+  grid-column: 1 / -1;
 }
 
 .p-research__heading {
@@ -478,7 +486,7 @@
 
 @media (max-width: 600px) {
 
-  /*----- 資料案内｜表紙の下に説明を配置 -----*/
+  /*----- 資料案内｜PDFリンクと表紙・説明を縦並びに配置 -----*/
   .p-research__report {
     grid-template-columns: minmax(0, 1fr);
     gap: 1.25rem;

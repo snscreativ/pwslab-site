@@ -153,12 +153,7 @@ export default function ResearchPage() {
             <span className="p-research__heading-phrase">ホワイトペーパー</span>
           </h2>
           <div className="p-research__report">
-            <a
-              className="p-research__report-cover"
-              href="https://i-usoshiki.jpnx.org/archives/3963"
-              target="_blank"
-              rel="noopener"
-            >
+            <div className="p-research__report-cover">
               <img
                 src="/images/research/ai-collaboration-2026-whitepaper-static.png"
                 alt="AI協働組織調査2026 ホワイトペーパーの表紙"
@@ -166,11 +161,38 @@ export default function ResearchPage() {
                 height={648}
                 loading="lazy"
               />
-              <span className="p-research__sr-only">
-                資料の掲載ページを見る（新しいタブで開きます）
-              </span>
-            </a>
-            <div>
+            </div>
+            <div className="p-research__pdf-links">
+              <a
+                href="/research/pdf/2026/whitepaper.pdf"
+                target="_blank"
+                rel="noopener"
+                className="c-button c-button--text"
+              >
+                <span>ホワイトペーパーを見る（PDF）</span>
+                <span className="c-icon-arrow" aria-hidden="true">
+                  ↗
+                </span>
+                <span className="p-research__sr-only">
+                  （新しいタブで開きます）
+                </span>
+              </a>
+              <a
+                href="/research/pdf/2026/research-release.pdf"
+                target="_blank"
+                rel="noopener"
+                className="c-button c-button--text"
+              >
+                <span>調査報告書を見る（PDF）</span>
+                <span className="c-icon-arrow" aria-hidden="true">
+                  ↗
+                </span>
+                <span className="p-research__sr-only">
+                  （新しいタブで開きます）
+                </span>
+              </a>
+            </div>
+            <div className="p-research__report-details">
               <p className="c-text">
                 調査の詳細な結果や回答者の声は、iU組織研究機構の掲載ページからご覧いただけます。
               </p>
@@ -181,7 +203,7 @@ export default function ResearchPage() {
                   rel="noopener"
                   className="c-button c-button--text"
                 >
-                  調査報告書・ホワイトペーパーの詳細を見る
+                  <span>iU組織研究機構の掲載ページへ</span>
                   <span className="c-icon-arrow" aria-hidden="true">
                     ↗
                   </span>
