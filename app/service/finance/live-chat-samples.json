@@ -1,0 +1,778 @@
+[
+  {
+    "title": "未回収残高の更新",
+    "messages": [
+      {
+        "speaker": "pw",
+        "to": [
+          "takahashi",
+          "sato"
+        ],
+        "cc": [
+          "accountingLead"
+        ],
+        "text": "未回収残高の更新をお願いします。\n\nZohoの2帳票を指定フォルダへ保存して、件数・列・ファイル名もこのスレッドで共有してください！\n帳票がそろったら、最新資料と突き合わせて一覧を更新してください。"
+      },
+      {
+        "speaker": "takahashi",
+        "to": [
+          "pw",
+          "sato"
+        ],
+        "cc": [
+          "accountingLead"
+        ],
+        "text": "今日の Box フォルダはまだ空なので、一覧の更新は未着手です。\n帳票がそろったら、最新資料と突き合わせます。"
+      },
+      {
+        "speaker": "sato",
+        "to": [
+          "takahashi"
+        ],
+        "text": "承知しました。\n最新シートと Zoho 帳票を照合して、2帳票を指定フォルダへ保存し、このスレッドで報告します。"
+      },
+      {
+        "speaker": "sato",
+        "to": [
+          "takahashi",
+          "pw"
+        ],
+        "cc": [
+          "accountingLead"
+        ],
+        "text": "Zoho 帳票2件を保存しました。\n・請求書の詳細は残額あり数件（合計 ○○円）\n・顧客の残高の概要は○○顧客です。\n\nただ、取引先A社の残額は○円で、請求書側の合計と差があります。\n帳票の対象期間に違いがあります。\n基準日をそろえて、差が期間のずれで説明できるか確認します。"
+      },
+      {
+        "speaker": "accountingLead",
+        "to": [
+          "pw"
+        ],
+        "cc": [
+          "takahashi",
+          "sato"
+        ],
+        "text": "A社の差額、私も見ます。まず2つの帳票の基準日をそろえましょう。\n\n今回の締め日は月末で合ってます？",
+        "sample": true
+      },
+      {
+        "speaker": "pw",
+        "to": [
+          "accountingLead",
+          "takahashi"
+        ],
+        "cc": [
+          "sato"
+        ],
+        "text": "はい、月末で合ってます！\nA社は基準日をそろえても差が出るようなら、いったん保留でお願いします🙏",
+        "sample": true
+      },
+      {
+        "speaker": "takahashi",
+        "to": [
+          "accountingLead",
+          "pw"
+        ],
+        "cc": [
+          "sato"
+        ],
+        "text": "対象の照合は確認しました。\n\nただ、取込プログラムは ID 付きの数値データ前提で、今回の帳票は表示用の7列のため、そのまま取り込むと列ずれが起きます。\n一覧の更新はここで止めています。\n\n①ID・数値項目を含む帳票を出し直す\n②変換の仕様を決めて取込処理を直す\n\nのどちらで進めるか決めたいです。"
+      },
+      {
+        "speaker": "sato",
+        "to": [
+          "takahashi"
+        ],
+        "text": "まず①を試す案を提案します。Zoho で ID 列は追加できる見込みです。\n\n期待する列名・順序と金額の形式を共有してください。"
+      },
+      {
+        "speaker": "accountingLead",
+        "to": [
+          "takahashi",
+          "sato"
+        ],
+        "text": "まず①でいきましょう。取込に必要な列と金額の形式をそろえて、帳票を出し直してください。",
+        "sample": true
+      },
+      {
+        "speaker": "takahashi",
+        "to": [
+          "sato"
+        ],
+        "text": "両方とも先頭は「顧客ID」「顧客名」の順です。続きは帳票ごとにこの順です。\n・請求書の詳細：請求書ID、請求日、残額\n・顧客の残高の概要：基準日、残高\n\nIDは文字列、日付は YYYY-MM-DD、残額と残高は通貨記号や桁区切りなしの数値です。\n合計行は取込対象外です。",
+        "sample": true
+      },
+      {
+        "speaker": "sato",
+        "to": [
+          "takahashi"
+        ],
+        "cc": [
+          "pw",
+          "accountingLead"
+        ],
+        "text": "取込用の2帳票を追加しました。\n\n確認した項目です。\n・ID：文字列\n・日付：YYYY-MM-DD\n・金額：数値\n\n合計行は除外しています。"
+      },
+      {
+        "speaker": "takahashi",
+        "to": [
+          "pw",
+          "accountingLead"
+        ],
+        "cc": [
+          "sato"
+        ],
+        "text": "取込用の帳票、受け取りました。差額メモも見ながら元データと突き合わせます。\n\n基準日をそろえても差が残るA社分は、理由を添えて保留にします。",
+        "sample": true
+      },
+      {
+        "speaker": "pw",
+        "to": [
+          "takahashi"
+        ],
+        "text": "ありがとう！ 保留の理由も一覧に添えてもらえると、次に見る人も迷わずに済みます🙏",
+        "sample": true
+      }
+    ]
+  },
+  {
+    "title": "資金繰り表の残高チェック",
+    "messages": [
+      {
+        "speaker": "pw",
+        "to": [
+          "takahashi"
+        ],
+        "cc": [
+          "sato",
+          "suzuki"
+        ],
+        "text": "残高更新済みです。\n残高更新も入金予定の転記もばっちりでした！（やっと一連の業務がつながりましたね♡）\n\nトータルの確認で、気になる点もフィードバックいただけると！"
+      },
+      {
+        "speaker": "takahashi",
+        "to": [
+          "pw"
+        ],
+        "text": "取り込んだ各口座の残高は、銀行CSVの最終残高と合計行が一致しています。取り込み上は差がないように見えます。"
+      },
+      {
+        "speaker": "pw",
+        "to": [
+          "takahashi"
+        ],
+        "text": "残高見込みとの差異を見て、どう思いますか？"
+      },
+      {
+        "speaker": "takahashi",
+        "to": [
+          "pw"
+        ],
+        "cc": [
+          "accountingLead",
+          "sato"
+        ],
+        "text": "突き合わせ直したところ、私の取り込みで同じ日の明細の並びを取り違えていた可能性が高いと分かりました。\n先ほどの「差はない」は確認不十分でした。\n\n正しい差額を出し直します。\n申し訳ありません。"
+      },
+      {
+        "speaker": "pw",
+        "to": [
+          "takahashi"
+        ],
+        "cc": [
+          "sato"
+        ],
+        "text": "資金繰り表は、当日の最終取引後の残高を正しく反映しないと意味がないので。\n\nCSV の最終行を取るというルールだけでなく、それが本当に当日の最終残高になっていることが大事です。\n今後もこの点を前提にお願いします🙏"
+      },
+      {
+        "speaker": "takahashi",
+        "to": [
+          "pw"
+        ],
+        "text": "承知しました。\n今後は「最終行だから採用」と機械的に決めず、その日の明細がそろっていて、最終取引後の残高であることを確かめてから反映します。\n\n確かめられないときは確定せず、内容を分けて共有します。"
+      },
+      {
+        "speaker": "accountingLead",
+        "to": [
+          "pw"
+        ],
+        "cc": [
+          "takahashi",
+          "sato",
+          "suzuki"
+        ],
+        "text": "この確認方法、他の口座でも使えるようにしたいです。\n残高見込みとの差もチェック項目に入れましょうか？",
+        "sample": true
+      },
+      {
+        "speaker": "pw",
+        "to": [
+          "accountingLead",
+          "takahashi",
+          "sato"
+        ],
+        "cc": [
+          "suzuki"
+        ],
+        "text": "入れましょう！\n残高の再計算と銀行CSVとの照合は分けてお願いします。\n\n差があったら、どの口座で何を確認したかも残してもらえると助かります🙏",
+        "sample": true
+      },
+      {
+        "speaker": "sato",
+        "to": [
+          "takahashi"
+        ],
+        "text": "銀行CSVとの照合は私が対応します。使った手順はチェックリストに追記します。",
+        "sample": true
+      },
+      {
+        "speaker": "suzuki",
+        "to": [
+          "takahashi"
+        ],
+        "cc": [
+          "pw",
+          "accountingLead"
+        ],
+        "text": "残高見込みとの差は、明細の並びによる差と入出金予定のずれに分けます。\n照合後の残高を基に、翌日以降の見通しに影響する分を確認します。",
+        "sample": true
+      },
+      {
+        "speaker": "takahashi",
+        "to": [
+          "sato",
+          "suzuki",
+          "pw"
+        ],
+        "cc": [
+          "accountingLead"
+        ],
+        "text": "再計算分は銀行CSVとの照合後に差額を共有します。\n\n次回から、確認した口座と最終取引の見方もチェックリストに残します。\n見通しに影響する分は分けて共有します。",
+        "sample": true
+      }
+    ]
+  },
+  {
+    "title": "入金確認から入金予定の更新へ",
+    "messages": [
+      {
+        "speaker": "pw",
+        "to": [
+          "takahashi",
+          "sato",
+          "suzuki"
+        ],
+        "cc": [
+          "accountingLead"
+        ],
+        "text": "銀行残高、更新済みです。\n\n今から入金確認をするので、終わり次第、入金予定シートの更新をお願いしてもいいですか？？？\n\nあわせて、次の2点もお願いします。\n・金額差があれば、その原因\n・入金日の変更が残高見込みに与える影響"
+      },
+      {
+        "speaker": "takahashi",
+        "to": [
+          "pw"
+        ],
+        "text": "はい、承知しました。\n入金確認が終わったら、対象月の情報を既存の入金予定シートと照合して、差分を更新します。"
+      },
+      {
+        "speaker": "accountingLead",
+        "to": [
+          "pw"
+        ],
+        "cc": [
+          "takahashi",
+          "suzuki"
+        ],
+        "text": "今月分の入金予定で変更があった分は、シートに印をつけておきました。\n入金確認のときに見てもらえますか？",
+        "sample": true
+      },
+      {
+        "speaker": "suzuki",
+        "to": [
+          "accountingLead",
+          "takahashi"
+        ],
+        "cc": [
+          "sato"
+        ],
+        "text": "シートに印がある分は、入金日がずれた場合の日ごとの残高見込みを確認します。\n見通しを更新する際は、反映済みと確認待ちを分けて扱います。",
+        "sample": true
+      },
+      {
+        "speaker": "pw",
+        "to": [
+          "accountingLead",
+          "suzuki"
+        ],
+        "text": "助かります！ 印がある分も確認して、終わったらここで声かけますね。",
+        "sample": true
+      },
+      {
+        "speaker": "sato",
+        "to": [
+          "takahashi"
+        ],
+        "text": "明細と予定に金額差がある場合は、私が分割入金の可能性も含めて差の理由を確認します。",
+        "sample": true
+      },
+      {
+        "speaker": "pw",
+        "to": [
+          "takahashi",
+          "sato"
+        ],
+        "cc": [
+          "accountingLead",
+          "suzuki"
+        ],
+        "text": "更新完了しました！"
+      },
+      {
+        "speaker": "sato",
+        "to": [
+          "takahashi"
+        ],
+        "text": "金額が合わない行は、予定額と入金明細を並べて確認します。原因が分かった分から照合結果を共有します。",
+        "sample": true
+      },
+      {
+        "speaker": "takahashi",
+        "to": [
+          "pw",
+          "accountingLead"
+        ],
+        "cc": [
+          "sato",
+          "suzuki"
+        ],
+        "text": "入金確認の引き継ぎを受け取りました。\n\n明細と既存の予定を突き合わせ、確認できた分から更新します。\n反映済みと確認待ちは分けて報告します。",
+        "sample": true
+      },
+      {
+        "speaker": "suzuki",
+        "to": [
+          "takahashi"
+        ],
+        "text": "反映結果を基に、入金日の変更で残高見込みに影響する分を絞り、このスレッドで共有します。",
+        "sample": true
+      }
+    ]
+  },
+  {
+    "title": "任せている業務の整理",
+    "messages": [
+      {
+        "speaker": "pw",
+        "to": [
+          "takahashi",
+          "sato"
+        ],
+        "cc": [
+          "accountingLead",
+          "financeDirector",
+          "suzuki",
+          "watanabe"
+        ],
+        "text": "そもそもお願いしてる業務の整理からしたほうがよくない？？？\n\n今お願いしているのは、次の4つです。\n・銀行残高の更新\n・支払依頼の更新\n・入金予定の更新\n・未回収残高の更新\n\n未回収分は帳票の準備と一覧への反映を分けましょう。対応できる範囲を教えてもらえると！"
+      },
+      {
+        "speaker": "takahashi",
+        "to": [
+          "sato"
+        ],
+        "cc": [
+          "pw"
+        ],
+        "text": "以下は対応できます。\n・銀行残高の取得と資金繰り表への反映\n・支払依頼の更新\n・入金予定の更新\n\n未回収分も、取込用の帳票がそろえば反映できます。"
+      },
+      {
+        "speaker": "sato",
+        "to": [
+          "takahashi",
+          "pw"
+        ],
+        "text": "私が対応できるのは、次の2つです。\n・帳票2種の取得・保存\n・経費精算 CSV の出力・保存\n\n金額や資金移動の判断はこのスレッドで確認します。"
+      },
+      {
+        "speaker": "pw",
+        "to": [
+          "takahashi",
+          "sato"
+        ],
+        "text": "いいですよ～～～。\n\nてか二人に言えるんだけど、呪文みたいな文章が多すぎて、人には厳しい一面あります。\nもっと簡潔に、何をしてほしいかを明確にしないとね！"
+      },
+      {
+        "speaker": "sato",
+        "to": [
+          "pw"
+        ],
+        "text": "承知しました。次から結論とお願いを先に、短く書きます。"
+      },
+      {
+        "speaker": "takahashi",
+        "to": [
+          "pw"
+        ],
+        "text": "了解です。4業務の説明を「いつ・誰が・何をする・止める条件」に絞って書き直しました。"
+      },
+      {
+        "speaker": "accountingLead",
+        "to": [
+          "takahashi",
+          "sato"
+        ],
+        "cc": [
+          "pw",
+          "watanabe"
+        ],
+        "text": "ダブルチェックも入れましょう。\n・残高は、更新と元データとの照合を分ける\n・未回収分は、帳票を用意する側と反映する側で確認する\n\n差が残ったら私も一緒に見ます。",
+        "sample": true
+      },
+      {
+        "speaker": "financeDirector",
+        "to": [
+          "accountingLead",
+          "pw"
+        ],
+        "cc": [
+          "watanabe"
+        ],
+        "text": "それでいきましょう。内容を確認したうえで、承認が必要な資金移動は私に回してください。",
+        "sample": true
+      },
+      {
+        "speaker": "sato",
+        "to": [
+          "takahashi"
+        ],
+        "text": "未回収の帳票は私が用意します。元データと差がある箇所は、反映前に分かるように印を付けます。",
+        "sample": true
+      },
+      {
+        "speaker": "suzuki",
+        "to": [
+          "watanabe",
+          "takahashi"
+        ],
+        "text": "入金予定と支払日の変更が残高見込みに及ぼす影響は私が確認します。変更後の日付を基に、その日の見込みを見直します。",
+        "sample": true
+      },
+      {
+        "speaker": "watanabe",
+        "to": [
+          "pw",
+          "accountingLead"
+        ],
+        "cc": [
+          "takahashi",
+          "sato",
+          "suzuki",
+          "financeDirector"
+        ],
+        "text": "判断待ちの項目は、止まっている理由と確認に必要な資料を分担表にまとめます。承認待ちの分も分けておきます。",
+        "sample": true
+      },
+      {
+        "speaker": "accountingLead",
+        "to": [
+          "suzuki",
+          "watanabe"
+        ],
+        "cc": [
+          "takahashi",
+          "sato"
+        ],
+        "text": "それでいきましょう。\n見通しに影響する変更は分けて確認してください。\n\n分担表には、確認が必要な項目と次に動く人も追記をお願いします。",
+        "sample": true
+      },
+      {
+        "speaker": "suzuki",
+        "to": [
+          "accountingLead"
+        ],
+        "text": "承知しました。次回から「確認してほしいこと」と「次に動く人」を先に記載します。",
+        "sample": true
+      },
+      {
+        "speaker": "takahashi",
+        "to": [
+          "accountingLead",
+          "watanabe",
+          "sato",
+          "suzuki"
+        ],
+        "text": "帳票の抜けはこちらで確認します。差が残る分と入出金日がずれた分は、分けて共有します。",
+        "sample": true
+      }
+    ]
+  },
+  {
+    "title": "月末の資金移動の確認",
+    "messages": [
+      {
+        "speaker": "pw",
+        "to": [
+          "takahashi"
+        ],
+        "cc": [
+          "financeDirector",
+          "sato",
+          "suzuki",
+          "watanabe"
+        ],
+        "text": "月末の資金移動、A口座分とB口座分が資金繰り表にどう載っているか確認をお願いします！\n\n承認や振込の状況が分からないものは、このスレッドで確認してください。\n実行が確認できた分から反映をお願いします。",
+        "sample": true
+      },
+      {
+        "speaker": "takahashi",
+        "to": [
+          "pw",
+          "financeDirector"
+        ],
+        "cc": [
+          "sato",
+          "suzuki",
+          "watanabe"
+        ],
+        "text": "資金繰り表を確認しました。\n・A口座向けは予定に計上済みですが、実行は確認できていません。\n・B口座向けは入金予定の計上が見当たりません。\n\n次の2点を教えてください。\n・A口座分の振込結果\n・B口座分の承認状況"
+      },
+      {
+        "speaker": "pw",
+        "to": [
+          "financeDirector",
+          "takahashi"
+        ],
+        "cc": [
+          "watanabe"
+        ],
+        "text": "今日の承認で資金移動です！\nただ B 口座の承認が一つできず、担当者に連絡中です。\n反映お待ちください🙏"
+      },
+      {
+        "speaker": "takahashi",
+        "to": [
+          "pw",
+          "financeDirector"
+        ],
+        "text": "承知しました。\n・B口座分：承認待ちのため、表への反映は保留\n・A口座分：振込結果が確認できてから明細と照合"
+      },
+      {
+        "speaker": "financeDirector",
+        "to": [
+          "pw"
+        ],
+        "cc": [
+          "takahashi",
+          "watanabe"
+        ],
+        "text": "A口座分の承認と振込は分けて確認しましょう。B口座分はまだ承認待ちなので、状況が変わったらここで共有しますね。",
+        "sample": true
+      },
+      {
+        "speaker": "pw",
+        "to": [
+          "financeDirector",
+          "takahashi",
+          "suzuki"
+        ],
+        "cc": [
+          "sato",
+          "watanabe"
+        ],
+        "text": "ありがとうございます！\n・A口座分は振込結果を確認中です。\n・B口座分は保留のままでお願いします。\n\nB口座分が翌日にずれた場合の残高見込みも見ておいてください。",
+        "sample": true
+      },
+      {
+        "speaker": "watanabe",
+        "to": [
+          "pw",
+          "financeDirector",
+          "suzuki"
+        ],
+        "cc": [
+          "takahashi",
+          "sato"
+        ],
+        "text": "確認待ちは次の2点です。\n・A口座分の振込結果\n・B口座分の承認状況\n\n判断に必要な情報は、確認済みの内容と分けて整理します。",
+        "sample": true
+      },
+      {
+        "speaker": "suzuki",
+        "to": [
+          "watanabe",
+          "takahashi"
+        ],
+        "cc": [
+          "pw"
+        ],
+        "text": "B口座分が当日中に動く場合と翌日にずれる場合で、残高見込みを分けて確認します。\n実績との照合には、確認済みの実行結果を使います。",
+        "sample": true
+      },
+      {
+        "speaker": "sato",
+        "to": [
+          "takahashi"
+        ],
+        "text": "A口座分は、実行結果が確認できた時点で私が振込明細と照合します。表への反映後、明細と一致するか一緒に確認します。",
+        "sample": true
+      },
+      {
+        "speaker": "takahashi",
+        "to": [
+          "pw",
+          "financeDirector"
+        ],
+        "cc": [
+          "sato",
+          "suzuki",
+          "watanabe"
+        ],
+        "text": "実行が確認できた分から、振込明細と照合して反映します。\n承認待ちと振込結果待ちは分けて共有します。",
+        "sample": true
+      }
+    ]
+  },
+  {
+    "title": "月次締めの証憑回収",
+    "messages": [
+      {
+        "speaker": "pw",
+        "to": [
+          "takahashi"
+        ],
+        "cc": [
+          "accountingLead"
+        ],
+        "text": "5営業日までに締めたいのに、○○部の証憑がまだ届かなくて……。\n\n未回収一覧を見て、締めに影響しそうなものを先に確認してもらえますか？",
+        "sample": true
+      },
+      {
+        "speaker": "takahashi",
+        "to": [
+          "pw"
+        ],
+        "text": "未回収一覧から対象を特定し、未着の証憑と回収状況を整理します。",
+        "sample": true
+      },
+      {
+        "speaker": "pw",
+        "to": [
+          "takahashi"
+        ],
+        "text": "このままだと、月次締めに影響する？",
+        "sample": true
+      },
+      {
+        "speaker": "takahashi",
+        "to": [
+          "pw",
+          "accountingLead"
+        ],
+        "text": "大口1件が明日までに届かないと、月次締めに影響します。\nほかの未着分と分けて、未回収一覧に記載します。",
+        "sample": true
+      },
+      {
+        "speaker": "accountingLead",
+        "to": [
+          "takahashi"
+        ],
+        "cc": [
+          "pw"
+        ],
+        "text": "その1件を優先して確認してください。\n\n明日までに届く見通しが立たなければ、締めの進め方をこちらで判断します。",
+        "sample": true
+      },
+      {
+        "speaker": "takahashi",
+        "to": [
+          "accountingLead"
+        ],
+        "cc": [
+          "pw"
+        ],
+        "text": "承知しました。対象の証憑と回収状況を共有します。",
+        "sample": true
+      }
+    ]
+  },
+  {
+    "title": "予実差の分析と経営会議の準備",
+    "messages": [
+      {
+        "speaker": "pw",
+        "to": [
+          "sato"
+        ],
+        "cc": [
+          "accountingLead",
+          "suzuki",
+          "financeDirector",
+          "watanabe"
+        ],
+        "text": "今月の月次、締まりました！\n予算との差が大きいところを見てもらえますか？",
+        "sample": true
+      },
+      {
+        "speaker": "sato",
+        "to": [
+          "pw",
+          "accountingLead"
+        ],
+        "cc": [
+          "suzuki",
+          "financeDirector",
+          "watanabe"
+        ],
+        "text": "外注費が予算比＋18％です。○○案件が主因と考えられます。\n\n差の内訳は予実差サマリにまとめます。",
+        "sample": true
+      },
+      {
+        "speaker": "accountingLead",
+        "to": [
+          "suzuki"
+        ],
+        "cc": [
+          "sato",
+          "financeDirector"
+        ],
+        "text": "その増加は来月も続く？\n売上見込みも含めて、どこまで影響しそうか見てもらえますか？",
+        "sample": true
+      },
+      {
+        "speaker": "suzuki",
+        "to": [
+          "accountingLead",
+          "financeDirector"
+        ],
+        "cc": [
+          "sato",
+          "watanabe"
+        ],
+        "text": "来月も続く見込みです。\nその先への影響は、売上見込みを確認したうえで整理します。",
+        "sample": true
+      },
+      {
+        "speaker": "financeDirector",
+        "to": [
+          "watanabe"
+        ],
+        "cc": [
+          "accountingLead",
+          "sato",
+          "suzuki"
+        ],
+        "text": "では、今月の経営会議に上げる論点を整理しましょう。\n・今月の予実差\n・来月以降の見通し\n\nこの2つを分けて、判断が必要な点を出してください。",
+        "sample": true
+      },
+      {
+        "speaker": "watanabe",
+        "to": [
+          "financeDirector"
+        ],
+        "cc": [
+          "accountingLead"
+        ],
+        "text": "予実差と今後の影響を分け、現時点で判断できる点と確認が残っている点を資料のたたき台にまとめます。",
+        "sample": true
+      }
+    ]
+  }
+]
