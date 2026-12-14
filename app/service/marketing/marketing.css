@@ -23,9 +23,9 @@ br.u-sp-600 {
   display: none;
 }
 
-h2,
-h3,
-h4 {
+:where(.p-marketing) h2,
+:where(.p-marketing) h3,
+:where(.p-marketing) h4 {
   font-feature-settings: "halt";
 }
 

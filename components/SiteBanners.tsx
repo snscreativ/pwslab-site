@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import NotionImage from "@/components/NotionImage";
-import { isBannerActive, type SiteBanner } from "@/lib/site-banners";
+import { isBannerActive, isExternalBannerLink, type SiteBanner } from "@/lib/site-banners";
 import "@/styles/site-banners.css";
 
 export default function SiteBanners({
@@ -63,12 +63,14 @@ export default function SiteBanners({
   if (!visible.length) return null;
   return (
     <div className="c-site-banners">
-      {visible.map((b) => (
+      {visible.map((b) => {
+        const external = isExternalBannerLink(b.linkUrl);
+        return (
         <a
           key={b.id}
           href={b.linkUrl}
-          target="_blank"
-          rel="noopener noreferrer"
+          target={external ? "_blank" : undefined}
+          rel={external ? "noopener noreferrer" : undefined}
         >
           <NotionImage
             src={b.imageUrl}
@@ -78,7 +80,8 @@ export default function SiteBanners({
             refreshUrl={`/api/notion-image?kind=banner&id=${encodeURIComponent(b.id)}`}
           />
         </a>
-      ))}
+        );
+      })}
     </div>
   );
 }
