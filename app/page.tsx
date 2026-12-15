@@ -232,12 +232,24 @@ export default async function HomePage() {
               </h4>
               <span className="p-top-services__more">view more</span>
             </a>
-            <div className="p-top-services__upcoming">
+            <a className="p-top-services__link" href="/service/pw1">
+              <h4 className="p-top-services__name">
+                <span className="p-top-services__catch">
+                  ひとりの会計事務所に、
+                  <br className="u-xs" />
+                  チームという選択肢を。
+                </span>
+                Pw1
+              </h4>
+              <span className="p-top-services__more">view more</span>
+            </a>
+            {/* 準備中のサービスがある場合に下記使用 */}
+            {/* <div className="p-top-services__upcoming">
               <p className="p-top-services__status">
                 COMING SOON — ページ準備中
               </p>
-              <h4 className="p-top-services__upcoming-name">Pw1</h4>
-            </div>
+              <h4 className="p-top-services__upcoming-name">サービス名</h4>
+            </div> */}
           </div>
 
           <div className="p-top-services__cta">
