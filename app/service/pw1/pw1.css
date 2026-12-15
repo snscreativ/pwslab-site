@@ -1,56 +1,35 @@
-@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&family=Noto+Serif+JP:wght@400;500;600&family=Zen+Kurenaido&display=swap");
+/* ========================================
+  フォント読み込み
+======================================== */
+
+@import url("https://fonts.googleapis.com/css2?family=Baumans&family=Noto+Sans+JP:wght@400;500;600;700&family=Noto+Serif+JP:wght@400;500;600&family=Zen+Kurenaido&display=swap");
+
+/* ========================================
+  ページ共通｜変数・レイアウト・共通パーツ
+======================================== */
 
 .p-pw1 {
-  --navy: #1a2744;
-  --ink: #333333;
-  --orange: #e07820;
-  --gold: #b8862f;
-  --white: #ffffff;
-  --gray-bg: #f6f7f9;
-  --gray-line: #e2e4e9;
-  --blue-gray: #eef3f6;
-  --muted: #6b7280;
-  --finance-blue: #8cacd9;
-  --finance-sw: #abcde0;
-  --finance-warm: #e8835b;
-  --serif: "Noto Serif JP", "Yu Mincho", serif;
-  --sans: "Noto Sans JP", "Yu Gothic", sans-serif;
+  --pw1-blue: #8cacd9;
+  --pw1-sw: #abcde0;
+  --sw-blue: #5d95e4;
   --hand: "Zen Kurenaido", "Yu Gothic", sans-serif;
-}
-
-.p-pw1 *, .p-pw1 *::before, .p-pw1 *::after {
-  box-sizing: border-box;
-}
-
-.p-pw1 {
   scroll-behavior: smooth;
-}
-
-.p-pw1 {
-  margin: 0;
-  color: var(--navy);
-  background: var(--white);
-  font-family: var(--sans);
+  color: var(--color-navy);
+  background: var(--color-white);
+  font-family: var(--font-sans);
   font-size: 16px;
   line-height: 1.85;
   letter-spacing: 0.03em;
-}
-
-.p-pw1 img, .p-pw1 svg {
-  display: block;
-  max-width: 100%;
-}
-
-.p-pw1 h1, .p-pw1 h2, .p-pw1 h3, .p-pw1 h4, .p-pw1 p, .p-pw1 figure, .p-pw1 ol, .p-pw1 ul {
-  margin: 0;
-}
-
-.p-pw1 {
   overflow: hidden;
 }
 
+.p-pw1 img {
+  object-fit: contain;
+  object-position: center;
+}
+
 .p-pw1-wrap {
-  width: min(1200px, calc(100% - 64px));
+  width: min(1160px, calc(100% - 64px));
   margin-inline: auto;
 }
 
@@ -58,351 +37,618 @@
   padding-block: clamp(80px, 8vw, 112px);
 }
 
-.p-pw1-section--soft {
-  background: var(--gray-bg);
+.p-pw1-actions {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 1rem;
+  width: fit-content;
+  max-width: 100%;
+  margin: 2rem auto 0;
+}
+
+.p-pw1-actions .c-service-button {
+  width: 100%;
 }
 
 .p-pw1-hand {
-  color: var(--navy);
+  color: var(--color-navy);
   font-family: var(--hand);
   font-size: clamp(1.15rem, 2vw, 1.6rem);
   line-height: 1.55;
   letter-spacing: 0.04em;
 }
 
-.p-pw1-eyebrow {
-  color: var(--orange);
-  font-size: 0.72rem;
+/* H2共通｜文字サイズ・太さ・行間と意味単位の折り返し */
+.p-pw1-section-heading {
+  font-family: var(--font-serif);
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
   font-weight: 600;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  line-height: 1.4;
 }
 
+.p-pw1-section-heading>span {
+  display: inline-block;
+  max-width: 100%;
+}
+
+span.p-pw1-section-heading__em {
+  color: var(--color-orange);
+}
+
+/* 見出しの英語ラベル｜ゴールドの文字と細い区切り線 */
+.p-pw1-heading-label {
+  display: block;
+  margin-bottom: 1rem;
+  color: var(--color-gold);
+  font-family: var(--font-sans);
+  font-size: clamp(.75rem, .35em, .875rem);
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: .16em;
+}
+
+.p-pw1-heading-label::after {
+  content: "";
+  display: block;
+  width: 2rem;
+  height: 1px;
+  margin: .75rem auto 0;
+  background: currentColor;
+}
+
+/* ========================================
+  ファーストビュー｜サービスラベルと先生・専門家チーム
+======================================== */
+
 .p-pw1-hero {
+  /* 暖色の円を淡くぼかし、人物の背景に温かみを添える */
   background:
-    radial-gradient(ellipse at 86% 35%, rgba(171, 205, 224, .22), transparent 55%),
-    linear-gradient(180deg, var(--white), #f8fcff);
+    radial-gradient(circle at 18% 42%, rgba(247, 191, 145, .28), transparent 30%),
+    radial-gradient(circle at 82% 58%, rgba(246, 207, 151, .25), transparent 29%),
+    radial-gradient(circle at 50% 20%, rgba(255, 224, 193, .2), transparent 25%),
+    linear-gradient(180deg, var(--color-white), #fffaf3);
+  position: relative;
+  padding-block: 112px;
 }
 
 .p-pw1-hero-layout {
   display: grid;
-  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.25fr);
-  gap: clamp(24px, 3vw, 40px);
-  align-items: center;
+  gap: 32px;
+  justify-items: center;
+  padding-top: 1rem;
 }
 
 .p-pw1-hero-copy {
-  position: relative;
-  padding-block: 22px;
-}
-
-.p-pw1-hero-aside {
-  margin-bottom: 12px;
-  transform: rotate(-4deg);
+  text-align: center;
 }
 
 .p-pw1-hero h1 {
-  margin: 8px 0 18px;
-  font-family: var(--serif);
-  font-size: clamp(2.5rem, 4vw, 3rem);
+  font-family: var(--font-serif);
+  font-size: clamp(2.2rem, 4vw, 3rem);
   font-weight: 600;
-  line-height: 1.5;
-  letter-spacing: 0.035em;
+  line-height: 1.6;
+  letter-spacing: .035em;
+  margin-bottom: 0.3em;
 }
 
-.p-pw1-hero-lead {
-  font-size: 1.08rem;
-  font-weight: 600;
-  line-height: 1.9;
-}
-
-.p-pw1-hero-description {
-  margin-top: 12px;
-  color: var(--muted);
-  font-size: 0.92rem;
+/* 見出しの背景帯｜人物画像には重ねない */
+.p-pw1-hero h1 .p-pw1-hero-highlight {
+  display: inline-block;
+  padding: .2em .3em .25em;
+  margin-inline-end: 8px;
+  border-radius: .08em;
+  background: #e87a2b;
+  color: var(--color-white);
+  line-height: 1;
 }
 
 .p-pw1-hero-visual {
   position: relative;
-  padding-top: 46px;
+  width: min(100%, 800px);
+}
+
+/* 仲間からの声かけ｜顔に重ならない位置に吹き出しを配置 */
+.p-pw1-hero-aside {
+  position: absolute;
+  top: 2%;
+  left: -16%;
+  z-index: 1;
+  padding: .55em 1.1em 1.2em;
+  border: 1px solid var(--color-navy);
+  border-radius: 48%;
+  background: var(--color-white);
+  text-align: center;
+  transform: rotate(-24deg);
+}
+
+.p-pw1-hero-aside::after {
+  content: "";
+  position: absolute;
+  bottom: -8px;
+  left: 50%;
+  width: 16px;
+  height: 16px;
+  border-right: 1px solid var(--color-navy);
+  border-bottom: 1px solid var(--color-navy);
+  background: var(--color-white);
+  transform: skewY(10deg) rotate(35deg);
 }
 
 .p-pw1-hero-visual img {
   width: 100%;
-  max-height: 380px;
-  object-fit: contain;
+  height: auto;
 }
 
 .p-pw1-hero-note {
+  justify-self: center;
+  text-align: center;
+  text-wrap: balance;
+  font-size: clamp(1.1rem, 2vw, 1.35rem);
+  line-height: 1.7;
+}
+
+.p-pw1-hero-text {
+  width: 100%;
+  max-width: 750px;
+  text-align: center;
+}
+
+.p-pw1-hero-lead {
+  text-wrap: balance;
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.65;
+  margin-bottom: 1em;
+}
+
+/* リード文は意味のまとまりを保って折り返す */
+.p-pw1-hero-lead>span {
+  display: inline-block;
+}
+
+.p-pw1-hero-description {
+  color: var(--color-text-muted);
+  font-size: 1rem;
+}
+
+/* ========================================
+  導入｜顧客の相談領域
+======================================== */
+
+.p-pw1-intro {
+  position: relative;
+  isolation: isolate;
+  padding: 44px 0 48px;
+  background: linear-gradient(180deg, #f8fcff, var(--color-gray-bg));
+  text-align: center;
+}
+
+.p-pw1-intro::before {
+  content: "";
   position: absolute;
-  top: 0;
-  right: 0;
-  transform: rotate(4deg);
-  text-align: right;
+  left: max(-120px, calc(50% - 620px));
+  top: 20px;
+  width: 230px;
+  height: 230px;
+  border: 1px solid rgba(140, 172, 217, .12);
+  border-radius: 50%;
+  z-index: -1;
+}
+
+.p-pw1-intro .p-pw1-section-heading {
+  margin-bottom: 22px;
+}
+
+.p-pw1-intro p {
+  font-size: 1rem;
+  line-height: 1.9;
+}
+
+.p-pw1-intro p+p {
+  margin-top: 12px;
+}
+
+.p-pw1-intro .p-pw1-intro-emphasis {
+  margin-top: 20px;
+  font-weight: 600;
+}
+
+/* ========================================
+  チームが必要な理由｜目指す姿・理由・提案
+======================================== */
+
+.p-pw1-heading-group {
+  margin-bottom: 18px;
+  text-align: center;
+}
+
+.p-pw1-story-lead {
+  max-width: 800px;
+  margin: 0 auto clamp(36px, 4vw, 56px);
+  color: var(--color-text-muted);
+  text-align: center;
+  text-wrap: balance;
+  font-size: 1rem;
+  line-height: 1.9;
+}
+
+/* 問いかけ見出し｜マーケティングと同じ二色の下線 */
+.p-pw1-story-question {
+  width: 100%;
+  margin: 0 0 .75rem;
+  padding: 0;
+  border-bottom: 1px solid var(--color-sw-bg);
+  text-align: left;
+  font-family: var(--font-serif);
+  font-size: clamp(1.45rem, 2.15vw, 2.15rem);
+  font-weight: 500;
+  line-height: 1.65;
+}
+
+.p-pw1-story-question>span {
+  display: inline-block;
+  position: relative;
+  padding: 0 .4em .2em;
+  color: var(--color-navy);
+}
+
+.p-pw1-story-question>span::before {
+  content: "";
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: var(--color-gold);
 }
 
 .p-pw1-story-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 40px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem;
+  max-width: 960px;
+  margin-inline: auto;
+  padding: 3rem 0;
 }
 
 .p-pw1-story-card {
-  position: relative;
   display: flex;
-  min-height: 226px;
   flex-direction: column;
-  align-items: flex-start;
-  padding: 26px 22px 28px;
-  border: 1px solid var(--gray-line);
-  border-top: 3px solid var(--finance-blue);
-  border-radius: 12px;
-  background: var(--white);
-  box-shadow: 0 4px 14px rgba(15, 31, 54, 0.04);
+  padding: 2rem 1.5rem;
+  border: 1px solid var(--pw1-sw);
+  background: var(--color-gray-bg);
 }
 
-.p-pw1-story-card:not(:last-child)::after {
-  position: absolute;
-  top: 50%;
-  right: -21px;
-  z-index: 1;
-  color: var(--navy);
-  content: "";
-  display: grid;
-  place-items: center;
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  background-color: var(--white);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231a2744' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 6 6 6-6 6'/%3E%3C/svg%3E");
-  background-repeat: no-repeat;
-  background-position: center;
-  background-size: 18px;
-  border: 1px solid var(--finance-sw);
-  box-shadow: 0 3px 8px rgba(26,39,68,.04);
-  font-size: 1.1rem;
-  font-weight: 500;
-  transform: translate(50%, -50%);
-}
-
-.p-pw1-story-card--issue {
-  border-top-color: var(--orange);
-}
-
-.p-pw1-story-card--cause {
-  border-top-color: var(--finance-blue);
-}
-
-.p-pw1-story-card--solution {
-  border-color: var(--finance-sw);
-  border-top-color: var(--navy);
-  background: linear-gradient(145deg, #f8fcff, var(--blue-gray));
-  box-shadow: 0 6px 20px rgba(26, 39, 68, .07);
-}
-
-.p-pw1-story-icon {
-  display: grid;
-  width: 44px;
-  height: 44px;
-  margin-bottom: 10px;
-  place-items: center;
-  border-radius: 50%;
-  color: var(--navy);
-  background: var(--blue-gray);
-  font-family: var(--serif);
-  font-size: 1.5rem;
+/* 課題・原因の見出しと短い下線 */
+.p-pw1-story-label {
+  position: relative;
+  margin-bottom: 1.5rem;
+  padding-bottom: .3em;
+  color: var(--color-navy);
+  font-size: clamp(1.25rem, 2.15vw, 1.65rem);
   font-weight: 600;
-  line-height: 1;
+  letter-spacing: .12em;
+  text-align: center;
 }
 
-.p-pw1-story-card--issue .p-pw1-story-icon {
-  color: var(--white);
-  background: var(--gold);
-}
-
-.p-pw1-story-card--solution .p-pw1-story-icon {
-  color: var(--white);
-  background: var(--navy);
-}
-
-.p-pw1-story-card--solution h2 { color: var(--navy); }
-.p-pw1-story-card--solution p { font-weight: 500; }
-
-.p-pw1-story-card h2 {
-  margin-bottom: 8px;
-  font-size: 1rem;
-  line-height: 1.4;
+.p-pw1-story-label::before {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 4em;
+  height: 1px;
+  background: var(--pw1-blue);
+  transform: translateX(-50%);
 }
 
 .p-pw1-story-card p {
-  color: var(--ink);
-  font-size: 0.87rem;
+  font-size: 1rem;
   line-height: 1.75;
 }
 
+p.p-pw1-story-summary {
+  color: #b9582f;
+  font-weight: 700;
+  padding-top: 1em;
+  text-align: center;
+  font-size: 1.12rem;
+}
+
+.p-pw1-story-image {
+  display: block;
+  width: 100%;
+  height: clamp(220px, 28vw, 320px);
+  margin-top: auto;
+  padding-top: 1.5rem;
+}
+
+.p-pw1-story-solution {
+  max-width: 960px;
+  margin: 2rem auto 0;
+  padding: 2.5rem 2rem;
+  background: #fff3f3;
+  text-align: center;
+}
+
+.p-pw1-story-solution-label {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: .65em;
+  margin-bottom: .75rem;
+  color: var(--color-navy);
+  font-size: clamp(1.35rem, 2.15vw, 1.75rem);
+  font-weight: 700;
+  letter-spacing: .12em;
+}
+
+.p-pw1-story-solution-label::before,
+.p-pw1-story-solution-label::after {
+  content: "";
+  width: 2px;
+  height: .85em;
+  background: currentColor;
+}
+
+.p-pw1-story-solution-label::before {
+  transform: rotate(-25deg);
+}
+
+.p-pw1-story-solution-label::after {
+  transform: rotate(25deg);
+}
+
+.p-pw1-story-solution h3 {
+  margin-bottom: 1rem;
+  font-family: var(--font-serif);
+  font-size: clamp(1.2rem, 2vw, 1.6rem);
+  font-weight: 500;
+}
+
+.p-pw1-story-solution h3>span {
+  display: inline-block;
+  max-width: 100%;
+}
+
+.p-pw1-solution-protein {
+  color: var(--color-orange);
+}
+
+.p-pw1-solution-silicon {
+  color: var(--sw-blue);
+}
+
+.p-pw1-solution-emphasis {
+  font-weight: 600;
+  background: linear-gradient(90deg, rgba(236, 142, 0, 0.74), rgba(243, 198, 0, 0.663) 100%) 0px 100% / 100% 0.4em no-repeat;
+  padding: 0.2em 0px 0 0.2em;
+}
+
+.p-pw1-story-solution p {
+  text-wrap: balance;
+}
+
+/* ========================================
+  チームづくり・顧客支援｜STEP共通
+======================================== */
+
 .p-pw1-teacher-section {
+  /* 「詳しく見る」の移動先を固定ヘッダーの下に合わせる */
+  scroll-margin-top: 4.5rem;
   padding-block: 0;
 }
 
-.p-pw1-teacher-step {
+.p-pw1-team-intro {
+  padding: clamp(40px, 5vw, 64px) 0;
+  text-align: center;
+}
+
+.p-pw1-team-intro .p-pw1-section-heading {
+  margin-bottom: 18px;
+}
+
+.p-pw1-team-intro p {
+  max-width: 800px;
+  margin-inline: auto;
+  color: var(--color-text-muted);
+  font-size: 1rem;
+  line-height: 1.9;
+}
+
+.p-pw1-teacher-step,
+.p-pw1-client-step {
+  --flow-space: clamp(3.75rem, 7vw, 6.25rem);
+  --flow-gutter: max(32px, calc((100vw - 1160px) / 2));
+  --flow-axis: calc(var(--flow-gutter) + 2rem);
+  --flow-number-height: 6rem;
+  position: relative;
   margin-inline: calc((100% - 100vw) / 2);
-  padding: clamp(64px, 7vw, 96px) max(32px, calc((100vw - 1200px) / 2));
+  padding: var(--flow-space) var(--flow-gutter) var(--flow-space) calc(var(--flow-gutter) + 6rem);
 }
 
-.p-pw1-teacher-step--soft {
-  background: var(--blue-gray);
+.p-pw1-teacher-step:not(:last-of-type)::after,
+.p-pw1-client-step:not(:last-of-type)::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: calc(var(--flow-space) + var(--flow-number-height) + .75rem);
+  bottom: calc(.75rem - var(--flow-space));
+  left: var(--flow-axis);
+  width: 2px;
+  transform: translateX(-50%);
+  background: var(--flow-line, #c5dce9);
+  pointer-events: none;
 }
 
-.p-pw1-step-heading {
-  display: grid;
-  grid-template-columns: 128px minmax(0, 1fr);
-  gap: 22px;
+.p-pw1-teacher-step {
+  background: #f2f8fc;
+}
+
+.p-pw1-teacher-step:nth-of-type(2) {
+  background: #fff;
+}
+
+.p-pw1-teacher-step:nth-of-type(3) {
+  background: linear-gradient(130deg, #f2f8fc 0%, #eef5fb 100%);
+}
+
+.p-pw1-team-intro,
+.p-pw1-teacher-step:nth-of-type(4) {
+  background: linear-gradient(140deg, #fffdfa, #fff7f0 62%, #f8fbfd);
+}
+
+.p-pw1-flow-heading {
+  margin-bottom: 2.1rem;
+}
+
+.p-pw1-flow-number {
+  position: absolute;
+  top: var(--flow-space);
+  left: var(--flow-axis);
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
   align-items: center;
-  margin-bottom: 28px;
+  height: var(--flow-number-height);
+  color: var(--flow-accent, #80b2cd);
+  font-family: "Baumans", system-ui;
+  font-size: 1.6rem;
+  font-weight: 400;
+  letter-spacing: .035em;
+  line-height: 1.2;
 }
 
-.p-pw1-step-number {
-  display: inline-flex;
-  min-height: 48px;
-  align-items: center;
-  justify-content: center;
-  padding-inline: 16px;
-  color: var(--white);
-  background: var(--finance-blue);
-  font-size: 0.94rem;
-  font-weight: 700;
-  line-height: 1;
-  white-space: nowrap;
+.p-pw1-flow-number span:last-child {
+  font-size: 3.3rem;
 }
 
-.p-pw1-step-number--orange {
-  background: var(--orange);
+.p-pw1-flow-heading h3 {
+  margin: -.15rem 0 .45rem;
+  font-family: var(--font-serif);
+  font-size: clamp(1.45rem, 2.5vw, 2rem);
+  font-weight: 600;
+  letter-spacing: .025em;
+  line-height: 1.6;
 }
 
-.p-pw1-step-number--navy {
-  background: var(--navy);
+.p-pw1-flow-heading h3>span {
+  display: inline-block;
+  max-width: 100%;
 }
 
-.p-pw1-step-number--gold {
-  background: var(--gold);
-}
-
-.p-pw1-step-heading h2 {
-  padding-bottom: 9px;
-  border-bottom: 1px solid var(--finance-sw);
-  font-family: var(--serif);
-  font-size: clamp(1.65rem, 2.5vw, 2.25rem);
-  font-weight: 500;
-  line-height: 1.55;
+.p-pw1-flow-heading p {
+  color: #56647a;
+  font-size: 1rem;
+  line-height: 1.85;
 }
 
 .p-pw1-step-layout {
   display: grid;
-  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  grid-template-columns: minmax(0, 1fr);
   gap: clamp(28px, 5vw, 68px);
   align-items: center;
-}
-
-.p-pw1-teacher-step--reverse .p-pw1-step-copy {
-  grid-column: 2;
-  grid-row: 1;
-}
-
-.p-pw1-teacher-step--reverse .p-pw1-step-diagram {
-  grid-column: 1;
-  grid-row: 1;
 }
 
 .p-pw1-step-copy {
   display: grid;
   gap: 18px;
-  color: var(--ink);
+  color: var(--color-black);
   font-size: 1rem;
   line-height: 2;
 }
 
 .p-pw1-step-copy .p-pw1-hand {
-  color: var(--navy);
+  color: var(--color-navy);
   font-size: 1.4rem;
 }
 
+/* ========================================
+  STEP 1｜専門家の仲間を増やす
+======================================== */
+
 .p-pw1-expert-team {
   display: grid;
-  grid-template-columns: minmax(155px, 0.72fr) minmax(0, 1.8fr);
-  gap: 16px;
+  grid-template-columns: minmax(0, 1fr) minmax(140px, .65fr) minmax(0, 1fr);
+  gap: clamp(16px, 3vw, 40px);
   align-items: center;
-  padding: 22px;
-  border: 1px solid var(--gray-line);
-  border-radius: 12px;
-  background: var(--white);
-  box-shadow: 0 4px 14px rgba(15, 31, 54, 0.08);
 }
 
 .p-pw1-expert-center {
+  grid-column: 2;
+  grid-row: 1;
   display: grid;
   justify-items: center;
-  gap: 10px;
-  padding: 15px 10px;
-  border: 1px solid var(--finance-sw);
-  border-radius: 10px;
-  background: var(--blue-gray);
+  gap: 0;
   text-align: center;
 }
 
-.p-pw1-expert-center img {
-  width: 126px;
-  height: 136px;
-  object-fit: contain;
+.p-pw1-expert-portrait {
+  position: relative;
+  width: min(100%, 132px);
+  aspect-ratio: 1;
 }
 
-.p-pw1-expert-center strong {
+.p-pw1-expert-center .p-pw1-expert-portrait {
+  width: min(100%, 180px);
+}
+
+.p-pw1-expert-photo {
   display: block;
-  padding: 8px 10px;
-  color: var(--white);
-  background: var(--navy);
-  font-size: 0.8rem;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: var(--color-white);
+}
+
+.p-pw1-expert-badge {
+  position: absolute;
+  right: -10px;
+  bottom: 18px;
+  width: 27%;
+  height: auto;
+  border-radius: 50%;
+}
+
+.p-pw1-expert-label {
+  position: relative;
+  margin-top: -16px;
+  display: inline-block;
+  padding: .35rem .65rem;
+  background: var(--color-sw-bg);
+  color: var(--color-navy);
+  font-size: .875rem;
+  font-weight: 600;
   line-height: 1.5;
 }
 
-.p-pw1-expert-center strong span {
-  font-size: 0.72rem;
-  font-weight: 400;
+.p-pw1-expert-center .p-pw1-expert-label {
+  background: var(--color-pw-bg);
 }
 
 .p-pw1-expert-list {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 8px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px 16px;
+  grid-row: 1;
+}
+
+.p-pw1-expert-list--left {
+  grid-column: 1;
+}
+
+.p-pw1-expert-list--right {
+  grid-column: 3;
 }
 
 .p-pw1-expert-list article {
   display: grid;
   justify-items: center;
-  align-content: center;
-  min-height: 122px;
-  padding: 7px 4px;
-  border: 1px solid var(--gray-line);
-  border-radius: 8px;
-  background: #fbfcfd;
+  align-content: start;
+  gap: 0;
+  min-width: 0;
   text-align: center;
-}
-
-.p-pw1-expert-list img {
-  width: 66px;
-  height: 70px;
-  object-fit: contain;
-}
-
-.p-pw1-expert-list span {
-  font-size: 0.78rem;
-  font-weight: 700;
-  line-height: 1.4;
-}
-
-.p-pw1-expert-list small {
-  color: var(--muted);
-  font-size: 0.61rem;
-  line-height: 1.4;
 }
 
 .p-pw1-diagram-note {
@@ -410,650 +656,636 @@
   text-align: center;
 }
 
-.p-pw1-chat-card, .p-pw1-proposal-card {
-  padding: 22px;
-  border: 1px solid var(--gray-line);
-  border-radius: 12px;
-  background: var(--white);
-  box-shadow: 0 4px 14px rgba(15, 31, 54, 0.08);
+/* ========================================
+  STEP 2・4共通｜日々のチャット・顧客への提案
+======================================== */
+
+.p-pw1-teacher-step--chat .p-pw1-step-layout,
+.p-pw1-teacher-step--proposal .p-pw1-step-layout {
+  gap: 28px;
 }
 
-.p-pw1-chat-card > h3, .p-pw1-proposal-card > h3 {
-  margin: -22px -22px 16px;
-  padding: 12px 18px;
-  border-radius: 12px 12px 0 0;
-  background: #f5efe6;
-  font-family: var(--serif);
-  font-size: 1rem;
-  font-weight: 500;
-}
-
-.p-pw1-chat-card > h3 span {
-  margin-right: 10px;
-  color: var(--orange);
-}
-
-.p-pw1-chat-list, .p-pw1-proposal-card ol {
-  display: grid;
-  gap: 10px;
-  padding: 0;
-  list-style: none;
-}
-
-.p-pw1-chat-list li {
-  display: grid;
-  grid-template-columns: 100px minmax(0, 1fr);
-  gap: 6px 16px;
-  align-items: center;
-}
-
-.p-pw1-chat-list img {
-  grid-column: 1;
-  grid-row: 1;
-  justify-self: center;
-  width: 90px;
-  height: 100px;
-  object-fit: contain;
-}
-
-.p-pw1-chat-list strong {
-  grid-column: 1;
-  grid-row: 2;
-  font-size: 0.9rem;
+.p-pw1-teacher-step--chat .p-pw1-step-copy,
+.p-pw1-teacher-step--proposal .p-pw1-step-copy {
+  max-width: 920px;
+  margin-inline: auto;
   text-align: center;
 }
 
-.p-pw1-chat-list p, .p-pw1-proposal-card li p {
-  padding: 9px 12px;
-  border: 1px solid var(--gray-line);
-  border-radius: 12px;
-  background: #fbfcfd;
-  color: var(--ink);
-  font-size: 0.78rem;
-  line-height: 1.65;
-}
-
-.p-pw1-chat-list { gap: 24px; }
-.p-pw1-chat-list p { grid-column: 2; grid-row: 1 / span 2; padding: 16px; font-size: 1rem; line-height: 1.85; }
+/* ========================================
+  STEP 3｜仕事を通じた経験
+======================================== */
 
 .p-pw1-experience-grid {
   display: grid;
-  gap: 10px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 3rem;
   padding: 0;
   list-style: none;
 }
 
-.p-pw1-experience-grid > li {
+.p-pw1-experience-grid>li {
   position: relative;
-  display: grid;
-  grid-template-columns: 54px minmax(0, 1fr);
-  gap: 4px 12px;
-  align-items: center;
-  padding: 16px;
-  border: 1px solid var(--gray-line);
-  border-radius: 10px;
-  background: var(--white);
+  min-width: 0;
+  text-align: center;
 }
 
-.p-pw1-experience-grid > li > .p-pw1-experience-number {
-  grid-column: 1;
-  grid-row: 1 / span 2;
-  display: grid;
-  width: 42px;
-  height: 42px;
-  place-items: center;
-  border-radius: 50%;
-  color: var(--white);
-  background: var(--navy);
-  font-size: 1.1rem;
-  font-weight: 700;
+.p-pw1-experience-grid>li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 1.5rem;
+  right: -1.75rem;
+  width: .65rem;
+  height: .65rem;
+  border-top: 1px solid var(--color-navy);
+  border-right: 1px solid var(--color-navy);
+  transform: rotate(45deg);
+}
+
+.p-pw1-experience-icon {
+  display: block;
+  width: 3.5rem;
+  height: 3.5rem;
+  margin: 0 auto 1.25rem;
+}
+
+/* 前半・後半のSTEP 3で線画の色と太さを統一 */
+.p-pw1-experience-icon,
+.p-pw1-knowledge-icon {
+  stroke: #5d9fc6;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.p-pw1-experience-accent,
+.p-pw1-knowledge-accent {
+  stroke: var(--color-orange);
 }
 
 .p-pw1-experience-grid h3 {
-  grid-column: 2;
-  font-family: var(--serif);
-  font-size: 1.02rem;
+  margin-bottom: .75rem;
+  font-family: var(--font-serif);
+  font-size: 1.125rem;
   font-weight: 600;
-  line-height: 1.5;
+  line-height: 1.6;
 }
 
-.p-pw1-experience-grid p, .p-pw1-experience-grid ul {
-  grid-column: 2;
-  color: var(--ink);
-  font-size: 0.8rem;
-  line-height: 1.7;
+.p-pw1-experience-grid>li:last-child h3 {
+  font-weight: 700;
+}
+
+.p-pw1-experience-grid p,
+.p-pw1-experience-grid ul {
+  color: var(--color-black);
+  font-size: .9375rem;
+  line-height: 1.85;
 }
 
 .p-pw1-experience-grid ul {
   padding-left: 1.1em;
+  text-align: left;
 }
 
-.p-pw1-experience-grid > li:last-child img {
-  grid-column: 1;
-  grid-row: 2;
-  align-self: center;
-  width: 54px;
+/* ========================================
+  STEP 4｜顧客への提案
+======================================== */
+
+.p-pw1-proposal-image {
+  display: block;
+  width: 80%;
+  height: auto;
+  margin: 0 auto;
 }
 
-.p-pw1-experience-grid > li:last-child p {
-  grid-column: 2;
-  grid-row: 2;
+/* ========================================
+  チームがもたらす価値
+======================================== */
+
+/* 英語ラベルはPW1のゴールドを使い、左右の線で挟む */
+.p-pw1-section[data-section="04"] .p-pw1-heading-group {
+  margin-bottom: 40px;
 }
 
-.p-pw1-experience-grid > li:last-child > .p-pw1-experience-number {
-  grid-row: 1;
+.p-pw1-section[data-section="04"] .p-pw1-section-heading {
+  text-align: center;
 }
 
-
-.p-pw1-proposal-card li {
-  display: grid;
-  grid-template-columns: 110px minmax(0, 1fr);
-  gap: 14px;
+.p-pw1-section[data-section="04"] .p-pw1-heading-label {
+  display: flex;
   align-items: center;
+  justify-content: center;
+  gap: 1rem;
 }
 
-.p-pw1-proposal-card li strong {
-  padding: 10px 6px;
-  border: 1px solid var(--finance-sw);
-  border-radius: 7px;
-  background: var(--blue-gray);
-  font-size: 0.9rem;
-  text-align: center;
-}
-
-.p-pw1-proposal-card ol { gap: 16px; }
-.p-pw1-proposal-card li p { padding: 14px 16px; font-size: 1rem; line-height: 1.85; }
-
-.p-pw1-value-heading {
-  margin: 0 0 22px;
-  font-family: var(--serif);
-  font-size: clamp(1.5rem, 2.5vw, 2.1rem);
-  font-weight: 500;
-  text-align: center;
+.p-pw1-section[data-section="04"] .p-pw1-heading-label::before,
+.p-pw1-section[data-section="04"] .p-pw1-heading-label::after {
+  content: "";
+  width: 4rem;
+  height: 1px;
+  margin: 0;
+  background: currentColor;
 }
 
 .p-pw1-value-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 20px;
+  gap: 1rem;
+  padding-block: .5rem 3rem;
   margin-bottom: 48px;
 }
 
 .p-pw1-value-grid article {
   display: flex;
-  min-height: 224px;
+  min-width: 0;
+  aspect-ratio: 1;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 24px;
-  border: 1px solid var(--gray-line);
-  border-radius: 14px;
-  background: var(--white);
+  padding: 1.5rem;
+  border-radius: 50%;
+  background: linear-gradient(125deg, var(--pw1-sw) 0%, #abcce077 100%);
   text-align: center;
 }
 
-.p-pw1-value-grid article > span {
-  margin-bottom: 12px;
-  color: var(--finance-blue);
-  font-size: 2.4rem;
-  line-height: 1.2;
+.p-pw1-value-grid article:nth-child(odd) {
+  transform: translateY(2.5rem);
 }
 
-.p-pw1-value-grid article:nth-child(2) > span {
-  color: var(--orange);
+.p-pw1-value-grid article:nth-child(even) {
+  background: linear-gradient(125deg, #fff3e9 0%, #ebbf9c 100%);
 }
 
-.p-pw1-value-grid article:nth-child(3) > span {
-  color: var(--finance-warm);
-}
-
-.p-pw1-value-grid article:nth-child(4) > span {
-  color: var(--gold);
-}
-
-.p-pw1-value-grid h2 {
-  margin-bottom: 8px;
-  font-family: var(--serif);
-  font-size: 1.1rem;
+.p-pw1-value-grid h3 {
+  margin: 0 0 .6rem;
+  font-family: var(--font-serif);
+  font-size: 1.3rem;
   font-weight: 600;
-  line-height: 1.55;
+  line-height: 1.6;
+  text-wrap: balance;
 }
 
 .p-pw1-value-grid p {
-  color: var(--muted);
-  font-size: 0.88rem;
-  line-height: 1.8;
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: .875rem;
+  line-height: 1.7;
+  text-wrap: balance;
 }
 
-.p-pw1-teacher-footer {
-  display: flex;
-  min-height: 72px;
+/* ========================================
+  顧客への支援につなぐメッセージ
+======================================== */
+
+.p-pw1-story-bridge {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
   align-items: center;
-  justify-content: space-between;
-  gap: 18px;
-  padding: 14px 20px;
-  border-block: 1px solid var(--gray-line);
-  background: #fbfaf8;
+  gap: clamp(24px, 4vw, 48px);
+  padding-top: clamp(40px, 5vw, 64px);
+  text-align: left;
 }
 
-.p-pw1-teacher-footer span:first-child, .p-pw1-closing-footer span:first-child {
-  font-size: 1.1rem;
-  font-weight: 500;
-  white-space: nowrap;
+.p-pw1-story-bridge-image {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
-.p-pw1-teacher-footer small, .p-pw1-closing-footer small {
-  color: var(--muted);
-  font-size: 0.62rem;
-  font-weight: 400;
+.p-pw1-story-bridge-content {
+  min-width: 0;
 }
 
-.p-pw1-teacher-footer span:last-child {
-  color: var(--muted);
-  font-size: 0.74rem;
-  white-space: nowrap;
+.p-pw1-story-bridge .p-pw1-actions {
+  margin-inline: 0;
 }
 
-.p-pw1-teacher-footer .p-pw1-hand {
-  font-size: 1.18rem;
-  text-align: center;
+.p-pw1-story-bridge-copy {
+  margin: 0 0 16px;
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
+  line-height: 1.55;
 }
 
+.p-pw1-story-bridge-caption {
+  margin: 0 0 clamp(28px, 4vw, 40px);
+  color: var(--color-text-muted);
+  font-size: .95rem;
+}
+
+.p-pw1-story-bridge-lead,
+.p-pw1-story-bridge-detail {
+  font-size: 1rem;
+  line-height: 2;
+}
+
+.p-pw1-story-bridge-lead {
+  margin: 0 0 12px;
+  color: var(--color-navy);
+}
+
+.p-pw1-story-bridge-detail {
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+/* ========================================
+  顧客を支えるチーム｜紹介
+======================================== */
+
+/* 斜めストライプで前半の「先生への価値」と区切る */
 .p-pw1-client-section {
-  padding-block: clamp(64px, 6vw, 88px);
-  border-top: 1px solid var(--gray-line);
-  background: linear-gradient(180deg, var(--gray-bg) 0%, #f8fbfd 18%, #f8fbfd 100%);
+  padding-block: 0 clamp(64px, 6vw, 88px);
+  background: linear-gradient(180deg, #fffaf3, #f8fbfd 65%);
+}
+
+.p-pw1-client-section::before {
+  content: "";
+  display: block;
+  height: 1.5rem;
+  margin-bottom: clamp(40px, 5vw, 72px);
+  background: repeating-linear-gradient(135deg,
+      var(--color-white) 0 5px,
+      var(--color-pw-bg) 5px 10px);
 }
 
 .p-pw1-client-hero {
+  text-align: center;
+  text-wrap: balance;
+}
+
+.p-pw1-client-hero>.p-pw1-hand {
+  margin-bottom: .75rem;
+}
+
+.p-pw1-client-hero span,
+.p-pw1-client-copy span {
+  display: inline-block;
+  max-width: 100%;
+}
+
+.p-pw1-client-meeting {
+  width: min(100%, 950px);
+  margin: clamp(24px, 3vw, 40px) auto;
+}
+
+/* 経営者と所長の頭上に、画像と同じ幅を基準にして配置 */
+.p-pw1-client-dialogue {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: clamp(28px, 5vw, 64px);
-  align-items: center;
+  grid-template-columns: 37% 1fr;
+  justify-items: start;
+  align-items: end;
+  gap: 1rem;
+  margin-bottom: .75rem;
+}
+
+.p-pw1-client-dialogue blockquote {
+  position: relative;
+  margin: 0;
+  padding: .7em 1em;
+  border: 1px solid var(--color-navy);
+  border-radius: 2em;
+  background: var(--color-white);
+  font-family: var(--hand);
+  font-size: clamp(.875rem, 1.85vw, 1.125rem);
+  line-height: 1.5;
+}
+
+.p-pw1-client-dialogue blockquote::after {
+  content: "";
+  position: absolute;
+  left: 36%;
+  bottom: -1px;
+  width: .75em;
+  height: .75em;
+  background: inherit;
+  border-right: inherit;
+  border-bottom: inherit;
+  transform: translate(-50%, 50%) rotate(45deg);
+}
+
+.p-pw1-client-meeting img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.p-pw1-client-meeting figcaption {
+  margin-top: 1rem;
+  font-size: clamp(1.1rem, 2vw, 1.35rem);
 }
 
 .p-pw1-client-copy {
-  width: 100%;
-  max-width: 900px;
+  max-width: 750px;
   margin-inline: auto;
   text-align: center;
-}
-
-.p-pw1-client-copy > .p-pw1-hand {
-  margin-bottom: 8px;
-  font-size: 1.1rem;
-  line-height: 1.6;
-}
-
-.p-pw1-client-copy h2 {
-  margin-bottom: 12px;
-  font-family: var(--serif);
-  font-size: clamp(1.9rem, 3vw, 2.7rem);
-  font-weight: 600;
-  line-height: 1.5;
+  text-wrap: balance;
 }
 
 .p-pw1-client-copy h3 {
   margin-bottom: 14px;
   padding-bottom: 10px;
-  border-bottom: 1px solid var(--finance-sw);
-  font-family: var(--serif);
+  border-bottom: 1px solid var(--pw1-sw);
+  font-family: var(--font-serif);
   font-size: 1.05rem;
   font-weight: 600;
   line-height: 1.7;
 }
 
-.p-pw1-client-copy > p:last-child {
-  color: var(--muted);
+.p-pw1-client-copy>p:last-child {
+  color: var(--color-text-muted);
 }
 
-.p-pw1-client-visual {
-  min-width: 0;
-  width: 100%;
+/* ========================================
+  顧客支援｜STEP共通
+======================================== */
+
+.p-pw1-client-steps {
+  --flow-accent: #db8747;
+  --flow-line: #f5cda9;
 }
 
-.p-pw1-client-visual-note {
-  margin-bottom: 16px;
-  padding-bottom: 10px;
-  border-bottom: 1px solid var(--finance-sw);
-  font-size: 1.05rem;
-  line-height: 1.6;
+.p-pw1-client-step:nth-of-type(even) {
+  background: linear-gradient(130deg, #fffbf7, #fff3e8);
+}
+
+.p-pw1-client-step-note {
+  margin-top: 24px;
+  font-size: 1.15rem;
   text-align: center;
+  text-wrap: balance;
 }
 
-.p-pw1-client-people {
-  display: grid;
-  padding-top: 24px;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 20px;
-  align-items: end;
-}
-
-.p-pw1-client-people article {
-  display: grid;
-  justify-items: center;
-  text-align: center;
-}
-
-.p-pw1-client-people article > p {
-  position: relative;
-  display: grid;
-  width: 100%;
-  min-height: 58px;
-  align-items: center;
-  margin-bottom: 16px;
-  padding: 7px;
-  border: 1px solid var(--finance-blue);
-  border-radius: 18px;
-  background: var(--white);
-  color: var(--navy);
-  font-size: 0.85rem;
-  line-height: 1.5;
-}
-
-.p-pw1-client-people article > p::after {
-  content: "";
-  position: absolute;
-  bottom: -7px;
-  left: calc(50% - 6px);
-  width: 12px;
-  height: 12px;
-  transform: rotate(45deg);
-  border-right: 1px solid var(--finance-blue);
-  border-bottom: 1px solid var(--finance-blue);
-  background: inherit;
-}
-
-.p-pw1-client-people article > img {
-  width: 100%;
-  height: 180px;
-  object-fit: contain;
-}
-
-.p-pw1-client-people article > span {
-  display: block;
-  width: 100%;
-  min-height: 42px;
-  padding: 5px 3px;
-  border: 1px solid var(--finance-sw);
-  border-radius: 8px;
-  background: var(--white);
-  font-size: 0.8rem;
-  font-weight: 600;
-  line-height: 1.45;
-}
-
-.p-pw1-client-people .p-pw1-client-owner > p {
-  background: #fffaf7;
-}
-
-.p-pw1-client-steps .p-pw1-wrap {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 32px;
-}
-
-.p-pw1-client-step {
-  min-width: 0;
-  padding: 24px;
-  border: 1px solid var(--gray-line);
-  border-radius: 12px;
-  background: var(--white);
-  box-shadow: 0 4px 14px rgba(15, 31, 54, 0.06);
-}
-
-.p-pw1-client-step .p-pw1-step-heading {
-  grid-template-columns: 92px minmax(0, 1fr);
-  gap: 14px;
-  margin: -24px -24px 18px;
-  padding: 14px 20px;
-  border-radius: 12px 12px 0 0;
-  background: #f4f8fd;
-}
-
-.p-pw1-client-step .p-pw1-step-heading h2 {
-  font-size: clamp(1.15rem, 1.8vw, 1.45rem);
-}
-
-.p-pw1-client-step > p {
-  margin-bottom: 16px;
-  color: var(--muted);
-  font-size: 0.92rem;
-}
+/* ========================================
+  顧客支援 STEP 1｜相談と提案
+======================================== */
 
 .p-pw1-consultations {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 20px;
-}
-
-.p-pw1-consultation-card {
-  padding: 12px;
-  border: 1px solid var(--gray-line);
-  border-radius: 9px;
-  background: #fbfcfd;
-}
-
-.p-pw1-consultation-card h3 {
-  margin: -12px -12px 10px;
-  padding: 7px 12px;
-  border-radius: 9px 9px 0 0;
-  background: var(--blue-gray);
-  font-size: 0.85rem;
-}
-
-.p-pw1-consultation-card > div {
-  display: grid;
-  grid-template-columns: 90px minmax(0, 1fr);
-  gap: 12px;
-  align-items: center;
-}
-
-.p-pw1-consultation-card img {
-  width: 88px;
-  height: 116px;
-  object-fit: contain;
-}
-
-.p-pw1-consultation-person { min-width: 0; text-align: center; }
-.p-pw1-consultation-person img { margin-inline: auto; }
-.p-pw1-consultation-person figcaption { margin-top: 8px; color: var(--navy); font-size: .75rem; line-height: 1.5; overflow-wrap: anywhere; }
-
-.p-pw1-consultation-card p {
-  padding: 11px 13px;
-  border: 1px solid var(--gray-line);
-  border-radius: 12px;
-  color: var(--ink);
-  font-size: 0.82rem;
-  line-height: 1.8;
-}
-
-.p-pw1-expert-circle {
-  display: grid;
-  grid-template-columns: 1fr 1fr 1.15fr 1fr 1fr;
-  gap: 16px;
-  align-items: stretch;
-}
-
-.p-pw1-expert-circle-center {
-  grid-column: 3;
-  grid-row: 1;
-  display: grid;
-  justify-items: center;
-  align-content: center;
-  gap: 5px;
-  min-height: 180px;
-  padding: 12px;
-  border: 1px solid var(--finance-blue);
-  border-radius: 10px;
-  background: var(--blue-gray);
+  gap: 3rem;
+  max-width: 960px;
+  margin-inline: auto;
   text-align: center;
 }
 
+.p-pw1-consultations h4 {
+  font-size: clamp(1.125rem, 2vw, 1.375rem);
+  letter-spacing: .06em;
+}
+
+.p-pw1-consultations h4::after {
+  content: "";
+  display: block;
+  width: 3em;
+  height: 2px;
+  margin: .4em auto 0;
+  background: var(--flow-line);
+}
+
+.p-pw1-consultation-visual {
+  display: block;
+  width: min(100%, 21rem);
+  height: auto;
+  margin: 1.5rem auto 1rem;
+}
+
+.p-pw1-consultations p>span {
+  display: inline-block;
+}
+
+/* ========================================
+  顧客支援 STEP 2｜専門家との協働
+======================================== */
+
+.p-pw1-expert-circle {
+  display: grid;
+  grid-template-columns: 30% 40% 30%;
+  row-gap: 2rem;
+  max-width: 960px;
+  margin: 3rem auto;
+  text-align: center;
+}
+
+.p-pw1-expert-circle-center {
+  grid-column: 2;
+  grid-row: 1 / 3;
+  align-self: center;
+}
+
 .p-pw1-expert-circle-center p {
-  font-family: var(--serif);
-  font-size: 0.84rem;
+  font-family: var(--font-serif);
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.p-pw1-expert-circle-center p span {
+  display: inline-block;
+}
+
+.p-pw1-expert-circle-center .p-pw1-expert-photo {
+  width: clamp(8rem, 15vw, 10.5rem);
+  height: auto;
+  aspect-ratio: 1;
+  margin: .75rem auto;
+  border: 3px solid var(--color-pw-bg);
+}
+
+.p-pw1-expert-circle-label {
+  display: block;
   font-weight: 600;
   line-height: 1.5;
 }
 
-.p-pw1-expert-circle-center img {
-  width: 120px;
-  height: 130px;
-  object-fit: contain;
-}
-
-.p-pw1-expert-circle-center strong {
-  font-size: 0.85rem;
-  line-height: 1.4;
-}
-
-.p-pw1-expert-circle article {
+.p-pw1-expert-comment {
+  --comment-offset: -3rem;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: 1fr auto;
   justify-items: center;
+}
+
+/* 左右のコメントを先生に寄せ、下段をさらに内側へ */
+.p-pw1-expert-comment:nth-of-type(n + 3) {
+  --comment-offset: -10rem;
+}
+
+.p-pw1-expert-comment:nth-of-type(odd) {
+  margin-right: var(--comment-offset);
+}
+
+.p-pw1-expert-comment:nth-of-type(even) {
+  margin-left: var(--comment-offset);
+}
+
+.p-pw1-expert-comment p {
   align-content: center;
-  min-height: 240px;
-  padding: 16px 12px;
-  border: 1px solid var(--gray-line);
-  border-radius: 10px;
-  background: #fbfcfd;
-  text-align: center;
-}
-
-.p-pw1-expert-circle article > p {
-  min-height: 54px;
-  font-size: 0.9rem;
+  width: min(100%, 13.5rem);
+  min-height: 7.5rem;
+  padding: 1rem .75rem;
+  border-radius: 50%;
+  background: var(--color-white);
+  box-shadow: 0 2px 8px rgb(105 68 32 / 9%);
+  font-size: .9375rem;
   line-height: 1.7;
+  text-wrap: balance;
 }
 
-.p-pw1-expert-circle article > img {
-  width: 110px;
-  height: 120px;
-  object-fit: contain;
+.p-pw1-expert-comment p span {
+  display: block;
 }
 
-.p-pw1-expert-circle article > span, .p-pw1-expert-circle article > strong {
-  font-size: 0.8rem;
+.p-pw1-expert-comment figcaption {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .4rem;
+  min-width: 7.5rem;
+  margin-top: -1rem;
+  padding: .25rem .65rem;
+  border: 1px solid var(--color-sw-bg);
+  border-radius: 3px;
+  background: linear-gradient(white, #f7fafc);
+  box-shadow: 0 2px 0 rgb(26 39 68 / 10%);
+  font-size: .9375rem;
+  font-weight: 600;
   line-height: 1.4;
 }
 
-.p-pw1-expert-circle article:nth-of-type(1) {
-  grid-column: 1;
-  grid-row: 1;
+/* 卓上の名札の折り返し */
+.p-pw1-expert-comment figcaption::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 100%;
+  width: .45rem;
+  height: 95%;
+  background: var(--color-sw-bg);
+  clip-path: polygon(0 0, 100% 90%, 0 100%);
 }
 
-.p-pw1-expert-circle article:nth-of-type(2) {
-  grid-column: 2;
-  grid-row: 1;
+.p-pw1-expert-comment img {
+  width: 1.625rem;
 }
 
-.p-pw1-expert-circle article:nth-of-type(3) {
-  grid-column: 4;
-  grid-row: 1;
-}
+/* ========================================
+  顧客支援 STEP 3｜知見の蓄積
+======================================== */
 
-.p-pw1-expert-circle article:nth-of-type(4) {
-  grid-column: 5;
-  grid-row: 1;
-}
-
-.p-pw1-expert-circle .p-pw1-hand, .p-pw1-client-step > .p-pw1-hand {
-  margin-top: 14px;
-  font-size: 1.15rem;
-  text-align: center;
-}
-
-.p-pw1-knowledge-grid {
+.p-pw1-knowledge {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 16px;
-  padding: 0;
+  grid-template-columns: 2fr 3fr;
+  align-items: center;
+  gap: clamp(2rem, 5vw, 5rem);
+  max-width: 960px;
+  margin-inline: auto;
+}
+
+.p-pw1-knowledge .p-pw1-hand {
+  font-size: clamp(1.25rem, 2.2vw, 1.875rem);
+  line-height: 1.8;
+}
+
+.p-pw1-knowledge .p-pw1-hand span {
+  display: block;
+}
+
+.p-pw1-knowledge-list {
   list-style: none;
 }
 
-.p-pw1-knowledge-grid li {
-  display: flex;
-  min-height: 74px;
+.p-pw1-knowledge-list li {
+  display: grid;
+  grid-template-columns: 2.75rem 1fr;
+  gap: 1.25rem;
   align-items: center;
-  gap: 10px;
-  padding: 12px;
-  border: 1px solid var(--gray-line);
-  border-radius: 9px;
-  background: #fbfcfd;
-  font-size: 0.82rem;
-  line-height: 1.6;
+  padding-block: 1rem;
+  line-height: 1.7;
+  text-wrap: balance;
 }
 
-.p-pw1-knowledge-grid li > span {
-  flex: 0 0 32px;
-  color: var(--finance-blue);
-  font-size: 1.55rem;
-  line-height: 1;
-  text-align: center;
+.p-pw1-knowledge-list li+li {
+  border-top: 1px solid var(--color-gray-line);
 }
 
-.p-pw1-knowledge-grid li:nth-child(2) > span, .p-pw1-knowledge-grid li:nth-child(5) > span {
-  color: var(--orange);
+.p-pw1-knowledge-icon {
+  width: 100%;
 }
 
-.p-pw1-client-step--flow {
-  grid-column: 1 / -1;
+.p-pw1-knowledge-list li>span>span {
+  display: inline-block;
 }
+
+/* ========================================
+  顧客支援 STEP 4｜次の仕事の流れ
+======================================== */
 
 .p-pw1-next-flow {
+  --arrow-gap: clamp(1.75rem, 3vw, 2.75rem);
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 16px;
-  padding: 0;
+  grid-template-columns: .95fr 1.05fr 1.1fr 1.05fr;
+  align-items: center;
+  gap: var(--arrow-gap);
+  margin-block: clamp(2.5rem, 4vw, 4rem);
   list-style: none;
+  text-align: center;
 }
 
 .p-pw1-next-flow li {
   position: relative;
-  display: grid;
-  justify-items: center;
-  align-content: center;
-  min-height: 152px;
-  padding: 14px 10px;
-  border: 1px solid var(--gray-line);
-  border-radius: 10px;
-  background: #fbfcfd;
-  text-align: center;
+  font-size: clamp(.9375rem, 1.5vw, 1.0625rem);
+  font-weight: 600;
+  line-height: 1.7;
 }
 
 .p-pw1-next-flow li:not(:last-child)::after {
+  content: "";
   position: absolute;
   top: 50%;
-  right: -17px;
-  z-index: 1;
-  color: var(--orange);
-  content: "›";
-  font-size: 1.6rem;
-  font-weight: 700;
-  transform: translateY(-50%);
+  left: calc(100% + var(--arrow-gap) / 2);
+  width: .7rem;
+  height: .7rem;
+  border-top: 2px solid var(--flow-accent);
+  border-right: 2px solid var(--flow-accent);
+  transform: translate(-75%, -50%) rotate(45deg);
 }
 
-.p-pw1-next-flow li > span {
-  color: var(--finance-blue);
-  font-size: 2rem;
-  line-height: 1.3;
+.p-pw1-next-flow span {
+  display: block;
+  color: var(--color-text-muted);
+  font-size: clamp(.8125rem, 1.2vw, .9375rem);
+  font-weight: 400;
 }
 
-.p-pw1-next-flow li:nth-child(2) > span, .p-pw1-next-flow li:nth-child(3) > span {
-  color: var(--orange);
+.p-pw1-next-result {
+  text-align: center;
 }
 
-.p-pw1-next-flow p {
-  margin-top: 8px;
-  font-size: 0.78rem;
+.p-pw1-next-result img {
+  width: min(100%, 33rem);
+  margin-inline: auto;
+}
+
+.p-pw1-next-result figcaption {
+  margin-bottom: clamp(1.25rem, 3vw, 2rem);
+  font-family: var(--font-serif);
+  font-size: clamp(1.25rem, 2.5vw, 2rem);
   font-weight: 600;
-  line-height: 1.65;
+  line-height: 1.6;
 }
+
+.p-pw1-next-result span {
+  display: inline-block;
+  text-wrap: balance;
+}
+
+/* ========================================
+  クロージング
+======================================== */
 
 .p-pw1-closing {
   padding-bottom: 0;
-  background:
-    radial-gradient(ellipse at 50% 0%, rgba(224, 241, 251, 0.88), transparent 42%),
+  background: radial-gradient(ellipse at 50% 0%, rgba(224, 241, 251, 0.88), transparent 42%),
     linear-gradient(180deg, #fbfcfd 0%, #fffaf7 100%);
   text-align: center;
 }
@@ -1063,116 +1295,137 @@
   margin-inline: auto;
 }
 
-.p-pw1-closing-copy > .p-pw1-hand {
+.p-pw1-closing-copy>p>span {
+  display: inline-block;
+}
+
+.p-pw1-closing-copy>.p-pw1-hand {
   margin-bottom: 18px;
   font-size: clamp(1.5rem, 3vw, 2.25rem);
 }
 
-.p-pw1-closing-copy > p:not(.p-pw1-hand) {
-  margin: 0 auto 15px;
-  color: var(--muted);
+.p-pw1-closing-copy>p:not(.p-pw1-hand) {
+  margin: 0 auto;
+  color: var(--color-text-muted);
 }
 
-.p-pw1-closing-copy h2 {
-  font-family: var(--serif);
-  font-size: clamp(1.5rem, 2.7vw, 2.2rem);
-  font-weight: 600;
+.p-pw1-closing-copy h2::before {
+  content: "";
+  display: block;
+  width: 3rem;
+  height: 1px;
+  margin: 1.25rem auto;
+  background: var(--color-gold);
 }
 
+/* 街並みの下端を共通フッターに合わせ、手前に相談ボタンを置く */
 .p-pw1-closing-visual {
   position: relative;
   max-width: 1040px;
-  margin: 32px auto 0;
+  margin-inline: auto;
+  padding: clamp(2.5rem, 5vw, 4.5rem) 0 clamp(3rem, 5vw, 4rem);
 }
 
 .p-pw1-cityscape {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
   width: 100%;
+  min-width: 44rem;
   height: auto;
+  transform: translateX(-50%);
+  pointer-events: none;
 }
 
-.p-pw1-closing-visual > img {
-  width: min(700px, 78%);
-  max-height: 250px;
-  margin: -150px auto 0;
-  object-fit: contain;
+.p-pw1-closing-visual .p-pw1-actions {
+  position: relative;
+  width: fit-content;
+  margin-top: 0;
 }
 
-.p-pw1-closing-footer {
-  display: flex;
-  min-height: 76px;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  margin-top: 18px;
-  padding: 14px 0;
-  border-top: 1px solid var(--gray-line);
-  text-align: left;
-}
+/* ========================================
+  メディアクエリ｜画面幅の大きい順
+======================================== */
 
-.p-pw1-closing-footer > span:last-child {
-  color: var(--muted);
-  font-size: 0.78rem;
+@media (max-width: 1100px) {
+  .p-pw1-hero-aside {
+    left: -3%;
+    top: -1%;
+  }
 }
 
 @media (max-width: 1023px) {
-  .p-pw1-client-people { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+  /*----- ページ共通｜変数・レイアウト・共通パーツ -----*/
+
   .p-pw1-wrap {
-    width: min(100% - 48px, 900px);
+    width: calc(100% - 48px);
   }
 
-  .p-pw1-hero-layout {
-    gap: 28px;
-  }
+  /*----- チームづくり・顧客支援｜STEP共通 -----*/
 
-  .p-pw1-story-grid, .p-pw1-value-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .p-pw1-story-card:not(:last-child)::after {
-    content: none;
-  }
-
-  .p-pw1-teacher-step {
-    padding-inline: max(24px, calc((100vw - 900px) / 2));
+  .p-pw1-teacher-step,
+  .p-pw1-client-step {
+    --flow-gutter: 24px;
   }
 
   .p-pw1-step-layout {
     gap: 28px;
   }
 
-  .p-pw1-expert-team {
+  /*----- チームがもたらす価値 -----*/
+
+  .p-pw1-value-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 40rem;
+    margin-inline: auto;
+    gap: 1.5rem;
+  }
+
+  /*----- 顧客支援 STEP 2｜専門家との協働 -----*/
+
+  .p-pw1-expert-circle {
+    grid-template-columns: 1fr 36% 1fr;
+    column-gap: 1rem;
+  }
+
+  .p-pw1-expert-circle-center p {
+    font-size: 1rem;
+  }
+
+  /* 狭い画面では各コメントをグリッドの列内に収める */
+  .p-pw1-expert-circle .p-pw1-expert-comment {
+    margin-inline: 0;
+  }
+
+}
+
+@media (max-width: 959px) {
+
+  /*----- 顧客支援 STEP 4｜次の仕事の流れ -----*/
+
+  .p-pw1-next-flow {
+    --arrow-gap: 2.25rem;
     grid-template-columns: 1fr;
+    margin-block: 2rem;
   }
 
-  .p-pw1-expert-center {
-    grid-template-columns: 90px 1fr;
-    justify-items: center;
+  .p-pw1-next-flow li {
+    font-size: 1rem;
+    text-wrap: balance;
   }
 
-  .p-pw1-expert-center img {
-    width: 84px;
-    height: 88px;
-  }
-
-  .p-pw1-expert-list {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-
-  .p-pw1-client-hero {
-    grid-template-columns: 1fr;
-  }
-
-  .p-pw1-client-copy {
-    max-width: 760px;
-  }
-
-  .p-pw1-client-visual {
-    padding-top: 0;
+  .p-pw1-next-flow li:not(:last-child)::after {
+    top: calc(100% + var(--arrow-gap) / 2);
+    left: 50%;
+    transform: translate(-50%, -75%) rotate(135deg);
   }
 }
 
 @media (max-width: 767px) {
-  .p-pw1-consultations { grid-template-columns: minmax(0, 1fr); }
+
+  /*----- ページ共通｜変数・レイアウト・共通パーツ -----*/
+
   .p-pw1 {
     font-size: 15px;
   }
@@ -1185,631 +1438,406 @@
     padding-block: 56px;
   }
 
+  /*----- ファーストビュー｜サービスラベルと先生・専門家チーム -----*/
+
+  .p-pw1-hero {
+    padding-block: 8.5rem 4rem;
+  }
+
   .p-pw1-hero-layout {
-    grid-template-columns: 1fr;
-    gap: 14px;
-  }
-
-  .p-pw1-hero-copy {
-    padding-top: 0;
-  }
-
-  .p-pw1-hero-aside {
-    margin-bottom: 8px;
+    gap: 24px;
   }
 
   .p-pw1-hero h1 {
-    margin-block: 8px 12px;
-    font-size: clamp(1.9rem, 7.5vw, 2.45rem);
-  }
-
-  .p-pw1-hero-lead {
-    font-size: 0.98rem;
-  }
-
-  .p-pw1-hero-description {
-    font-size: 0.84rem;
+    font-size: clamp(1.7rem, 6.7vw, 2.45rem);
   }
 
   .p-pw1-hero-visual {
-    padding-top: 42px;
-  }
-
-  .p-pw1-hero-visual img {
-    max-height: 270px;
-  }
-
-  .p-pw1-hero-note {
-    top: 0;
-    font-size: 1rem;
-  }
-
-  .p-pw1-story-grid, .p-pw1-value-grid {
-    grid-template-columns: 1fr;
-    gap: 14px;
-  }
-
-  .p-pw1-story-card {
-    min-height: 0;
-    padding: 18px;
-  }
-
-  .p-pw1-story-grid { gap: 36px; }
-
-  .p-pw1-story-card:not(:last-child)::after {
-    top: auto;
-    right: 50%;
-    bottom: -33px;
-    z-index: 2;
     display: grid;
-    content: "";
-    transform: translateX(50%) rotate(90deg);
+    gap: 1rem;
+    padding-top: 3rem;
   }
 
-  .p-pw1-story-icon {
-    width: 38px;
-    height: 38px;
+  .p-pw1-hand {
+    font-size: clamp(1.125rem, 3vw, 1.6rem);
   }
 
-  .p-pw1-story-card p {
-    font-size: 0.86rem;
+  .p-pw1-hero-visual .p-pw1-hand {
+    font-size: clamp(0.8rem, 3vw, 1.4rem);
   }
 
-  .p-pw1-teacher-step {
-    margin-inline: -18px;
-    padding: 52px 18px;
+  .p-pw1-hero-text {
+    text-align: left;
   }
 
-  .p-pw1-step-heading {
-    grid-template-columns: 1fr;
-    gap: 10px;
+  .p-pw1-hero-lead {
+    font-size: .98rem;
+  }
+
+  .p-pw1-hero-description {
+    font-size: .84rem;
+  }
+
+  /*----- 導入｜顧客の相談領域 -----*/
+
+  .p-pw1-intro {
+    padding-block: 32px 36px;
+  }
+
+  .p-pw1-intro .p-pw1-section-heading {
     margin-bottom: 18px;
   }
 
-  .p-pw1-step-number {
-    width: fit-content;
-    min-height: 38px;
-    padding-inline: 12px;
-    font-size: 0.82rem;
+  .p-pw1-intro p {
+    font-size: .95rem;
   }
 
-  .p-pw1-step-heading h2 {
-    font-size: 1.4rem;
+  /*----- チームが必要な理由｜目指す姿・理由・提案 -----*/
+
+  .p-pw1-story-grid {
+    grid-template-columns: 1fr;
+    max-width: 480px;
+  }
+
+  .p-pw1-story-card {
+    padding: 1.5rem 1rem;
+  }
+
+  .p-pw1-story-solution {
+    padding: 2rem 1rem;
+  }
+
+  /*----- チームづくり・顧客支援｜STEP共通 -----*/
+
+  .p-pw1-teacher-step,
+  .p-pw1-client-step {
+    --flow-gutter: 18px;
+    --flow-space: 3.5rem;
+    --flow-number-height: 3.5rem;
+    --flow-axis: calc(var(--flow-gutter) + .8rem);
+    padding-left: calc(var(--flow-gutter) + 3.25rem);
+  }
+
+  .p-pw1-flow-heading {
+    margin-bottom: 1.5rem;
+  }
+
+  .p-pw1-flow-number {
+    font-size: .8rem;
+  }
+
+  .p-pw1-flow-number span:last-child {
+    font-size: 1.8rem;
+  }
+
+  .p-pw1-flow-heading h3 {
+    font-size: clamp(1.2rem, 5.6vw, 1.65rem);
+  }
+
+  .p-pw1-flow-heading p {
+    font-size: .9rem;
   }
 
   .p-pw1-step-layout {
-    display: flex;
-    flex-direction: column;
     align-items: stretch;
     gap: 22px;
-  }
-
-  .p-pw1-teacher-step--reverse .p-pw1-step-copy, .p-pw1-teacher-step--reverse .p-pw1-step-diagram {
-    grid-column: auto;
-    grid-row: auto;
-  }
-
-  .p-pw1-step-copy {
-    font-size: 0.9rem;
   }
 
   .p-pw1-step-copy .p-pw1-hand {
     font-size: 1.15rem;
   }
 
+  /*----- STEP 1｜専門家の仲間を増やす -----*/
+
+  /* 4人ずつの左右グループをつなぎ、狭い画面では最終行も中央に揃える */
   .p-pw1-expert-team {
-    grid-template-columns: 1fr;
-    gap: 12px;
-    padding: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.25rem clamp(10px, 2.75vw, 20px);
+    width: min(100%, 30rem);
+    margin-inline: auto;
   }
 
-  .p-pw1-expert-center {
-    grid-template-columns: 78px 1fr;
-    padding: 8px;
+  .p-pw1-expert-center,
+  .p-pw1-diagram-note {
+    flex-basis: 100%;
   }
 
-  .p-pw1-expert-center img {
-    width: 74px;
-    height: 80px;
+  .p-pw1-expert-center .p-pw1-expert-portrait {
+    width: min(100%, 160px);
   }
 
   .p-pw1-expert-list {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    display: contents;
   }
 
   .p-pw1-expert-list article {
-    min-height: 105px;
+    width: clamp(82px, 23vw, 88px);
   }
 
-  .p-pw1-expert-list img {
-    width: 56px;
-    height: 58px;
+  .p-pw1-expert-list .p-pw1-expert-badge {
+    right: -7px;
+    bottom: 12px;
+    width: 36px;
+  }
+
+  .p-pw1-expert-list .p-pw1-expert-label {
+    margin-top: -9px;
+  }
+
+  .p-pw1-expert-label {
+    font-size: .8rem;
   }
 
   .p-pw1-diagram-note {
     font-size: 1.08rem;
+    text-wrap: balance;
   }
 
-  .p-pw1-chat-card, .p-pw1-proposal-card {
-    padding: 15px 12px;
+  /*----- STEP 2・4共通｜日々のチャット・顧客への提案 -----*/
+
+  .p-pw1-teacher-step--chat .p-pw1-step-copy,
+  .p-pw1-teacher-step--proposal .p-pw1-step-copy {
+    text-align: left;
   }
 
-  .p-pw1-chat-card > h3, .p-pw1-proposal-card > h3 {
-    margin: -15px -12px 12px;
-    padding: 9px 12px;
-  }
-
-  .p-pw1-chat-list li {
-    grid-template-columns: 78px minmax(0, 1fr);
-    gap: 6px 12px;
-  }
-
-  .p-pw1-chat-list img {
-    grid-column: 1;
-    grid-row: 1;
-    width: 74px;
-    height: 88px;
-  }
-
-  .p-pw1-chat-list strong {
-    grid-column: 1;
-    grid-row: 2;
-    justify-self: center;
-    font-size: .78rem;
-  }
-
-  .p-pw1-chat-list p {
-    grid-column: 2;
-    grid-row: 1 / span 2;
-    padding: 12px;
-    font-size: .95rem;
-  }
+  /*----- STEP 3｜仕事を通じた経験 -----*/
 
   .p-pw1-experience-grid {
-    gap: 8px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 3.5rem;
   }
 
-  .p-pw1-experience-grid > li {
-    grid-template-columns: 42px minmax(0, 1fr);
-    padding: 12px;
+  .p-pw1-experience-grid>li:not(:last-child)::after {
+    top: auto;
+    right: auto;
+    bottom: -2rem;
+    left: calc(50% - .325rem);
+    transform: rotate(135deg);
   }
 
-  .p-pw1-experience-grid > li > .p-pw1-experience-number {
-    width: 34px;
-    height: 34px;
+  .p-pw1-experience-grid ul {
+    width: fit-content;
+    max-width: 100%;
+    margin-inline: auto;
   }
 
-  .p-pw1-experience-grid li:last-child img {
-    width: 40px;
+  /*----- STEP 4｜顧客への提案 -----*/
+
+  .p-pw1-proposal-image {
+    width: min(100%, 22rem);
   }
 
-  .p-pw1-experience-grid p, .p-pw1-experience-grid ul {
-    font-size: 0.74rem;
-  }
-
-  .p-pw1-proposal-card li {
-    grid-template-columns: 74px minmax(0, 1fr);
-    gap: 7px;
-  }
-
-  .p-pw1-proposal-card li strong {
-    font-size: 0.68rem;
-  }
-
-  .p-pw1-proposal-card li p {
-    padding: 8px;
-    font-size: 0.72rem;
-  }
-
-  .p-pw1-value-heading {
-    font-size: 1.45rem;
-  }
+  /*----- チームがもたらす価値 -----*/
 
   .p-pw1-value-grid {
+    grid-template-columns: 1fr;
+    max-width: 16rem;
+    gap: 1rem;
+    padding-block: 0;
     margin-bottom: 28px;
   }
 
-  .p-pw1-value-grid article {
-    min-height: 0;
-    padding: 20px 16px;
+  .p-pw1-value-grid article:nth-child(odd) {
+    transform: translateX(4rem);
   }
 
-  .p-pw1-value-grid h2 {
-    font-size: 1rem;
+  .p-pw1-value-grid article:nth-child(even) {
+    transform: translateX(-4rem);
   }
 
-  .p-pw1-value-grid p {
-    font-size: 0.82rem;
+  /*----- 顧客への支援につなぐメッセージ -----*/
+
+  .p-pw1-story-bridge {
+    grid-template-columns: 1fr;
+    gap: 24px;
   }
 
-  .p-pw1-teacher-footer, .p-pw1-closing-footer {
-    flex-direction: column;
-    gap: 5px;
-    text-align: center;
+  .p-pw1-story-bridge-image {
+    max-width: 440px;
+    margin-inline: auto;
   }
 
-  .p-pw1-teacher-footer .p-pw1-hand {
-    order: 2;
-    font-size: 1rem;
+  .p-pw1-story-bridge .p-pw1-actions {
+    margin-inline: auto;
   }
 
-  .p-pw1-teacher-footer span:last-child {
-    order: 3;
-    white-space: normal;
-  }
+  /*----- 顧客を支えるチーム｜紹介 -----*/
 
-  .p-pw1-client-copy h2 {
-    font-size: 2.15rem;
-  }
-
-  .p-pw1-client-copy h3 {
-    font-size: 0.97rem;
-  }
-
-  .p-pw1-client-copy > p:last-child {
-    font-size: 0.86rem;
-  }
-
-  .p-pw1-client-visual {
+  .p-pw1-client-section {
     padding-top: 0;
   }
 
-  .p-pw1-client-visual-note {
-    margin-bottom: 14px;
+  .p-pw1-client-section::before {
+    height: 1rem;
+  }
+
+  .p-pw1-client-dialogue {
+    grid-template-columns: 10fr 11fr;
+    gap: .5rem;
+  }
+
+  .p-pw1-client-dialogue blockquote {
+    padding: .65em .25em;
+    border-radius: 1.25em;
+    font-size: clamp(.75rem, 3.6vw, 1rem);
+    letter-spacing: 0;
+  }
+
+  .p-pw1-client-dialogue blockquote::after {
+    left: 28%;
+  }
+
+  .p-pw1-client-dialogue blockquote:last-child::after {
+    left: 14%;
+  }
+
+  .p-pw1-client-copy h3 {
+    font-size: .97rem;
+  }
+
+  .p-pw1-client-copy>p:last-child {
     font-size: 1rem;
   }
 
-  .p-pw1-client-people {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px 8px;
+  /*----- 顧客支援｜STEP共通 -----*/
+
+  .p-pw1-client-step-note {
+    margin-top: 14px;
+    font-size: 1rem;
   }
 
-  .p-pw1-client-people article > img {
-    height: 112px;
+  /*----- 顧客支援 STEP 1｜相談と提案 -----*/
+
+  .p-pw1-consultations {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: start;
   }
 
-  .p-pw1-client-people article > p {
-    min-height: 56px;
-    font-size: 0.7rem;
+  .p-pw1-consultations>article:last-child {
+    justify-self: end;
   }
 
-  .p-pw1-client-steps .p-pw1-wrap {
-    grid-template-columns: 1fr;
-    gap: 16px;
+  .p-pw1-consultation-visual {
+    max-width: 17rem;
+    margin-top: 1rem;
   }
 
-  .p-pw1-client-step {
-    padding: 16px;
-  }
-
-  .p-pw1-client-step .p-pw1-step-heading {
-    grid-template-columns: 76px minmax(0, 1fr);
-    gap: 8px;
-    margin: -16px -16px 14px;
-    padding: 10px;
-  }
-
-  .p-pw1-client-step .p-pw1-step-heading h2 {
-    font-size: 1.05rem;
-  }
-
-  .p-pw1-client-step > p {
-    font-size: 0.82rem;
-  }
-
-  .p-pw1-consultation-card > div {
-    grid-template-columns: 66px minmax(0, 1fr);
-    gap: 8px;
-  }
-
-  .p-pw1-consultation-card img {
-    width: 64px;
-    height: 96px;
-  }
-
-  .p-pw1-consultation-card p {
-    padding: 8px;
-    font-size: 0.74rem;
-  }
+  /*----- 顧客支援 STEP 2｜専門家との協働 -----*/
 
   .p-pw1-expert-circle {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem .75rem;
+    max-width: 28rem;
+    margin-block: 2rem;
   }
 
   .p-pw1-expert-circle-center {
     grid-column: 1 / -1;
-    grid-row: 1;
-    grid-template-columns: 1fr 72px;
-    min-height: 80px;
-    border-radius: 10px;
-  }
-
-  .p-pw1-expert-circle-center p {
-    grid-column: 1;
-    grid-row: 1;
-  }
-
-  .p-pw1-expert-circle-center img {
-    grid-column: 2;
-    grid-row: 1 / span 2;
-    width: 64px;
-    height: 66px;
-  }
-
-  .p-pw1-expert-circle-center strong {
-    grid-column: 1;
     grid-row: 2;
-    justify-self: start;
   }
 
-  .p-pw1-expert-circle article:nth-of-type(1), .p-pw1-expert-circle article:nth-of-type(2), .p-pw1-expert-circle article:nth-of-type(3), .p-pw1-expert-circle article:nth-of-type(4) {
-    grid-column: auto;
-    grid-row: auto;
+  .p-pw1-expert-circle-center .p-pw1-expert-photo {
+    width: 6.5rem;
   }
 
-  .p-pw1-expert-circle article {
-    min-height: 144px;
+  .p-pw1-expert-circle-label {
+    font-size: .875rem;
   }
 
-  .p-pw1-expert-circle article > img {
-    width: 70px;
-    height: 70px;
+  .p-pw1-expert-comment p {
+    min-height: 5.5rem;
+    padding: .875rem .375rem 1.375rem;
+    border-radius: 2rem;
+    font-size: .875rem;
+    line-break: strict;
   }
 
-  .p-pw1-knowledge-grid {
+  .p-pw1-expert-comment figcaption {
+    gap: .25rem;
+    min-width: 5.625rem;
+    margin-right: .45rem;
+    padding: .2rem .25rem;
+    font-size: .8125rem;
+  }
+
+  .p-pw1-expert-comment img {
+    width: 1.375rem;
+  }
+
+  /*----- 顧客支援 STEP 3｜知見の蓄積 -----*/
+
+  .p-pw1-knowledge {
     grid-template-columns: 1fr;
-    gap: 7px;
+    gap: 1rem;
+    max-width: 30rem;
   }
 
-  .p-pw1-knowledge-grid li {
-    min-height: 62px;
-    font-size: 0.78rem;
+  .p-pw1-knowledge .p-pw1-hand {
+    text-align: center;
+    font-size: 1.15rem;
   }
 
-  .p-pw1-client-step--flow {
-    grid-column: auto;
+  .p-pw1-knowledge-list li {
+    grid-template-columns: 2.5rem 1fr;
+    gap: .75rem;
+    padding-block: .875rem;
   }
 
-  .p-pw1-next-flow {
-    grid-template-columns: 1fr;
-    gap: 8px;
-  }
-
-  .p-pw1-next-flow li {
-    grid-template-columns: 46px 1fr;
-    justify-items: start;
-    min-height: 65px;
-    text-align: left;
-  }
-
-  .p-pw1-next-flow li:not(:last-child)::after {
-    top: auto;
-    right: 50%;
-    bottom: -16px;
-    transform: translateX(50%) rotate(90deg);
-  }
-
-  .p-pw1-next-flow li > span {
-    grid-row: 1;
-    font-size: 1.6rem;
-  }
-
-  .p-pw1-next-flow p {
-    margin: 0;
-    align-self: center;
-    font-size: 0.75rem;
-  }
+  /*----- クロージング -----*/
 
   .p-pw1-closing {
     padding-bottom: 0;
   }
 
-  .p-pw1-closing-copy > .p-pw1-hand {
+  .p-pw1-closing-copy>.p-pw1-hand {
     font-size: 1.35rem;
   }
 
-  .p-pw1-closing-copy > p:not(.p-pw1-hand) {
-    font-size: 0.82rem;
+  .p-pw1-closing-copy>p:not(.p-pw1-hand) {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 540px) {
+  .p-pw1-actions {
+    grid-auto-flow: row;
+    width: min(100%, 21rem);
+    margin-top: 1.5rem;
   }
 
-  .p-pw1-closing-copy h2 {
-    font-size: 1.4rem;
+  .p-pw1-actions .c-service-button {
+    --service-button-padding: 1em .75em;
+    gap: .65rem;
+    font-size: clamp(.875rem, 4.5vw, 1.1rem);
   }
 
-  .p-pw1-closing-visual {
-    margin-top: 28px;
+  .p-pw1-value-grid article:nth-child(odd),
+  .p-pw1-value-grid article:nth-child(even) {
+    transform: none;
   }
 
-  .p-pw1-closing-visual > img {
-    width: 95%;
-    max-height: 190px;
-    margin-top: -64px;
+}
+
+@media (max-width: 389px) {
+
+  .c-service-label {
+    padding-inline: 1rem;
   }
 
-  .p-pw1-closing-footer {
-    margin-top: 10px;
-    padding-block: 16px;
-  }
+  /*----- 顧客支援 STEP 2｜専門家との協働 -----*/
 
-  .p-pw1-closing-footer > span:last-child {
-    order: 2;
+  .p-pw1-expert-comment p span {
+    display: inline;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
+
+  /*----- ページ共通｜変数・レイアウト・共通パーツ -----*/
+
   .p-pw1 {
     scroll-behavior: auto;
   }
-}
-
-/* Portraits retain the complete supplied frame; styles stay inside Pw1. */
-.p-pw1-teacher-step--proposal .p-pw1-step-layout { grid-template-columns: minmax(0,1fr); gap: 28px; }
-.p-pw1-teacher-step--proposal .p-pw1-step-copy { max-width: 920px; margin-inline: auto; text-align: center; }
-.p-pw1-teacher-step--proposal .p-pw1-proposal-card ol { grid-template-columns: repeat(6,minmax(0,1fr)); gap: 24px; }
-.p-pw1-teacher-step--proposal .p-pw1-proposal-card li { grid-column: span 2; display: flex; flex-direction: column; align-items: stretch; gap: 12px; min-width: 0; }
-.p-pw1-teacher-step--proposal .p-pw1-proposal-card li strong { align-self: flex-start; padding-inline: 16px; }
-.p-pw1-teacher-step--proposal .p-pw1-proposal-card li p { flex: 1; }
-.p-pw1-teacher-step--proposal .p-pw1-proposal-card li:first-child,
-.p-pw1-teacher-step--proposal .p-pw1-proposal-card li:last-child { grid-column: 1 / -1; display: grid; grid-template-columns: 100px minmax(0,1fr); width: min(720px,100%); margin-inline: auto; align-items: center; }
-.p-pw1-teacher-step--proposal .p-pw1-proposal-card li:first-child strong,
-.p-pw1-teacher-step--proposal .p-pw1-proposal-card li:last-child strong { align-self: center; }
-.p-pw1-teacher-step--proposal .p-pw1-proposal-card li:last-child p { background: var(--blue-gray); border-color: var(--finance-sw); }
-.p-pw1-proposal-person { display: flex; align-items: center; gap: 12px; min-width: 0; }
-.p-pw1-proposal-person img { width: 82px; height: 96px; object-fit: contain; }
-.p-pw1-proposal-person figcaption { color: var(--navy); font-size: .95rem; font-weight: 600; }
-.p-pw1-teacher-step--proposal .p-pw1-proposal-card li { gap: 18px; }
-.p-pw1-teacher-step--proposal .p-pw1-proposal-card li p { position: relative; background: #fbfcfd; }
-.p-pw1-teacher-step--proposal .p-pw1-proposal-card li p::before { content: ""; position: absolute; top: -7px; left: 34px; width: 12px; height: 12px; background: inherit; border-top: 1px solid var(--gray-line); border-left: 1px solid var(--gray-line); transform: rotate(45deg); }
-.p-pw1-teacher-step--proposal .p-pw1-proposal-card li:first-child .p-pw1-proposal-person,
-.p-pw1-teacher-step--proposal .p-pw1-proposal-card li:last-child .p-pw1-proposal-person { flex-direction: column; gap: 4px; text-align: center; }
-.p-pw1-teacher-step--proposal .p-pw1-proposal-card li:first-child p::before,
-.p-pw1-teacher-step--proposal .p-pw1-proposal-card li:last-child p::before { top: 32px; left: -7px; transform: rotate(-45deg); }
-.p-pw1-teacher-step--proposal .p-pw1-proposal-card li:last-child p::before { border-color: var(--finance-sw); }
-@media(max-width:767px) {
- .p-pw1-teacher-step--proposal .p-pw1-step-copy { text-align: left; }
- .p-pw1-teacher-step--proposal .p-pw1-proposal-card ol { grid-template-columns: minmax(0,1fr); gap: 20px; }
- .p-pw1-teacher-step--proposal .p-pw1-proposal-card li,
- .p-pw1-teacher-step--proposal .p-pw1-proposal-card li:first-child,
- .p-pw1-teacher-step--proposal .p-pw1-proposal-card li:last-child { grid-column: 1; grid-template-columns: minmax(0,1fr); }
- .p-pw1-teacher-step--proposal .p-pw1-proposal-card li strong { justify-self: start; }
- .p-pw1-teacher-step--proposal .p-pw1-proposal-card li:first-child .p-pw1-proposal-person,
- .p-pw1-teacher-step--proposal .p-pw1-proposal-card li:last-child .p-pw1-proposal-person { flex-direction: row; gap: 12px; }
- .p-pw1-teacher-step--proposal .p-pw1-proposal-card li:first-child p::before,
- .p-pw1-teacher-step--proposal .p-pw1-proposal-card li:last-child p::before { top: -7px; left: 34px; transform: rotate(45deg); }
-}
-@media(max-width:767px) {
- .p-pw1-proposal-card li { grid-template-columns: minmax(0,1fr); gap: 8px; }
- .p-pw1-proposal-card li strong { justify-self: start; padding: 6px 12px; }
- .p-pw1-proposal-card li p { font-size: 1rem; padding: 12px 14px; }
-}
-.p-pw1-teacher-step--chat .p-pw1-step-layout { grid-template-columns: minmax(0,1fr); gap: 28px; }
-.p-pw1-teacher-step--chat .p-pw1-step-copy { max-width: 920px; margin-inline: auto; text-align: center; }
-.p-pw1-teacher-step--chat .p-pw1-chat-list { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 28px 36px; }
-.p-pw1-teacher-step--chat .p-pw1-chat-list > li { min-width: 0; }
-.p-pw1-teacher-step--chat .p-pw1-chat-list > li:last-child { grid-column: 1; }
-.p-pw1-teacher-step--chat .p-pw1-chat-list > li:last-child > p { background: var(--blue-gray); border-color: var(--finance-sw); }
-@media(max-width:767px) {
- .p-pw1-teacher-step--chat .p-pw1-chat-list { grid-template-columns: minmax(0,1fr); gap: 24px; }
- .p-pw1-teacher-step--chat .p-pw1-step-copy { text-align: left; }
-}
-.p-pw1-value-grid > article > span > svg { width: 40px; height: 40px; }
-.p-pw1-hero-visual { padding-top: 0; }
-.p-pw1 .p-pw1-hero-note {
-  position: static;
-  margin: 32px 0 0;
-  padding-inline: 12px;
-  transform: none;
-  text-align: center;
-  font-size: clamp(1.1rem, 2vw, 1.35rem);
-  line-height: 1.7;
-}
-
-.p-pw1-hero-team { position: relative; isolation: isolate; display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); grid-template-rows: 140px 145px 145px; gap: 12px 10px; align-items: center; }
-.p-pw1-hero-connections { position: absolute; inset: 0; width: 100%; height: 100%; color: var(--finance-blue); z-index: -1; pointer-events: none; }
-.p-pw1-hero-teacher { grid-column: 2 / 5; grid-row: 2 / 4; align-self: end; text-align: center; }
-.p-pw1-hero-teacher img { width: 100%; height: 235px; max-height: none; }
-.p-pw1-hero-teacher .p-pw1-hero-caption { margin-top: 8px; font-size: .9rem; }
-.p-pw1-hero-specialist { position: relative; min-width: 0; display: grid; justify-items: center; gap: 6px; text-align: center; }
-.p-pw1-hero-specialist::before { content: ""; position: absolute; inset: 0 0 22px; z-index: -1; border-radius: 50%; background: rgba(255,255,255,.55); }
-.p-pw1-hero-specialist img { width: 100%; height: 108px; max-height: none; }
-.p-pw1-hero-specialist--2 img, .p-pw1-hero-specialist--6 img, .p-pw1-hero-specialist--7 img { height: 132px; }
-.p-pw1-hero-specialist--2, .p-pw1-hero-specialist--6, .p-pw1-hero-specialist--7 { width: 122%; justify-self: center; }
-.p-pw1-hero-specialist--1 img, .p-pw1-hero-specialist--8 img { height: 94px; }
-.p-pw1-hero-specialist span { font-size: .75rem; font-weight: 500; line-height: 1.5; }
-.p-pw1-hero-specialist--1 { grid-area: 1 / 1; }
-.p-pw1-hero-specialist--2 { grid-area: 1 / 2; }
-.p-pw1-hero-specialist--3 { grid-area: 1 / 4; }
-.p-pw1-hero-specialist--4 { grid-area: 1 / 5; }
-.p-pw1-hero-specialist--5 { grid-area: 2 / 1; }
-.p-pw1-hero-specialist--6 { grid-area: 2 / 5; }
-.p-pw1-hero-specialist--7 { grid-area: 3 / 1; }
-.p-pw1-hero-specialist--8 { grid-area: 3 / 5; }
-.p-pw1-intro { position: relative; isolation: isolate; padding: 44px 0 48px; background: linear-gradient(180deg,#f8fcff,var(--gray-bg)); text-align: center; }
-.p-pw1-intro::before { content: ""; position: absolute; left: max(-120px,calc(50% - 620px)); top: 20px; width: 230px; height: 230px; border: 1px solid rgba(140,172,217,.12); border-radius: 50%; z-index: -1; }
-.p-pw1-intro-inner { max-width: 960px; }
-.p-pw1-intro h2 { margin-bottom: 22px; font-family: var(--serif); font-size: clamp(1.35rem,2.5vw,1.9rem); font-weight: 500; line-height: 1.7; }
-.p-pw1-intro p { font-size: 1rem; line-height: 1.9; }
-.p-pw1-intro p + p { margin-top: 12px; }
-.p-pw1-intro .p-pw1-intro-emphasis { margin-top: 20px; font-weight: 600; }
-.p-pw1 .p-pw1-story-heading { margin: 0 0 clamp(36px,4vw,56px); text-align: center; font-family: var(--serif); font-size: clamp(1.4rem,2.5vw,2rem); font-weight: 500; line-height: 1.7; }
-.p-pw1-team-intro { padding: clamp(40px,5vw,64px) 0 24px; text-align: center; }
-.p-pw1-team-intro h2 { margin-bottom: 18px; font-family: var(--serif); font-size: clamp(1.4rem,2.5vw,2rem); font-weight: 500; line-height: 1.7; }
-.p-pw1-team-intro p { max-width: 800px; margin-inline: auto; color: var(--muted); font-size: 1rem; line-height: 1.9; }
-@media (min-width:768px) {
- .p-pw1-client-step { padding: 32px; }
- .p-pw1-client-step .p-pw1-step-heading { margin: -32px -32px 24px; padding: 20px 32px; }
- .p-pw1-client-step > p { max-width: 900px; margin-bottom: 24px; font-size: 1rem; }
- .p-pw1-client-step > p br, .p-pw1-consultation-card p br { display: none; }
- .p-pw1-consultation-card p { font-size: 1rem; }
- .p-pw1-consultation-card > div { min-height: 190px; grid-template-columns: 110px minmax(0,1fr); }
- .p-pw1-consultation-card img { width: 108px; height: 150px; }
- .p-pw1-client-step > .p-pw1-client-step-note { max-width: none; margin: 24px 0 0; }
- .p-pw1-knowledge-grid li { flex-direction: column; justify-content: flex-start; text-align: center; padding: 22px 14px; gap: 14px; font-size: .95rem; }
- .p-pw1-knowledge-grid li > span { flex-basis: auto; }
- .p-pw1-next-flow p { font-size: .9rem; }
-}
-@media (min-width:768px) and (max-width:1023px) {
- .p-pw1-hero-layout { grid-template-columns: 1fr; }
- .p-pw1-hero-visual { width: min(620px,100%); margin-inline: auto; }
-}
-@media (max-width:767px) {
- .p-pw1-hero-team { grid-template-rows: 102px 116px 116px; gap: 16px 6px; }
- .p-pw1-hero-specialist img { height: 78px; }
- .p-pw1-hero-specialist--2 img, .p-pw1-hero-specialist--6 img, .p-pw1-hero-specialist--7 img { height: 96px; }
- .p-pw1-hero-specialist--1 img, .p-pw1-hero-specialist--8 img { height: 70px; }
- .p-pw1-hero-specialist span { font-size: .65rem; }
- .p-pw1-hero-teacher img { height: 180px; }
- .p-pw1-hero-teacher .p-pw1-hero-caption { font-size: .75rem; }
- .p-pw1-hero-note { margin-block: 12px 20px; }
- .p-pw1-intro { padding-block: 32px 36px; }
- .p-pw1-intro h2 { margin-bottom: 18px; }
- .p-pw1-intro p { font-size: .95rem; }
-}
-.p-pw1-story-bridge { display: flex; flex-direction: column; align-items: center; gap: 16px; padding-top: clamp(40px, 5vw, 64px); text-align: center; }
-.p-pw1-story-bridge-caption { color: var(--muted); font-size: .95rem; }
-.p-pw1-story-bridge-lead { margin-top: 12px; color: var(--navy); font-size: 1rem; line-height: 2; }
-.p-pw1-story-bridge-arrow { display: block; width: 0; height: 0; margin-top: 16px; border-left: 16px solid transparent; border-right: 16px solid transparent; border-top: 14px solid var(--finance-blue); }
-.p-pw1-hero-caption { margin-top: 16px; text-align: center; color: var(--navy); font-size: 1rem; font-weight: 600; letter-spacing: .06em; }
-.p-pw1 img { object-fit: contain; object-position: center; }
-.p-pw1-owner-symbol { display: grid; place-items: center; min-height: 100px; padding: 12px; border: 1px solid var(--finance-sw); border-radius: 12px; background: var(--blue-gray); color: var(--navy); }
-.p-pw1-closing-team { position: relative; display: grid; grid-template-columns: 1fr 1fr 1.5fr 1fr 1fr; gap: 16px; max-width: 880px; margin: -80px auto 0; }
-.p-pw1-closing-team article { min-width: 0; text-align: center; }
-.p-pw1-closing-team img { width: 100%; height: 200px; }
-.p-pw1-closing-team span { display: block; font-size: .8rem; line-height: 1.6; }
-@media(max-width:767px) {
- .p-pw1-closing-team { grid-template-columns: repeat(2,minmax(0,1fr)); margin-top: 0; }
- .p-pw1-closing-team img { height: 160px; }
- .p-pw1-step-copy, .p-pw1-client-copy > p:last-child, .p-pw1-client-step > p, .p-pw1-consultation-card p, .p-pw1-knowledge-grid li, .p-pw1-next-flow p, .p-pw1-closing-copy > p:not(.p-pw1-hand) { font-size: 1rem; }
- .p-pw1-consultation-card > div { grid-template-columns: 72px minmax(0,1fr); }
- .p-pw1-client-step { padding: 20px; }
-}
-
-/* Customer conversation: leadership first, specialists second. */
-@media(min-width:768px) {
- .p-pw1-client-people { grid-template-columns: repeat(12,minmax(0,1fr)); gap: 36px 24px; align-items: end; }
- .p-pw1-client-people > article:nth-child(1) { grid-area: 1 / 4 / auto / span 3; }
- .p-pw1-client-people > article:nth-child(3) { grid-area: 1 / 7 / auto / span 3; }
- .p-pw1-client-people > article:nth-child(2) { grid-area: 2 / 1 / auto / span 3; }
- .p-pw1-client-people > article:nth-child(4) { grid-area: 2 / 4 / auto / span 3; }
- .p-pw1-client-people > article:nth-child(5) { grid-area: 2 / 7 / auto / span 3; }
- .p-pw1-client-people > article:nth-child(6) { grid-area: 2 / 10 / auto / span 3; }
- .p-pw1-next-flow { grid-template-columns: repeat(6,minmax(0,1fr)); gap: 40px 36px; }
- .p-pw1-next-flow li { grid-column: span 2; min-height: 110px; padding: 24px 18px; }
- .p-pw1-next-flow li:nth-child(4) { grid-column: 2 / span 2; }
- .p-pw1-next-flow li:nth-child(5) { grid-column: 4 / span 2; }
- .p-pw1-next-flow li:not(:last-child)::after { right: -27px; }
- .p-pw1-next-flow li:nth-child(3)::after { content: none; }
- .p-pw1-next-flow p { margin: 0; }
-}
-@media(max-width:767px) {
- .p-pw1-client-people > article:nth-child(1) { order: 0; }
- .p-pw1-client-people > article:nth-child(3) { order: 1; }
- .p-pw1-client-people > article:nth-child(2) { order: 2; }
- .p-pw1-client-people > article:nth-child(4) { order: 3; }
- .p-pw1-client-people > article:nth-child(5) { order: 4; }
- .p-pw1-client-people > article:nth-child(6) { order: 5; }
- .p-pw1-next-flow { gap: 30px; }
- .p-pw1-next-flow li { grid-template-columns: 1fr; justify-items: center; text-align: center; padding: 18px; }
- .p-pw1-next-flow li:not(:last-child)::after { bottom: -28px; }
- .p-pw1-closing-team > .p-pw1-closing-teacher { grid-column: 1 / -1; grid-row: 1; width: 220px; justify-self: center; }
 }
