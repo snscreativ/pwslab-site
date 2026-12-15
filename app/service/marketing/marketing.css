@@ -23,9 +23,9 @@ br.u-sp-600 {
   display: none;
 }
 
-h2,
-h3,
-h4 {
+:where(.p-marketing) h2,
+:where(.p-marketing) h3,
+:where(.p-marketing) h4 {
   font-feature-settings: "halt";
 }
 
@@ -1056,6 +1056,23 @@ h3.p-marketing-border__heading {
 
 .p-marketing-step--three {
   background: linear-gradient(130deg, #f2f8fc 0%, #eef5fb 100%);
+}
+
+.p-marketing-live-chat {
+  display: flow-root;
+  margin-top: 2.1rem;
+  padding: 0 1rem 1rem;
+  background: none;
+}
+
+.p-marketing-live-chat .p-fin-chat-window {
+  border-color: #aebbd0;
+}
+
+.p-marketing-live-chat__note {
+  padding-top: 1em;
+  color: rgb(52, 52, 52);
+  font-size: 0.75rem;
 }
 
 .p-marketing-scenes {

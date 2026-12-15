@@ -264,7 +264,7 @@ export default function NotionBlocks({ blocks, imageContext }: { blocks: NotionB
                   </div>
 
                   <div className="p-article__comment-profile">
-                    <ProfileSaito />
+                    <ProfileSaito embedded />
                   </div>
                 </aside>
               );

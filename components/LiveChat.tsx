@@ -1,9 +1,9 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { liveChatParticipants, Portrait } from "./ChatParticipants";
+import "./live-chat.css";
 
-type Conversation = {
+export type Conversation = {
   title: string;
   messages: { speaker: string; to: string[]; cc?: string[]; text: string }[];
 };
@@ -13,46 +13,77 @@ const messageDelay = 1200;
 const conversationDelay = 3600;
 const segmenter = new Intl.Segmenter("ja", { granularity: "grapheme" });
 const mentionClass = "p-fin-live-chat__mention";
-const mentionLabels = new Set(Object.values(liveChatParticipants).map(({ name }) => `@${name}`));
-const mentionPattern = new RegExp(`(${Array.from(mentionLabels).join("|")})`, "g");
+type Participant = { name: string; type: string; image: string; badge: string; kind: string };
 
-function getParticipant(id: string) {
-  return Object.hasOwn(liveChatParticipants, id)
-    ? liveChatParticipants[id as keyof typeof liveChatParticipants]
-    : undefined;
-}
-
-function expandMentions(text: string) {
-  return text.replace(/@\{(\w+)\}/g, (token, id: string) => {
-    const person = getParticipant(id);
-    return person ? `@${person.name}` : token;
-  });
-}
-
-function MentionLine({ ids, cc = false }: { ids: string[]; cc?: boolean }) {
+export function Portrait({ person, directory }: { person: Participant; directory: string }) {
   return (
-    <div className="p-fin-live-chat__mention-line">
-      {cc && "CC："}
-      {ids.map((id) => {
-        const person = getParticipant(id);
-        return person && <span className={mentionClass} key={id}>@{person.name}</span>;
-      })}
+    <div
+      className={`p-fin-chat-window__portrait p-fin-chat-window__portrait--${person.kind}`}
+    >
+      <img
+        src={`${directory}/${person.image}.webp`}
+        alt=""
+        width="64"
+        height="64"
+        loading="lazy"
+      />
+      <img
+        className="p-fin-chat-window__badge"
+        src={`${directory}/${person.badge}-icon.webp`}
+        alt={person.type}
+        width="24"
+        height="24"
+        loading="lazy"
+      />
     </div>
   );
 }
 
-function renderParagraph(paragraph: string, visibleLength: number) {
-  let remaining = visibleLength;
-  return paragraph.split(mentionPattern).map((part, index) => {
-    const visible = part.slice(0, remaining);
-    remaining -= visible.length;
-    return visible && mentionLabels.has(part)
-      ? <span className={mentionClass} key={index}>{visible}</span>
-      : visible;
-  });
-}
+export default function LiveChat({ conversations, participants, teamName, directory }: {
+  conversations: Conversation[];
+  participants: Record<string, Participant>;
+  teamName: string;
+  directory: string;
+}) {
+  const mentionLabels = new Set(Object.values(participants).map(({ name }) => `@${name}`));
+  const mentionPattern = new RegExp(`(${Array.from(mentionLabels).join("|")})`, "g");
 
-export default function LiveChat({ conversations }: { conversations: Conversation[] }) {
+  function getParticipant(id: string) {
+    return Object.hasOwn(participants, id)
+      ? participants[id]
+      : undefined;
+  }
+
+  function expandMentions(text: string) {
+    return text.replace(/@\{(\w+)\}/g, (token, id: string) => {
+      const person = getParticipant(id);
+      return person ? `@${person.name}` : token;
+    });
+  }
+
+  function renderMentionLine(ids: string[], cc = false) {
+    return (
+      <div className="p-fin-live-chat__mention-line">
+        {cc && "CC："}
+        {ids.map((id) => {
+          const person = getParticipant(id);
+          return person && <span className={mentionClass} key={id}>@{person.name}</span>;
+        })}
+      </div>
+    );
+  }
+
+  function renderParagraph(paragraph: string, visibleLength: number) {
+    let remaining = visibleLength;
+    return paragraph.split(mentionPattern).map((part, index) => {
+      const visible = part.slice(0, remaining);
+      remaining -= visible.length;
+      return visible && mentionLabels.has(part)
+        ? <span className={mentionClass} key={index}>{visible}</span>
+        : visible;
+    });
+  }
+
   const [cursor, setCursor] = useState({ conversation: 0, message: 0, character: 0 });
   const [isPlaying, setIsPlaying] = useState(true);
   const [isInView, setIsInView] = useState(false);
@@ -112,14 +143,14 @@ export default function LiveChat({ conversations }: { conversations: Conversatio
   if (!conversation) return null;
 
   return (
-    <div ref={windowRef} className="p-fin-chat-window p-fin-live-chat" aria-label="財務経理チームのライブチャット">
+    <div ref={windowRef} className="p-fin-chat-window p-fin-live-chat" aria-label={teamName + "のライブチャット"}>
       <aside className="p-fin-chat-window__sidebar">
         <div className="p-fin-chat-window__lights" aria-hidden="true">
           <i />
           <i />
           <i />
         </div>
-        <p className="p-fin-chat-window__team">財務経理チーム</p>
+        <p className="p-fin-chat-window__team">{teamName}</p>
         <p className="p-fin-chat-window__label">チャンネル</p>
         <ul className="p-fin-chat-window__channels">
           <li className="is-active"># 業務連携</li>
@@ -150,7 +181,7 @@ export default function LiveChat({ conversations }: { conversations: Conversatio
                   : "p-fin-live-chat__note"}
                 key={`${cursor.conversation}-${index}`}
               >
-                {person && <Portrait person={person} />}
+                {person && <Portrait person={person} directory={directory} />}
                 <div className="p-fin-chat-window__body">
                   {person && (
                     <div className="p-fin-chat-window__byline">
@@ -158,8 +189,8 @@ export default function LiveChat({ conversations }: { conversations: Conversatio
                     </div>
                   )}
                   <div className="p-fin-live-chat__address">
-                    <MentionLine ids={to} />
-                    {!!cc?.length && <MentionLine ids={cc} cc />}
+                    {renderMentionLine(to)}
+                    {!!cc?.length && renderMentionLine(cc, true)}
                   </div>
                   {visibleText.split("\n\n").map((paragraph, paragraphIndex) => (
                     <p className="p-fin-chat-window__text" key={paragraphIndex}>
