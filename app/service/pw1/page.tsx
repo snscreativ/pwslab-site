@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import Link from "next/link";
 import ServiceLabel from "@/components/ServiceLabel";
 import WorkerIntroduction from "@/components/WorkerIntroduction";
+import Pw1LiveChat from "./Pw1LiveChat";
 import "@/styles/service-common.css";
 import "./pw1.css";
 
@@ -611,6 +612,7 @@ export default function Pw1Page() {
                   loading="lazy"
                 />
               </picture>
+              <Pw1LiveChat />
             </div>
           </article>
         </div>

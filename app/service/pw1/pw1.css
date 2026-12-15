@@ -660,6 +660,24 @@ p.p-pw1-story-summary {
   STEP 2・4共通｜日々のチャット・顧客への提案
 ======================================== */
 
+.p-pw1-support-chat {
+  width: min(100%, 920px);
+  min-width: 0;
+  margin-inline: auto;
+  text-align: left;
+}
+
+.p-pw1-support-chat .p-fin-chat-window {
+  border-color: #aebbd0;
+}
+
+.p-pw1-support-chat__note {
+  margin: 1em 0 0;
+  color: #343434;
+  font-size: 0.75rem;
+  line-height: 1.7;
+}
+
 .p-pw1-teacher-step--chat .p-pw1-step-layout,
 .p-pw1-teacher-step--proposal .p-pw1-step-layout {
   gap: 28px;
