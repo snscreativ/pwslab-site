@@ -1,0 +1,70 @@
+[
+  {
+    "title": "01｜ストレージ・文書管理",
+    "description": "保存されている文書から、必要な情報をAIが抽出・整理。",
+    "example": "代表例：Box AI",
+    "human": "「この契約書から契約期間と解約条件を抽出して」",
+    "ai": "該当箇所を抽出し、確認しやすい形式に整理する。",
+    "sources": [
+      {
+        "publisher": "Box Support",
+        "url": "https://support.box.com/hc/en-us/articles/22158484213267-Box-AI-for-Documents",
+        "title": "Box AI for Documents"
+      }
+    ],
+    "icon": "folder"
+  },
+  {
+    "title": "02｜経理・会計",
+    "description": "請求書や領収書の情報をAIが読み取り、仕訳入力を支援。",
+    "example": "代表例：freee受取請求書・freee会計",
+    "human": "請求書をアップロードする。",
+    "ai": "金額や取引先を読み取り、過去の仕訳情報などを用いて入力を支援する。",
+    "sources": [
+      {
+        "publisher": "freee ヘルプセンター",
+        "url": "https://support.freee.co.jp/hc/ja/articles/28327475879961-受取請求書インボイス製品説明",
+        "title": "受取請求書インボイス製品説明"
+      },
+      {
+        "publisher": "freee ヘルプセンター",
+        "url": "https://support.freee.co.jp/hc/ja/articles/28333355683993-請求書メニューの主要機能と画面構成について",
+        "title": "請求書メニューの主要機能と画面構成について"
+      }
+    ],
+    "icon": "calc"
+  },
+  {
+    "title": "03｜人事・労務",
+    "description": "専門知識を必要とする質問への回答や、手続きの支援。",
+    "example": "活用イメージ：SmartHR等の人事労務システム",
+    "human": "「従業員が育児休業を取得する場合、どのような手続きが必要？」",
+    "ai": "必要な手続きや書類を案内し、申請書類の作成を支援する。",
+    "sources": [],
+    "icon": "team"
+  },
+  {
+    "title": "04｜顧客管理・CRM",
+    "description": "蓄積された顧客情報や商談履歴を用いて、営業活動を支援。",
+    "example": "活用イメージ：Salesforce等のCRM",
+    "human": "「この顧客の過去の商談内容を踏まえ、次回の提案内容を整理して」",
+    "ai": "顧客の課題や商談履歴を整理し、提案内容やフォローメールの案を作成する。",
+    "sources": [],
+    "icon": "chat"
+  },
+  {
+    "title": "05｜給与計算",
+    "description": "複雑な給与計算の設定内容の確認や修正を支援。",
+    "example": "代表例：東芝 Generalist",
+    "human": "「給与計算の設定内容を確認し、修正が必要な箇所を整理して」",
+    "ai": "設定内容を分析し、見直しが必要な項目や修正案を提示する。",
+    "sources": [
+      {
+        "publisher": "東芝",
+        "url": "https://www.global.toshiba/jp/news/corporate/2026/08/news-20260821-01.html",
+        "title": "Generalist 給与計算の設定内容確認と修正案の提示をAIが支援"
+      }
+    ],
+    "icon": "pay"
+  }
+]

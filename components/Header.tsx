@@ -146,6 +146,7 @@ export default function Header() {
         <Link href="/knowledge">知見</Link>
         <Link href="/research/ai-collaboration-2026" className="l-header__research-link">調査レポート<span className="l-header__attention">注目</span></Link>
         <Link href="/news">お知らせ</Link>
+        <Link href="/ai-utilization/">AI活用</Link>
       </nav>
 
       <div className="l-header__actions">
@@ -221,6 +222,9 @@ export default function Header() {
           </Link>
           <Link href="/news" onClick={closeMenu}>
             お知らせ
+          </Link>
+          <Link href="/ai-utilization/" onClick={closeMenu}>
+            AI活用
           </Link>
           <Link href="/contact" onClick={closeMenu}>
             お問い合わせ <span className="c-icon-arrow">→</span>
