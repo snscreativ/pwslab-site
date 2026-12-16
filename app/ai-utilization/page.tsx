@@ -97,24 +97,6 @@ function Products() {
   );
 }
 
-function References() {
-  return (
-    <details className="references">
-      <summary>参考資料・出典</summary>
-      <ul>
-        {products.flatMap(product => product.sources).map(({url, title, publisher}) => (
-          <li key={url}>
-            <span>{publisher}</span>
-            <a href={url} target="_blank" rel="noopener noreferrer" aria-label={title + "（新しいタブで開く）"}>
-              {title}
-            </a>
-          </li>
-        ))}
-      </ul>
-    </details>
-  );
-}
-
 function Workflow() {
   return <>
     <h3>具体的な業務遂行イメージ</h3>
@@ -253,7 +235,6 @@ export default function Page() {
         <div className="contact">
           <Button href="/contact">お問い合わせ</Button>
         </div>
-        <References/>
       </div>
     </section>
   </main>

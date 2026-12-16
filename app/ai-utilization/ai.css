@@ -91,23 +91,6 @@ body:has(> .ai-guide) > .c-scroll-to-top {
   & dl.tiles { grid-template-columns:1fr 1fr; gap:14px; margin:24px 0 }
   & dt { font-weight:700; font-size:18px }
   & .note { background:var(--soft); padding:22px }
-  & .references {
-    margin-top:36px;
-    border-block:1px solid #cbd5e1;
-    color:#475569;
-    font-size:14px;
-    line-height:1.65;
-    & summary { cursor:pointer; padding:16px 0; font-weight:600 }
-    & summary:hover { color:var(--ink) }
-    & ul { list-style:none; padding-bottom:14px }
-    & li { display:grid; grid-template-columns:12rem 1fr; padding:10px 0; gap:4px 16px }
-    & span { font-size:13px }
-    & a { width:fit-content; text-decoration:underline; text-underline-offset:3px }
-    & a:hover { color:var(--ink) }
-    @media (max-width:740px) {
-      & li { grid-template-columns:1fr }
-    }
-  }
   & .execution { padding:22px; border:1px solid var(--line) }
   & .products { width:min(1240px,94%); margin-inline:auto }
   & .products h3 { margin-bottom:0 }
