@@ -488,7 +488,9 @@ export default function Pw1Page() {
                 </p>
               </div>
               {/* ライブチャットの差し込み先 */}
-              <div className="p-pw1-live-chat" />
+              <div className="p-pw1-live-chat">
+                <Pw1LiveChat />
+              </div>
             </div>
           </article>
 
@@ -612,7 +614,6 @@ export default function Pw1Page() {
                   loading="lazy"
                 />
               </picture>
-              <Pw1LiveChat />
             </div>
           </article>
         </div>
