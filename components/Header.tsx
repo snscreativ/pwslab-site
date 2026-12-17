@@ -135,6 +135,17 @@ export default function Header() {
                     ↗
                   </span>
                 </a>
+                <a href="/service/pw1">
+                  <span className="l-header__submenu-copy">
+                    <span className="l-header__submenu-title">Pw1</span>
+                    <span className="l-header__submenu-description">
+                      Protein × Siliconでつくる会計事務所
+                    </span>
+                  </span>
+                  <span className="l-header__submenu-arrow" aria-hidden="true">
+                    ↗
+                  </span>
+                </a>
               </div>
             </div>
           </div>
@@ -144,7 +155,12 @@ export default function Header() {
         <Link href="/#diagnosis">AI診断</Link>
         <Link href="/#company">企業情報</Link>
         <Link href="/knowledge">知見</Link>
-        <Link href="/research/ai-collaboration-2026" className="l-header__research-link">調査レポート<span className="l-header__attention">注目</span></Link>
+        <Link
+          href="/research/ai-collaboration-2026"
+          className="l-header__research-link"
+        >
+          調査レポート<span className="l-header__attention">注目</span>
+        </Link>
         <Link href="/news">お知らせ</Link>
       </nav>
 
@@ -199,8 +215,16 @@ export default function Header() {
           >
             マーケティング部 Silicon Worker チーム
           </a>
+          <a
+            href="/service/pw1"
+            onClick={closeMenu}
+            className="l-header__sp-sub-link"
+          >
+            Pw1 会計事務所
+          </a>
 
           <p className="l-header__sp-ttl">コンテンツ</p>
+
           <Link href="/#services" onClick={closeMenu}>
             サービスについて
           </Link>
@@ -216,7 +240,11 @@ export default function Header() {
           <Link href="/knowledge" onClick={closeMenu}>
             知見
           </Link>
-          <Link href="/research/ai-collaboration-2026" onClick={closeMenu} className="l-header__research-link">
+          <Link
+            href="/research/ai-collaboration-2026"
+            onClick={closeMenu}
+            className="l-header__research-link"
+          >
             調査レポート<span className="l-header__attention">注目</span>
           </Link>
           <Link href="/news" onClick={closeMenu}>
