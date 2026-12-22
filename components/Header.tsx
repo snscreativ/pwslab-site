@@ -3,9 +3,12 @@
 import { useLayoutEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Logo from "./Logo";
+import { sections as kmdSections } from "../app/kmd/data";
 
 export default function Header() {
   const [isOpen, setIsOpen] = useState(false);
+  const [kmdExpanded, setKmdExpanded] = useState(false);
+  const [kmdDismissed, setKmdDismissed] = useState(false);
 
   const headerRef = useRef<HTMLElement>(null);
   const unlockScroll = useRef<(() => void) | null>(null);
@@ -13,6 +16,7 @@ export default function Header() {
   const closeMenu = () => {
     // リンク先への移動より先に、元のスクロール状態へ戻す。
     unlockScroll.current?.();
+    setKmdExpanded(false);
     setIsOpen(false);
   };
 
@@ -68,6 +72,7 @@ export default function Header() {
     const onResize = () => {
       if (!mobile.matches) {
         restore();
+        setKmdExpanded(false);
         setIsOpen(false);
       }
     };
@@ -91,7 +96,7 @@ export default function Header() {
       </Link>
 
       <nav className="l-header__nav" aria-label="グローバルナビゲーション">
-        <div className="l-header__nav-item l-header__nav-item--services">
+        <div className="l-header__nav-item l-header__nav-item--dropdown">
           <Link href="/#services">サービス</Link>
           <div className="l-header__submenu" aria-label="サービスメニュー">
             <div className="l-header__submenu-inner">
@@ -162,6 +167,35 @@ export default function Header() {
           調査レポート<span className="l-header__attention">注目</span>
         </Link>
         <Link href="/news">お知らせ</Link>
+        <div
+          className="l-header__nav-item l-header__nav-item--dropdown"
+          onMouseEnter={() => setKmdDismissed(false)}
+          onFocus={() => setKmdDismissed(false)}
+          onKeyDown={(event) => {
+            if (event.key === "Escape") {
+              event.currentTarget.querySelector("a")?.focus();
+              setKmdDismissed(true);
+            }
+          }}
+        >
+          <Link href="/kmd/" onClick={() => setKmdDismissed(true)}>KMD共同研究</Link>
+          <div className="l-header__submenu" hidden={kmdDismissed}>
+            <div className="l-header__submenu-inner">
+              <p className="l-header__submenu-label">
+                <span>KMD JOINT RESEARCH</span>
+                KMD共同研究
+              </p>
+              <div className="l-header__submenu-grid">
+                {kmdSections.map(([id, label]) => (
+                  <Link key={id} href={`/kmd/#${id}`} onClick={() => setKmdDismissed(true)}>
+                    <span className="l-header__submenu-title">{label}</span>
+                    <span className="l-header__submenu-arrow" aria-hidden="true">↗</span>
+                  </Link>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
       </nav>
 
       <div className="l-header__actions">
@@ -250,6 +284,23 @@ export default function Header() {
           <Link href="/news" onClick={closeMenu}>
             お知らせ
           </Link>
+          <div className="l-header__sp-kmd">
+            <Link href="/kmd/" onClick={closeMenu}>KMD共同研究</Link>
+            <button
+              type="button"
+              aria-label="KMD共同研究のメニューを開閉する"
+              aria-expanded={kmdExpanded}
+              aria-controls="sp-kmd-links"
+              onClick={() => setKmdExpanded(!kmdExpanded)}
+            >
+              <span aria-hidden="true">{kmdExpanded ? "−" : "＋"}</span>
+            </button>
+          </div>
+          <div id="sp-kmd-links" className="l-header__sp-kmd-links" hidden={!kmdExpanded}>
+            {kmdSections.map(([id, label]) => (
+              <Link key={id} href={`/kmd/#${id}`} onClick={closeMenu}>{label}</Link>
+            ))}
+          </div>
           <Link href="/contact" onClick={closeMenu}>
             お問い合わせ <span className="c-icon-arrow">→</span>
           </Link>
