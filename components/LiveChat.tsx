@@ -1,5 +1,6 @@
 "use client";
 
+import Image, { type StaticImageData } from "next/image";
 import { useEffect, useMemo, useRef, useState } from "react";
 import "./live-chat.css";
 
@@ -13,20 +14,30 @@ const messageDelay = 1200;
 const conversationDelay = 3600;
 const segmenter = new Intl.Segmenter("ja", { granularity: "grapheme" });
 const mentionClass = "p-fin-live-chat__mention";
-type Participant = { name: string; type: string; image: string; badge: string; kind: string };
+type Participant = {
+  name: string;
+  type: string;
+  image: string | StaticImageData;
+  badge: string;
+  kind: string;
+};
 
 export function Portrait({ person, directory }: { person: Participant; directory: string }) {
   return (
     <div
       className={`p-fin-chat-window__portrait p-fin-chat-window__portrait--${person.kind}`}
     >
-      <img
-        src={`${directory}/${person.image}.webp`}
-        alt=""
-        width="64"
-        height="64"
-        loading="lazy"
-      />
+      {typeof person.image === "string" ? (
+        <img
+          src={`${directory}/${person.image}.webp`}
+          alt=""
+          width="64"
+          height="64"
+          loading="lazy"
+        />
+      ) : (
+        <Image src={person.image} alt="" width={128} height={128} />
+      )}
       <img
         className="p-fin-chat-window__badge"
         src={`${directory}/${person.badge}-icon.webp`}

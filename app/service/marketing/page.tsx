@@ -2,7 +2,7 @@ import LiveChat, { type Conversation } from "@/components/LiveChat";
 import { marketingChatParticipants } from "./chat-participants";
 import samples from "./live-chat-samples.json";
 import type { Metadata } from "next";
-import Image from "next/image";
+import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
 import ScrollReveal from "@/components/ScrollReveal";
 import ServiceSupport from "@/components/ServiceSupport/ServiceSupport";
@@ -10,6 +10,13 @@ import ServiceLabel from "@/components/ServiceLabel";
 import WorkerIntroduction from "@/components/WorkerIntroduction";
 import "@/styles/service-common.css";
 import "./marketing.css";
+
+// メイン画像は public/images/marketing の同名ファイルを差し替えると、画像のURLも更新されます。
+import marketingHero from "@/public/images/marketing/pws-marketing-team-fv-image.webp";
+import marketingIssue from "@/public/images/marketing/marketing-issue.webp";
+import marketingCause from "@/public/images/marketing/marketing-cause.webp";
+import growthComic from "@/public/images/marketing/fb-image-speech.webp";
+import growthComicMobile from "@/public/images/marketing/fb-image-speech-sp.webp";
 
 export const metadata: Metadata = {
   title: "マーケティング部 Silicon Worker｜PwS Marketing Office",
@@ -34,28 +41,28 @@ const scenes = [
     messages: [
       {
         person: "営業担当",
-        image: "/images/marketing/プロテイン_営業.webp?v=20261102",
+        image: marketingChatParticipants.sales.image,
         role: "",
         kind: "protein",
         text: "最近「導入後、どう使うの？」と聞かれるんだ。",
       },
       {
         person: "健太",
-        image: "/images/marketing/健太_市場顧客分析.webp?v=20261102",
+        image: marketingChatParticipants.kenta.image,
         role: "市場／分析",
         kind: "silicon",
         text: "Webでも導入事例の閲覧が増えています。検討中の方は「使った後」を知りたいのかも。",
       },
       {
         person: "美咲",
-        image: "/images/marketing/美咲_企画コンテンツ.webp?v=20261102",
+        image: marketingChatParticipants.misaki.image,
         role: "企画／コンテンツ",
         kind: "silicon",
         text: "商品の説明を増やすより、「導入後の一日」を見せる企画にしませんか？",
       },
       {
         person: "経営者",
-        image: "/images/marketing/プロテイン_経営者.webp?v=20261102",
+        image: marketingChatParticipants.ceo.image,
         role: "",
         kind: "protein",
         text: "それ、営業でも使えるね。今月やってみよう。",
@@ -67,35 +74,35 @@ const scenes = [
     messages: [
       {
         person: "陽菜",
-        image: "/images/marketing/陽菜_web導線.webp?v=20261102",
+        image: marketingChatParticipants.hina.image,
         role: "Web／導線",
         kind: "silicon",
         text: "記事と相談ページを作りました。導線も変更します。",
       },
       {
         person: "翔太",
-        image: "/images/marketing/翔太_広告集客.webp?v=20261102",
+        image: marketingChatParticipants.shota.image,
         role: "広告／集客",
         kind: "silicon",
         text: "広告も新しい訴求に。業種別に反応を見ます。",
       },
       {
         person: "健太",
-        image: "/images/marketing/健太_市場顧客分析.webp?v=20261102",
+        image: marketingChatParticipants.kenta.image,
         role: "市場／分析",
         kind: "silicon",
         text: "相談は増えましたが、製造業の商談化率は低いです。",
       },
       {
         person: "営業担当",
-        image: "/images/marketing/プロテイン_営業.webp?v=20261102",
+        image: marketingChatParticipants.sales.image,
         role: "",
         kind: "protein",
         text: "製造業は導入負荷を気にしてる。説明不足かも。",
       },
       {
         person: "美咲",
-        image: "/images/marketing/美咲_企画コンテンツ.webp?v=20261102",
+        image: marketingChatParticipants.misaki.image,
         role: "企画／コンテンツ",
         kind: "silicon",
         text: "では次は、「導入までの流れ」を見せましょう。",
@@ -104,13 +111,13 @@ const scenes = [
   },
 ];
 
-// STEP 2の人物画像表示。写真・名前は各セクションの使用箇所で編集します。
+// 顔写真は chat-participants.ts で指定。円形に切り抜くため、横長の写真にも余裕を持たせます。
 function WorkerPortrait({
   src,
   name,
   className = "",
 }: {
-  src: string;
+  src: StaticImageData;
   name: string;
   className?: string;
 }) {
@@ -119,9 +126,8 @@ function WorkerPortrait({
       <Image
         src={src}
         alt={`${name}の人物イメージ`}
-        width={112}
-        height={112}
-        unoptimized
+        width={128}
+        height={128}
       />
     </span>
   );
@@ -183,10 +189,8 @@ export default function MarketingPage() {
           <div className="p-marketing-hero__visual">
             <Image
               className="p-marketing-hero__image"
-              src="/images/marketing/pws-marketing-team-fv-image.webp"
+              src={marketingHero}
               alt="人とSilicon Workerが協働するマーケティングチーム"
-              width={1752}
-              height={897}
               sizes="(max-width: 760px) 100vw, (max-width: 1100px) 600px, 50vw"
               priority
             />
@@ -531,10 +535,8 @@ export default function MarketingPage() {
                   </p>
                   <Image
                     className="p-marketing-overview__challenge-image"
-                    src="/images/marketing/marketing-issue.webp"
+                    src={marketingIssue}
                     alt="マーケティングのさまざまな業務を一人で担う課題"
-                    width={1535}
-                    height={1024}
                     sizes="(max-width: 760px) 100vw, 50vw"
                   />
                   <strong>すべてを一人で担うのは難しい。</strong>
@@ -544,10 +546,8 @@ export default function MarketingPage() {
                   <p>社長・営業・広報・外注先に仕事が分散。</p>
                   <Image
                     className="p-marketing-overview__challenge-image"
-                    src="/images/marketing/marketing-cause.webp"
+                    src={marketingCause}
                     alt="社長・営業・広報・外注先にマーケティングの仕事が分散している状態"
-                    width={1536}
-                    height={1024}
                     sizes="(max-width: 760px) 100vw, 50vw"
                   />
                   <p>
@@ -791,7 +791,8 @@ export default function MarketingPage() {
               <div className="p-marketing-team">
                 <div className="p-marketing-team__partners">
                   <article className="p-marketing-team__protein">
-                    <Image
+                    <img
+                      loading="lazy"
                       className="p-marketing-team__badge"
                       src="/images/marketing/pw-outline-icon.webp"
                       alt=""
@@ -806,7 +807,7 @@ export default function MarketingPage() {
                       {/* 経営者：写真・担当 */}
                       <div className="p-marketing-team-protein-worker">
                         <WorkerPortrait
-                          src="/images/marketing/プロテイン_経営者.webp?v=20261102"
+                          src={marketingChatParticipants.ceo.image}
                           name="経営者"
                         />
                         <span>経営者</span>
@@ -814,7 +815,7 @@ export default function MarketingPage() {
                       {/* 営業：写真・担当 */}
                       <div className="p-marketing-team-protein-worker">
                         <WorkerPortrait
-                          src="/images/marketing/プロテイン_営業.webp?v=20261102"
+                          src={marketingChatParticipants.sales.image}
                           name="営業"
                         />
                         <span>営業</span>
@@ -822,7 +823,7 @@ export default function MarketingPage() {
                       {/* 現場：写真・担当 */}
                       <div className="p-marketing-team-protein-worker">
                         <WorkerPortrait
-                          src="/images/marketing/プロテイン_現場.webp?v=20261102"
+                          src={marketingChatParticipants.operations.image}
                           name="現場"
                         />
                         <span>現場</span>
@@ -838,7 +839,8 @@ export default function MarketingPage() {
                     </svg>
                   </span>
                   <article className="p-marketing-team__silicon">
-                    <Image
+                    <img
+                      loading="lazy"
                       className="p-marketing-team__badge"
                       src="/images/marketing/sw-outline-icon.webp"
                       alt=""
@@ -853,7 +855,7 @@ export default function MarketingPage() {
                       {/* 健太：写真・名前・担当 */}
                       <div className="p-marketing-team-worker">
                         <WorkerPortrait
-                          src="/images/marketing/健太_市場顧客分析.webp?v=20261102"
+                          src={marketingChatParticipants.kenta.image}
                           name="健太"
                         />
                         <span className="p-marketing-team-worker__name">
@@ -868,7 +870,7 @@ export default function MarketingPage() {
                       {/* 美咲：写真・名前・担当 */}
                       <div className="p-marketing-team-worker">
                         <WorkerPortrait
-                          src="/images/marketing/美咲_企画コンテンツ.webp?v=20261102"
+                          src={marketingChatParticipants.misaki.image}
                           name="美咲"
                         />
                         <span className="p-marketing-team-worker__name">
@@ -883,7 +885,7 @@ export default function MarketingPage() {
                       {/* 陽菜：写真・名前・担当 */}
                       <div className="p-marketing-team-worker">
                         <WorkerPortrait
-                          src="/images/marketing/陽菜_web導線.webp?v=20261102"
+                          src={marketingChatParticipants.hina.image}
                           name="陽菜"
                         />
                         <span className="p-marketing-team-worker__name">
@@ -894,7 +896,7 @@ export default function MarketingPage() {
                       {/* 翔太：写真・名前・担当 */}
                       <div className="p-marketing-team-worker">
                         <WorkerPortrait
-                          src="/images/marketing/翔太_広告集客.webp?v=20261102"
+                          src={marketingChatParticipants.shota.image}
                           name="翔太"
                         />
                         <span className="p-marketing-team-worker__name">
@@ -974,12 +976,12 @@ export default function MarketingPage() {
                               <Image
                                 src={message.image}
                                 alt=""
-                                width={48}
-                                height={48}
+                                width={128}
+                                height={128}
                                 className="p-marketing-chat__portrait"
-                                unoptimized
                               />
-                              <Image
+                              <img
+                                loading="lazy"
                                 src={`/images/marketing/${message.kind === "protein" ? "pw" : "sw"}-icon.webp`}
                                 alt=""
                                 width={22}
@@ -1047,16 +1049,14 @@ export default function MarketingPage() {
                 <picture>
                   <source
                     media="(max-width: 600px)"
-                    srcSet="/images/marketing/fb-image-speech-sp.webp"
-                    width={809}
-                    height={1942}
+                    srcSet={growthComicMobile.src}
+                    width={growthComicMobile.width}
+                    height={growthComicMobile.height}
                   />
                   <Image
                     className="p-marketing-growth__image"
-                    src="/images/marketing/fb-image-speech.webp"
+                    src={growthComic}
                     alt="一緒に働き、結果を振り返りながらチームが育つ様子を描いた漫画"
-                    width={1524}
-                    height={975}
                     sizes="(max-width: 1100px) 100vw, 60vw"
                   />
                 </picture>
