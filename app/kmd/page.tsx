@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/kmd/" },
 };
 
-function Heading({ label, children }: { label: string; children: string }) {
+function Heading({ label, children }: { label: string; children: React.ReactNode }) {
   return <hgroup><p className={s.label}>{label}</p><h2>{children}</h2></hgroup>;
 }
 
