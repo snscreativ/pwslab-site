@@ -48,7 +48,7 @@ export default async function KmdPage() {
           <div>
             <p className={s.label}>KMD JOINT RESEARCH</p>
             <h1>人とAIが協働する、<br/>新たな組織モデルを探究する。</h1>
-            <p>Mamasan&amp;Company（MAC）と{partner}の共同研究を通じて、人とAIが協働する新たな組織モデルの実現を目指します。</p>
+            <p>Mamasan&amp;Company（MAC）と{partner}の共同研究を通じて、MAC・PwSがすでに実現している<span className={s.phrase}>新たな</span>組織モデルを広く社会に実装するための研究に取り組んでいます。</p>
             <div className={s.topic}><strong>研究テーマ</strong>{theme}</div>
           </div>
           <div className={s.partnership}>
@@ -82,7 +82,7 @@ export default async function KmdPage() {
       </nav>
 
       <section id="overview" className={s.wrap}>
-        <Heading label="RESEARCH OVERVIEW">人とAIの協働から、新たな組織のあり方を考える。</Heading>
+        <Heading label="RESEARCH OVERVIEW">MAC・PwS・KMDで取り組む、人とAIの<span style={{ whiteSpace: "nowrap" }}>協働モデル</span>の社会実装。</Heading>
         <p>2026年9月、MACと慶應義塾大学KMD研究所は、PwS方式を基盤とした組織コミュニケーションモデル「PwS Model」の共同研究を開始しました。</p>
         <p>人とAIの役割分担、組織内のコミュニケーション、チーム形成などを研究し、企業の生産性や業務品質の向上と、働く人の成長やウェルビーイングの両立を探究します。</p>
         <table aria-label="共同研究概要"><tbody>
@@ -91,7 +91,7 @@ export default async function KmdPage() {
             ["研究課題",theme],
             ["研究期間","2026年9月〜"],
             ["共同研究組織",`${institute}、${company}`],
-            ["実証フィールド","MACとCOSMOSに関わる業務・チーム（働く時間や場所の異なるメンバーが協働する現場）"],
+            ["実証フィールド","MAC・COSMOS・SeWork（シリコンワーカープラットフォーム）に関わる業務・チーム（働く時間や場所の異なるメンバーが協働する現場）"],
             ["研究推進・発信支援",association],
           ].map(([label,value]) => <tr key={label}><th scope="row">{label}</th><td>{value}</td></tr>)}
         </tbody></table>
@@ -116,6 +116,7 @@ export default async function KmdPage() {
               <article className={s.panel} key={group.type}>
                 <h3><b>{group.type}</b>{group.label}</h3>
                 <h4>{group.title}</h4>
+                {group.position && <small className={s.position}>{group.position}</small>}
                 <p>{group.description}</p>
                 <ul>{group.items.map(item => <li key={item}>{item}</li>)}</ul>
               </article>
@@ -135,10 +136,10 @@ export default async function KmdPage() {
             </div>
           </div>
           <div className={s.external}>
-            <strong>外部連携チーム</strong>
+            <strong>連携チーム</strong>
             <div>
               <h4>Pw1 Market Intelligence Squad</h4>
-              <p>必要に応じて、市場調査を依頼する外部のAIチームです。</p>
+              <p>PwSのシリコンワーカーで構成されるAIチームです。必要に応じて、市場調査や情報収集を担います。</p>
             </div>
           </div>
           {members.length > 0 && <div className={s.grid}>
@@ -226,7 +227,7 @@ export default async function KmdPage() {
       <section id="findings" className={s.band}>
         <div className={s.wrap}>
           <Heading label="RESEARCH GOALS">研究の目指すもの</Heading>
-          <p>AIが人を補佐するだけではなく、人とAIがそれぞれの専門性を活かしながら協働し、新たな価値を生み出す組織モデルの実現を目指します。</p>
+          <p className={s.goalsIntro}>MAC・PwSがすでに実現している、人とAIがそれぞれの専門性を活かしながら協働し、<span className={s.phrase}>新たな価値</span>を生み出す組織モデルを研究・検証し、広く社会に実装することを目指します。</p>
           <dl className={s.goals}>
             {goals.map(([title, body], index) => (
               <div key={title}>

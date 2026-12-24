@@ -45,6 +45,7 @@ export const researchGroups = [
     type: "P",
     label: "プロテインワーカー（人間）",
     title: "プロジェクトオーナー　田中茂樹",
+    position: "Mamasan&Company（MAC）代表／PwS取締役",
     description: "研究の方針や優先順位を決め、最終承認を担います。",
     items: ["慶應義塾大学側のメンバー", "組織研究チーム", "PwS エンジニア", "PwS コンサルタント"],
   },
@@ -60,7 +61,7 @@ export const researchGroups = [
 // 公開できるプロフィールが揃った段階で追加する。
 export const members: Member[] = [];
 
-export const institute = "慶應義塾大学大学院メディアデザイン研究科附属メディアデザイン研究所「Blab」";
+export const institute = "慶應義塾大学大学院メディアデザイン研究科附属メディアデザイン研究所「B Lab」";
 export const company = "Mamasan&Company株式会社";
 export const association = "一般社団法人超教育協会";
 
@@ -120,7 +121,7 @@ export const updates: Article[] = [
 export const publications: Article[] = [];
 
 export const related = [
-  ["MAC KMD共同研究特設ページ", ""],
+  ["KMD共同研究特設ページ", ""],
   ["Knowledge", "/knowledge"],
   ["調査レポート", "/research/ai-collaboration-2026"],
   ["PwSのアプローチ", "/#philosophy"],
