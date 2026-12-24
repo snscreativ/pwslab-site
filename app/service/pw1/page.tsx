@@ -1,11 +1,25 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
+import Image from "next/image";
 import Link from "next/link";
+import ScrollReveal from "@/components/ScrollReveal";
 import ServiceLabel from "@/components/ServiceLabel";
 import WorkerIntroduction from "@/components/WorkerIntroduction";
 import Pw1LiveChat from "./Pw1LiveChat";
 import "@/styles/service-common.css";
 import "./pw1.css";
+
+// メイン画像は public/images/pw1 の同名ファイルを差し替えると、画像のURLも更新されます。
+import pw1Hero from "@/public/images/pw1/pw1-fv.webp";
+import pw1Issue from "@/public/images/pw1/pw1-issue.webp";
+import pw1Cause from "@/public/images/pw1/pw1-cause.webp";
+import teamComic from "@/public/images/pw1/accouting-team-conversation.webp";
+import teamComicMobile from "@/public/images/pw1/accounting-team-conversation-sp.webp";
+import teamSmile from "@/public/images/pw1/pw1-team-smile.webp";
+import clientMeeting from "@/public/images/pw1/pw1-client-meeting.webp";
+import clientConsultation from "@/public/images/pw1/pw1-client-consultation.webp";
+import clientProposal from "@/public/images/pw1/pw1-client-proposal-nameplate.webp";
+import clientPlan from "@/public/images/pw1/pw1-client-plan.webp";
 
 export const metadata: Metadata = {
   title: "Pw1 コンセプト｜Silicon Worker for Accounting Firms",
@@ -172,24 +186,35 @@ function ContactButton({ label = "ご相談はこちら" }: { label?: string }) 
   );
 }
 
-function StepHeading({
+function FlowStep({
+  flow,
   step,
   title,
   lead,
+  className = "",
+  children,
 }: {
+  flow: "teacher" | "client";
   step: number;
   title: ReactNode;
   lead: ReactNode;
+  className?: string;
+  children: ReactNode;
 }) {
   return (
-    <header className="p-pw1-flow-heading">
+    <article className={`p-pw1-${flow}-step ${className}`.trim()}>
       <div className="p-pw1-flow-number">
         <span>STEP</span>
         <span>{String(step).padStart(2, "0")}</span>
       </div>
-      <h3>{title}</h3>
-      <p>{lead}</p>
-    </header>
+      <ScrollReveal revealId={`pw1-${flow}-step-${step}`}>
+        <header className="p-pw1-flow-heading">
+          <h3>{title}</h3>
+          <p>{lead}</p>
+        </header>
+        {children}
+      </ScrollReveal>
+    </article>
   );
 }
 
@@ -202,7 +227,10 @@ export default function Pw1Page() {
           description="会計事務所向けSilicon Worker派遣サービス"
           className="p-pw1-service-label"
         />
-        <div className="p-pw1-wrap p-pw1-hero-layout">
+        <ScrollReveal
+          revealId="pw1-hero"
+          className="p-pw1-wrap p-pw1-hero-layout"
+        >
           <div className="p-pw1-hero-copy">
             <h1>
               先生のそばに、
@@ -222,11 +250,11 @@ export default function Pw1Page() {
               <br />
               ひとりじゃないよ。
             </figcaption>
-            <img
-              src="/images/pw1/pw1-fv.webp"
+            <Image
+              src={pw1Hero}
               alt="会計士・税理士の先生とシリコンワーカーが、資料やパソコンを囲んで一緒に働くチーム"
-              width={1000}
-              height={563}
+              sizes="(max-width: 848px) 100vw, 800px"
+              loading="eager"
               fetchPriority="high"
             />
           </figure>
@@ -256,13 +284,13 @@ export default function Pw1Page() {
               </a>
             </div>
           </div>
-        </div>
+        </ScrollReveal>
       </section>
 
       <WorkerIntroduction />
 
       <section className="p-pw1-intro" aria-labelledby="pw1-intro-heading">
-        <div className="p-pw1-wrap">
+        <ScrollReveal revealId="pw1-concept" className="p-pw1-wrap">
           <div className="p-pw1-heading-group">
             <div className="p-pw1-heading-label">CONCEPT</div>
             <h2 className="p-pw1-section-heading" id="pw1-intro-heading">
@@ -283,11 +311,11 @@ export default function Pw1Page() {
             先生の専門性に、仲間の専門性を重ねていく。
           </p>
           <p>そこから、新しい会計事務所のかたちが始まります。</p>
-        </div>
+        </ScrollReveal>
       </section>
 
       <section className="p-pw1-section" data-section="02">
-        <div className="p-pw1-wrap">
+        <ScrollReveal revealId="pw1-approach" className="p-pw1-wrap">
           <div className="p-pw1-heading-group">
             <div className="p-pw1-heading-label">APPROACH</div>
             <h2 className="p-pw1-section-heading">
@@ -311,13 +339,11 @@ export default function Pw1Page() {
               <p>
                 会計・税務に加え、IPO・M&amp;A・IT・内部統制・人事労務など、顧客の相談は複数の専門領域にまたがります。
               </p>
-              <img
+              <Image
                 className="p-pw1-story-image"
-                src="/images/pw1/pw1-issue.webp"
+                src={pw1Issue}
                 alt="顎に手を添え、相談への対応を考え込む先生"
-                width={960}
-                height={640}
-                loading="lazy"
+                sizes="(max-width: 480px) 100vw, 450px"
               />
               <p className="p-pw1-story-summary">広がる相談領域</p>
             </div>
@@ -326,13 +352,11 @@ export default function Pw1Page() {
               <p>
                 つながり合う経営課題を、ひとつの専門領域だけで解くのは難しく、専門人材の採用にもコストがかかります。
               </p>
-              <img
+              <Image
                 className="p-pw1-story-image"
-                src="/images/pw1/pw1-cause.webp"
+                src={pw1Cause}
                 alt="会計・税務・IT・人事労務・内部統制がつながり合う専門領域の図"
-                width={1200}
-                height={900}
-                loading="lazy"
+                sizes="(max-width: 480px) 100vw, 450px"
               />
               <p className="p-pw1-story-summary">ひとりで担うことの限界</p>
             </div>
@@ -356,7 +380,7 @@ export default function Pw1Page() {
               会計士・税理士の先生と、専門性を持つシリコンワーカーがひとつのチームとなり、幅広い顧客の相談に対応します。
             </p>
           </div>
-        </div>
+        </ScrollReveal>
       </section>
 
       <section
@@ -365,7 +389,7 @@ export default function Pw1Page() {
         data-section="03"
       >
         <div className="p-pw1-team-intro">
-          <div className="p-pw1-wrap">
+          <ScrollReveal revealId="pw1-team-building" className="p-pw1-wrap">
             <div className="p-pw1-heading-label">TEAM BUILDING</div>
             <h2 className="p-pw1-section-heading">
               <span>先生と仲間が、</span>
@@ -379,28 +403,28 @@ export default function Pw1Page() {
               <br />
               その積み重ねが、顧客の「次」を考えるチームを育てます。
             </p>
-          </div>
+          </ScrollReveal>
         </div>
         <div className="p-pw1-wrap">
-          <article className="p-pw1-teacher-step">
-            <StepHeading
-              step={1}
-              title={
-                <>
-                  <span>先生のそばに、</span>
-                  <span>専門家の仲間を</span>
-                  <span>増やす</span>
-                </>
-              }
-              lead={
-                <>
-                  {" "}
-                  一人の万能AIではありません。
-                  <br />
-                  それぞれの専門性を持つシリコンワーカーが、先生のチームメンバーとして働きます。{" "}
-                </>
-              }
-            />
+          <FlowStep
+            flow="teacher"
+            step={1}
+            title={
+              <>
+                <span>先生のそばに、</span>
+                <span>専門家の仲間を</span>
+                <span>増やす</span>
+              </>
+            }
+            lead={
+              <>
+                {" "}
+                一人の万能AIではありません。
+                <br />
+                それぞれの専門性を持つシリコンワーカーが、先生のチームメンバーとして働きます。{" "}
+              </>
+            }
+          >
             <div className="p-pw1-step-layout">
               <div className="p-pw1-step-diagram p-pw1-expert-team">
                 <div className="p-pw1-expert-center">
@@ -462,25 +486,26 @@ export default function Pw1Page() {
                 </p>
               </div>
             </div>
-          </article>
+          </FlowStep>
 
-          <article className="p-pw1-teacher-step p-pw1-teacher-step--chat">
-            <StepHeading
-              step={2}
-              title={
-                <>
-                  <span>同じチームだから、</span>
-                  <span>気軽に話し、</span>
-                  <span>想いも共有する</span>
-                </>
-              }
-              lead={
-                <>
-                  {" "}
-                  シリコンワーカーは、仕事の指示だけでなく、日々の雑談や、先生の考え・事務所の方針も共有しながら、同じチームの仲間として働きます。{" "}
-                </>
-              }
-            />
+          <FlowStep
+            flow="teacher"
+            className="p-pw1-teacher-step--chat"
+            step={2}
+            title={
+              <>
+                <span>同じチームだから、</span>
+                <span>気軽に話し、</span>
+                <span>想いも共有する</span>
+              </>
+            }
+            lead={
+              <>
+                {" "}
+                シリコンワーカーは、仕事の指示だけでなく、日々の雑談や、先生の考え・事務所の方針も共有しながら、同じチームの仲間として働きます。{" "}
+              </>
+            }
+          >
             <div className="p-pw1-step-layout">
               <div className="p-pw1-step-copy">
                 <p className="p-pw1-hand">
@@ -492,27 +517,27 @@ export default function Pw1Page() {
                 <Pw1LiveChat />
               </div>
             </div>
-          </article>
+          </FlowStep>
 
-          <article className="p-pw1-teacher-step">
-            <StepHeading
-              step={3}
-              title={
-                <>
-                  <span>顧客と一緒に</span>
-                  <span>仕事をして、</span>
-                  <span>経験を積む</span>
-                </>
-              }
-              lead={
-                <>
-                  {" "}
-                  シリコンワーカー自身が、顧客とのやり取りや実際の案件に参加し、仕事を通じて経験を積みます。
-                  <br />
-                  一緒に働けば働くほど、その顧客を知っているチームになります。{" "}
-                </>
-              }
-            />
+          <FlowStep
+            flow="teacher"
+            step={3}
+            title={
+              <>
+                <span>顧客と一緒に</span>
+                <span>仕事をして、</span>
+                <span>経験を積む</span>
+              </>
+            }
+            lead={
+              <>
+                {" "}
+                シリコンワーカー自身が、顧客とのやり取りや実際の案件に参加し、仕事を通じて経験を積みます。
+                <br />
+                一緒に働けば働くほど、その顧客を知っているチームになります。{" "}
+              </>
+            }
+          >
             <div className="p-pw1-step-layout">
               <div className="p-pw1-step-copy">
                 <p className="p-pw1-hand">
@@ -570,25 +595,26 @@ export default function Pw1Page() {
                 ))}
               </ol>
             </div>
-          </article>
+          </FlowStep>
 
-          <article className="p-pw1-teacher-step p-pw1-teacher-step--proposal">
-            <StepHeading
-              step={4}
-              title={
-                <>
-                  <span>先生と一緒に、</span>
-                  <span>顧客の「次」を</span>
-                  <span>考える</span>
-                </>
-              }
-              lead={
-                <>
-                  {" "}
-                  それぞれのシリコンワーカーが調査・分析・意見を出し合い、先生と一緒に、顧客にとっての最適な一手を考えます。{" "}
-                </>
-              }
-            />
+          <FlowStep
+            flow="teacher"
+            className="p-pw1-teacher-step--proposal"
+            step={4}
+            title={
+              <>
+                <span>先生と一緒に、</span>
+                <span>顧客の「次」を</span>
+                <span>考える</span>
+              </>
+            }
+            lead={
+              <>
+                {" "}
+                それぞれのシリコンワーカーが調査・分析・意見を出し合い、先生と一緒に、顧客にとっての最適な一手を考えます。{" "}
+              </>
+            }
+          >
             <div className="p-pw1-step-layout">
               <div className="p-pw1-step-copy">
                 <p className="p-pw1-hand">
@@ -601,26 +627,24 @@ export default function Pw1Page() {
               <picture>
                 <source
                   media="(max-width: 767px)"
-                  srcSet="/images/pw1/accounting-team-conversation-sp.webp"
-                  width={724}
-                  height={2172}
+                  srcSet={teamComicMobile.src}
+                  width={teamComicMobile.width}
+                  height={teamComicMobile.height}
                 />
-                <img
+                <Image
                   className="p-pw1-proposal-image"
-                  src="/images/pw1/accouting-team-conversation.webp"
+                  src={teamComic}
                   alt="A社の粗利低下について、先生と財務会計・IT業務・税務のシリコンワーカーが意見を出し合い、次回の面談で提案する方向を決める会話"
-                  width={1536}
-                  height={1024}
-                  loading="lazy"
+                  unoptimized
                 />
               </picture>
             </div>
-          </article>
+          </FlowStep>
         </div>
       </section>
 
       <section className="p-pw1-section" data-section="04">
-        <div className="p-pw1-wrap">
+        <ScrollReveal revealId="pw1-value" className="p-pw1-wrap">
           <div className="p-pw1-heading-group">
             <div className="p-pw1-heading-label">VALUE</div>
             <h2 className="p-pw1-section-heading">
@@ -637,41 +661,42 @@ export default function Pw1Page() {
               </article>
             ))}
           </div>
-          <div className="p-pw1-story-bridge">
-            <img
-              className="p-pw1-story-bridge-image"
-              src="/images/pw1/pw1-team-smile.webp"
-              alt="笑顔で話し合う先生とシリコンワーカーの仲間たち"
-              width={1000}
-              height={926}
-              loading="lazy"
-            />
-            <div className="p-pw1-story-bridge-content">
-              <p className="p-pw1-hand p-pw1-story-bridge-copy">
-                一緒に考えよう。
-                <br />
-                きっと、もっといい仕事ができる。
-              </p>
-              <p className="p-pw1-story-bridge-caption">
-                会計士・税理士の、新しいチームのかたち。
-              </p>
-              <p className="p-pw1-story-bridge-lead">
-                先生を支えるチームが、顧客をともに支えるチームへ。
-              </p>
-              <p className="p-pw1-story-bridge-detail">
-                日々の相談と仕事を重ね、会社の「これから」を一緒に考える存在に。
-              </p>
-              <div className="p-pw1-actions">
-                <ContactButton />
-              </div>
+        </ScrollReveal>
+        <ScrollReveal
+          revealId="pw1-bridge"
+          className="p-pw1-wrap p-pw1-story-bridge"
+        >
+          <Image
+            className="p-pw1-story-bridge-image"
+            src={teamSmile}
+            alt="笑顔で話し合う先生とシリコンワーカーの仲間たち"
+            sizes="(max-width: 480px) 100vw, 448px"
+          />
+          <div className="p-pw1-story-bridge-content">
+            <p className="p-pw1-hand p-pw1-story-bridge-copy">
+              一緒に考えよう。
+              <br />
+              きっと、もっといい仕事ができる。
+            </p>
+            <p className="p-pw1-story-bridge-caption">
+              会計士・税理士の、新しいチームのかたち。
+            </p>
+            <p className="p-pw1-story-bridge-lead">
+              先生を支えるチームが、顧客をともに支えるチームへ。
+            </p>
+            <p className="p-pw1-story-bridge-detail">
+              日々の相談と仕事を重ね、会社の「これから」を一緒に考える存在に。
+            </p>
+            <div className="p-pw1-actions">
+              <ContactButton />
             </div>
           </div>
-        </div>
+        </ScrollReveal>
       </section>
 
       {/* 顧客を支えるチーム｜後半のファーストビュー */}
       <section className="p-pw1-section p-pw1-client-section" data-section="05">
-        <div className="p-pw1-wrap">
+        <ScrollReveal revealId="pw1-client" className="p-pw1-wrap">
           <div className="p-pw1-client-hero">
             <p className="p-pw1-hand">
               <span>数字から、</span>
@@ -695,12 +720,10 @@ export default function Pw1Page() {
                   <span>チームで考えましょう。</span>
                 </blockquote>
               </div>
-              <img
-                src="/images/pw1/pw1-client-meeting.webp"
+              <Image
+                src={clientMeeting}
                 alt="経営者の相談に耳を傾ける会計事務所の所長と4人のシリコンワーカー"
-                width={1900}
-                height={828}
-                loading="lazy"
+                sizes="(max-width: 1000px) 100vw, 950px"
               />
               <figcaption className="p-pw1-hand">
                 <span>いろんな専門性がある。</span>
@@ -727,32 +750,30 @@ export default function Pw1Page() {
               <span>もったいなくないですか？</span>
             </p>
           </div>
-        </div>
+        </ScrollReveal>
       </section>
 
       <section className="p-pw1-client-steps" data-section="06">
         <div className="p-pw1-wrap">
-          <article className="p-pw1-client-step">
-            <StepHeading
-              step={1}
-              title={
-                <>
-                  <span>相談するも、</span>
-                  <span>気づいてくれるも。</span>
-                </>
-              }
-              lead="もちろん、いつでもご相談ください。そして、私たちからも、日々の数字を見て気になることをお伝えします。"
-            />
+          <FlowStep
+            flow="client"
+            step={1}
+            title={
+              <>
+                <span>相談するも、</span>
+                <span>気づいてくれるも。</span>
+              </>
+            }
+            lead="もちろん、いつでもご相談ください。そして、私たちからも、日々の数字を見て気になることをお伝えします。"
+          >
             <div className="p-pw1-consultations">
               <article>
                 <h4>社長からの相談</h4>
-                <img
+                <Image
                   className="p-pw1-consultation-visual"
-                  src="/images/pw1/pw1-client-consultation.webp"
+                  src={clientConsultation}
                   alt="売上のグラフを見ながら考え込む社長"
-                  width={768}
-                  height={512}
-                  loading="lazy"
+                  sizes="(max-width: 767px) 272px, 336px"
                 />
                 <p>
                   最近、売上は増えてるのに、
@@ -762,13 +783,11 @@ export default function Pw1Page() {
               </article>
               <article>
                 <h4>事務所からのご提案</h4>
-                <img
+                <Image
                   className="p-pw1-consultation-visual"
-                  src="/images/pw1/pw1-client-proposal-nameplate.webp"
+                  src={clientProposal}
                   alt="資金繰表を指しながら説明する財務会計のシリコンワーカー"
-                  width={768}
-                  height={512}
-                  loading="lazy"
+                  sizes="(max-width: 767px) 272px, 336px"
                 />
                 <p>
                   <span>社長、感覚値と残高の</span>
@@ -782,20 +801,20 @@ export default function Pw1Page() {
                 </p>
               </article>
             </div>
-          </article>
+          </FlowStep>
 
-          <article className="p-pw1-client-step">
-            <StepHeading
-              step={2}
-              title={
-                <>
-                  <span>ひとつの相談を、</span>
-                  <span>いろんな専門性から</span>
-                  <span>考える。</span>
-                </>
-              }
-              lead="先生のそばに、会計・税務だけでなくIT・業務・人事・経営などの専門性を持ったSilicon Workerがいます。"
-            />
+          <FlowStep
+            flow="client"
+            step={2}
+            title={
+              <>
+                <span>ひとつの相談を、</span>
+                <span>いろんな専門性から</span>
+                <span>考える。</span>
+              </>
+            }
+            lead="先生のそばに、会計・税務だけでなくIT・業務・人事・経営などの専門性を持ったSilicon Workerがいます。"
+          >
             <div className="p-pw1-expert-circle">
               <div className="p-pw1-expert-circle-center">
                 <p>
@@ -884,22 +903,22 @@ export default function Pw1Page() {
               <br />
               だから、より広く、より深く、考えられます。
             </p>
-          </article>
+          </FlowStep>
 
-          <article className="p-pw1-client-step">
-            <StepHeading
-              step={3}
-              title={
-                <>
-                  <span>一緒に</span>
-                  <span>仕事をするほど、</span>
-                  <span>あなたの会社を</span>
-                  <span>知っている</span>
-                  <span>チームになる。</span>
-                </>
-              }
-              lead="日々のやり取りや、これまでの相談・判断を通して、あなたの会社のことをどんどん学び、理解していきます。"
-            />
+          <FlowStep
+            flow="client"
+            step={3}
+            title={
+              <>
+                <span>一緒に</span>
+                <span>仕事をするほど、</span>
+                <span>あなたの会社を</span>
+                <span>知っている</span>
+                <span>チームになる。</span>
+              </>
+            }
+            lead="日々のやり取りや、これまでの相談・判断を通して、あなたの会社のことをどんどん学び、理解していきます。"
+          >
             <div className="p-pw1-knowledge">
               <p className="p-pw1-hand">
                 <span>知るほどに、</span>
@@ -928,20 +947,20 @@ export default function Pw1Page() {
                 ))}
               </ul>
             </div>
-          </article>
+          </FlowStep>
 
-          <article className="p-pw1-client-step">
-            <StepHeading
-              step={4}
-              title={
-                <>
-                  <span>だから、</span>
-                  <span>「次」が</span>
-                  <span>早く見つかる。</span>
-                </>
-              }
-              lead="数字の変化から、まだ言葉になっていない課題を見つけ出し、早めに一緒に考え、次の打ち手をご提案します。"
-            />
+          <FlowStep
+            flow="client"
+            step={4}
+            title={
+              <>
+                <span>だから、</span>
+                <span>「次」が</span>
+                <span>早く見つかる。</span>
+              </>
+            }
+            lead="数字の変化から、まだ言葉になっていない課題を見つけ出し、早めに一緒に考え、次の打ち手をご提案します。"
+          >
             <ol className="p-pw1-next-flow">
               <li>
                 数字の変化に気づく
@@ -966,20 +985,18 @@ export default function Pw1Page() {
                 <span>本決算の前には、</span>
                 <span>もう来年度が見えている。</span>
               </figcaption>
-              <img
-                src="/images/pw1/pw1-client-plan.webp"
+              <Image
+                src={clientPlan}
                 alt="シリコンワーカーとともに来年度の計画を確認し、笑顔で話す社長と先生"
-                width={1440}
-                height={720}
-                loading="lazy"
+                sizes="(max-width: 600px) 100vw, 528px"
               />
             </figure>
-          </article>
+          </FlowStep>
         </div>
       </section>
 
       <section className="p-pw1-section p-pw1-closing" data-section="07">
-        <div className="p-pw1-wrap">
+        <ScrollReveal revealId="pw1-closing" className="p-pw1-wrap">
           <div className="p-pw1-closing-copy">
             <p className="p-pw1-hand">
               <span>過去をまとめる</span>
@@ -1097,7 +1114,7 @@ export default function Pw1Page() {
               <ContactButton />
             </div>
           </div>
-        </div>
+        </ScrollReveal>
       </section>
     </main>
   );

@@ -1,5 +1,6 @@
 import WorkerIntroduction from "@/components/WorkerIntroduction";
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import "@/styles/service-common.css";
 import "./finance.css";
@@ -9,6 +10,16 @@ import FinanceComparison from "./FinanceComparison";
 import FinanceUseCases from "./FinanceUseCases";
 import FinanceWorkflowAnimation from "./FinanceWorkflowAnimation";
 import ServiceLabel from "@/components/ServiceLabel";
+
+// メイン画像は public/images/finance の同名ファイルを差し替えると、画像のURLも更新されます。
+import accountantProfile from "@/public/images/finance/経理担当-横顔.webp";
+import assistantProfile from "@/public/images/finance/経理アシスタント-横顔.webp";
+import analystProfile from "@/public/images/finance/経理分析担当-右横顔.webp";
+import directorProfile from "@/public/images/finance/財務経理部長-左横顔.webp";
+import deputyProfile from "@/public/images/finance/経理部長補佐-横顔.webp";
+import problemWorker from "@/public/images/finance/problem-worker-cutout.webp";
+import financeTeam from "@/public/images/finance/one-team.webp";
+import growthCycle from "@/public/images/finance/growth.webp";
 
 export const metadata: Metadata = {
   title: "財務経理Silicon Workerチーム",
@@ -22,6 +33,8 @@ export const metadata: Metadata = {
     url: "https://www.pwslab.jp/finance",
   },
 };
+
+const heroPortraitSizes = "(max-width: 768px) 96px, 138px";
 
 const members = [
   {
@@ -84,11 +97,11 @@ export default function FinancePage() {
                 </div>
                 <article className="p-fin-hero-person p-fin-hero-person--protein">
                   <div className="p-fin-hero-person__portrait p-fin-hero-person__portrait--protein">
-                    <img
-                      src="/images/finance/経理担当-横顔.webp"
+                    <Image
+                      src={accountantProfile}
                       alt="経理担当 Proteinの人物イメージ"
-                      width="180"
-                      height="180"
+                      sizes={heroPortraitSizes}
+                      loading="eager"
                     />
                   </div>
                   <div className="p-fin-hero-person__label p-fin-hero-person__label--protein">
@@ -105,11 +118,11 @@ export default function FinancePage() {
 
                 <article className="p-fin-hero-person p-fin-hero-person--takahashi">
                   <div className="p-fin-hero-person__portrait">
-                    <img
-                      src="/images/finance/経理アシスタント-横顔.webp"
+                    <Image
+                      src={assistantProfile}
                       alt="高橋（Silicon Worker）"
-                      width="180"
-                      height="180"
+                      sizes={heroPortraitSizes}
+                      loading="eager"
                     />
                   </div>
                   <div className="p-fin-hero-person__label">
@@ -128,11 +141,11 @@ export default function FinancePage() {
 
                 <article className="p-fin-hero-person p-fin-hero-person--sato">
                   <div className="p-fin-hero-person__portrait">
-                    <img
-                      src="/images/finance/経理分析担当-右横顔.webp"
+                    <Image
+                      src={analystProfile}
                       alt="佐藤（Silicon Worker）"
-                      width="180"
-                      height="180"
+                      sizes={heroPortraitSizes}
+                      loading="eager"
                     />
                   </div>
                   <div className="p-fin-hero-person__label">
@@ -151,11 +164,11 @@ export default function FinancePage() {
 
                 <article className="p-fin-hero-person p-fin-hero-person--finance-director">
                   <div className="p-fin-hero-person__portrait p-fin-hero-person__portrait--protein">
-                    <img
-                      src="/images/finance/財務経理部長-左横顔.webp"
+                    <Image
+                      src={directorProfile}
                       alt="財務経理部長 Proteinの人物イメージ"
-                      width="180"
-                      height="180"
+                      sizes={heroPortraitSizes}
+                      loading="eager"
                     />
                   </div>
                   <div className="p-fin-hero-person__label p-fin-hero-person__label--protein">
@@ -174,11 +187,11 @@ export default function FinancePage() {
 
                 <article className="p-fin-hero-person p-fin-hero-person--watanabe">
                   <div className="p-fin-hero-person__portrait">
-                    <img
-                      src="/images/finance/経理部長補佐-横顔.webp"
+                    <Image
+                      src={deputyProfile}
                       alt="渡部（Silicon Worker）"
-                      width="180"
-                      height="180"
+                      sizes={heroPortraitSizes}
+                      loading="eager"
                     />
                   </div>
                   <div className="p-fin-hero-person__label">
@@ -258,11 +271,10 @@ export default function FinancePage() {
               </p>
             </div>
             <div className="p-fin-problem__visual" aria-hidden="true">
-              <img
-                src="/images/finance/problem-worker-cutout.webp"
+              <Image
+                src={problemWorker}
                 alt=""
-                width="520"
-                height="540"
+                sizes="(max-width: 800px) 60vw, 340px"
               />
             </div>
           </div>
@@ -396,12 +408,11 @@ export default function FinancePage() {
             aria-label="同じチームと月次の協働イメージ"
           >
             <div className="p-fin-team-visual">
-              <img
+              <Image
                 className="p-fin-team-visual__image"
-                src="/images/finance/one-team.webp"
+                src={financeTeam}
                 alt="人とAIがひとつのチームで働くイメージ"
-                width="1930"
-                height="815"
+                sizes="(max-width: 1184px) 100vw, 1120px"
               />
               <div className="p-fin-team-visual__overlay">
                 <div className="p-fin-team-visual__icons">
@@ -565,12 +576,10 @@ export default function FinancePage() {
                 ))}
               </svg>
               <div className="p-fin-growth-cycle-center">
-                <img
-                  src="/images/finance/growth.webp"
+                <Image
+                  src={growthCycle}
                   alt=""
-                  width="800"
-                  height="453"
-                  loading="lazy"
+                  sizes="200px"
                 />
                 <p>GROWTH</p>
               </div>
