@@ -166,7 +166,6 @@ export default function Header() {
         >
           調査レポート<span className="l-header__attention">注目</span>
         </Link>
-        <Link href="/news">お知らせ</Link>
         <div
           className="l-header__nav-item l-header__nav-item--dropdown"
           onMouseEnter={() => setKmdDismissed(false)}
@@ -178,7 +177,9 @@ export default function Header() {
             }
           }}
         >
-          <Link href="/kmd/" onClick={() => setKmdDismissed(true)}>KMD共同研究</Link>
+          <Link href="/kmd/" onClick={() => setKmdDismissed(true)}>
+            KMD共同研究<span className="l-header__attention">注目</span>
+          </Link>
           <div className="l-header__submenu" hidden={kmdDismissed}>
             <div className="l-header__submenu-inner">
               <p className="l-header__submenu-label">
@@ -196,6 +197,7 @@ export default function Header() {
             </div>
           </div>
         </div>
+        <Link href="/news">お知らせ</Link>
       </nav>
 
       <div className="l-header__actions">
@@ -281,11 +283,10 @@ export default function Header() {
           >
             調査レポート<span className="l-header__attention">注目</span>
           </Link>
-          <Link href="/news" onClick={closeMenu}>
-            お知らせ
-          </Link>
           <div className="l-header__sp-kmd">
-            <Link href="/kmd/" onClick={closeMenu}>KMD共同研究</Link>
+            <Link href="/kmd/" onClick={closeMenu}>
+              KMD共同研究<span className="l-header__attention">注目</span>
+            </Link>
             <button
               type="button"
               aria-label="KMD共同研究のメニューを開閉する"
@@ -301,6 +302,9 @@ export default function Header() {
               <Link key={id} href={`/kmd/#${id}`} onClick={closeMenu}>{label}</Link>
             ))}
           </div>
+          <Link href="/news" onClick={closeMenu}>
+            お知らせ
+          </Link>
           <Link href="/contact" onClick={closeMenu}>
             お問い合わせ <span className="c-icon-arrow">→</span>
           </Link>
