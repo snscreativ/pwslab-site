@@ -121,7 +121,7 @@ export const updates: Article[] = [
 export const publications: Article[] = [];
 
 export const related = [
-  ["KMD共同研究特設ページ", ""],
+  ["KMD共同研究特設ページ", "https://mama-sun.com/jp/kmd/"],
   ["Knowledge", "/knowledge"],
   ["調査レポート", "/research/ai-collaboration-2026"],
   ["PwSのアプローチ", "/#philosophy"],
