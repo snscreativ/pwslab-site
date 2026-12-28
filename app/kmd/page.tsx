@@ -250,7 +250,9 @@ export default async function KmdPage() {
           <Heading label="RELATED CONTENT">関連コンテンツ</Heading>
           <div className={s.grid}>
             {related.map(([name,href]) => href
-              ? <Link key={name} className={s.row} href={href}>{name}<span>→</span></Link>
+              ? <Link key={name} className={s.row} href={href}
+                  {...(href.startsWith("https://") && { target: "_blank", rel: "noopener noreferrer" })}
+                >{name}<span>→</span></Link>
               : <div className={s.row} key={name}>{name}<span aria-hidden="true">→</span></div>)}
           </div>
         </div>
